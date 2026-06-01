@@ -168,11 +168,11 @@ $PY -m pytest web/test_contract.py -v     # 55 项契约测试
 
 ## 当前阶段
 
+- ✅ **文档体系重构**（2026-06-01）：8 步完成。CLAUDE.md 1000+→200 行，10 份子文档，根目录 9 文件，config/scripts/data/logs/archive 分类
 - ✅ C-1 ~ C-7 全部完成（数据打标、聚类、Web 平台、前端对接）
 - ✅ C-7 前端遗漏修复（2026-06-01：8 处 mock→API + API 增强）
-- ⏳ **Phase 2 L3 重定向解冻**：决策 P2-1（affected_feature canonical mapping）待用户确认
-- ⏳ **C-8**：tag_posts.py 拆分 + intent 优化 + persona 验证
-- ⏳ **Phase 3**：数据可信度 + vehicle_prices 录入
+- ⏳ **Phase 2 L3 重定向解冻**：规格文档已写（`docs/specs/phase2-l3-unfreeze.md`），决策 P2-1 方案 D 推荐，**待用户审批 Part 1 + Part 3**
+- ⏳ **C-8**：tag_posts.py 拆分 + intent 优化 + persona 验证（Phase 2 完成后）
 
 详细阶段计划见 `docs/project-overview.md`。
 
@@ -192,6 +192,7 @@ $PY -m pytest web/test_contract.py -v     # 55 项契约测试
 
 | # | 决策 | 日期 |
 |---|------|------|
+| 65 | 文档体系重构：CLAUDE.md 200行 + 10份子文档 + 根目录清洁 | 2026-06-01 |
 | 58 | Plotly 容器 `overflow: hidden` 绝不可移除 | 2026-05-31 |
 | 59 | 月份 x 轴用月份名称 + `type:'category'` | 2026-05-31 |
 | 60 | Phase 2 三阶段执行框架（C-7→L3解冻→数据可信度） | 2026-06-01 |

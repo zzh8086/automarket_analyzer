@@ -4,7 +4,7 @@
 
 ---
 
-## Decision Table (All 64)
+## Decision Table (All 65)
 
 | # | Date | Decision | Rationale | Status |
 |---|------|----------|-----------|--------|
@@ -72,6 +72,7 @@
 | 62 | 2026-06-01 | C-7 frontend omission fix: Quote Bank/TagBar/Battlecard/MarketLens/4 types of Drawer etc. 8 render functions still read static mock data; DataAdapter existed but was not called | Root cause: C-7 only changed DataAdapter internals and API, did not audit all render function call chains | Active |
 | 63 | 2026-06-01 | Quote API two enhancements: ① pagination cap 100→5000 (frontend one-pull full set for client-side filtering) ② sentiment from hardcoded "neutral"→real aggregation from content_topics (priority: negative>positive>mixed>neutral) | 24,667 quotes need large pagination; sentiment all-neutral renders Quote Bank sentiment filter useless | Active |
 | 64 | 2026-06-01 | .draglayer { pointer-events: none } CSS in Plotly 2.35 blocks heatmap plotly_click events (conflicts with decision #24). Currently commented out; Brand Matrix click pending user confirmation | draglayer CSS blocks all mouse events in Plotly 2.35; if drag regression occurs, use finer-grained drag sub-element CSS (.nsewdrag/.ewdrag etc.) | Active |
+| 65 | 2026-06-01 | 文档体系重构完成：CLAUDE.md 200行 + 10份子文档 + 根目录清洁（30+→9文件） | 信息只存一处，文档分读者，渐进式披露 | Active |
 
 ---
 
