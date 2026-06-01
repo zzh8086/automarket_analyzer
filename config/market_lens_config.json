@@ -1,0 +1,57 @@
+{
+  "_meta": {
+    "purpose": "Market Insights (Market Lens) 的 条件/服务 -> cluster 映射。服务端单一来源 (C-6.5 D1)。",
+    "keyed_by": "cluster slug (topic_clusters.slug, V2.2 新增稳定键)，不用易变的数字 id。重聚类/新市场只改本文件。",
+    "consumed_by": "C-7 backend API (/api/v2/market-lens?market=) 解析 slug -> 真实 cluster 返回；前端不再硬编码 id。",
+    "mapping_note": "cluster_slugs 为人工策展 (curatorial)。真实 33 cluster 无 '驾驶条件' 维度，故每个条件挂多个语义相关 cluster，为近似而非精确。可随业务理解调整。",
+    "version": "2.2",
+    "updated": "2026-05-29"
+  },
+  "au": {
+    "conditions": {
+      "extreme_heat": {
+        "label_en": "Extreme Heat", "label_zh": "极端高温", "icon": "☀",
+        "cluster_slugs": ["vehicle_suitability_australian_conditions", "fast_reliable_dc_charging", "overall_vehicle_reliability_durability"]
+      },
+      "coarse_chip_roads": {
+        "label_en": "Coarse-Chip Roads", "label_zh": "粗碎石路面", "icon": "⌑",
+        "cluster_slugs": ["smooth_comfortable_ride_quality", "vehicle_suitability_australian_conditions"]
+      },
+      "towing": {
+        "label_en": "Towing", "label_zh": "拖拽需求", "icon": "🚛",
+        "cluster_slugs": ["sufficient_realworld_range_daily", "performance_driving_enjoyment", "familyfriendly_interior_space_seating"]
+      },
+      "long_distance_touring": {
+        "label_en": "Long-Distance Touring", "label_zh": "长途旅行", "icon": "🛣",
+        "cluster_slugs": ["sufficient_realworld_range_daily", "fast_reliable_dc_charging", "reliable_charging_home_work"]
+      }
+    },
+    "services": {
+      "buying": {
+        "label_en": "Buying Channel & Process", "label_zh": "购车渠道与流程", "icon": "🏪",
+        "desc_en": "Test drives, online ordering, dealer interactions, FBT/novated lease decisions, delivery tracking.",
+        "desc_zh": "试驾体验、线上订购、经销商互动、FBT/租赁决策、交付追踪。",
+        "cluster_slugs": ["transparent_fair_purchase_process", "timely_effective_vehicle_delivery", "accurate_delivery_tracking_communication", "smooth_novated_lease_fbt", "vehicle_comparison_decision_support"]
+      },
+      "after_sales": {
+        "label_en": "After-Sales Service", "label_zh": "售后服务评价", "icon": "🔧",
+        "desc_en": "Warranty claims, service costs, parts availability, dealer network coverage.",
+        "desc_zh": "保修理赔、保养成本、配件供应、经销商网络覆盖。",
+        "cluster_slugs": ["reliable_aftersales_service_parts", "accountable_trustworthy_brand_support"]
+      }
+    }
+  },
+  "th": {
+    "_placeholder": "泰国数据未接入 (DB 零 TH cluster)。条件标签预留，cluster_slugs 待泰国聚类完成后填充。",
+    "conditions": {
+      "heat_humidity": { "label_en": "Heat & Humidity", "label_zh": "高温高湿", "icon": "🌧", "cluster_slugs": [] },
+      "monsoon_flooding": { "label_en": "Monsoon Flooding", "label_zh": "季风洪水", "icon": "🌊", "cluster_slugs": [] },
+      "urban_congestion": { "label_en": "Urban Congestion", "label_zh": "城市拥堵", "icon": "🚗", "cluster_slugs": [] },
+      "mountain_driving": { "label_en": "Mountain Driving", "label_zh": "山区驾驶", "icon": "⛰", "cluster_slugs": [] }
+    },
+    "services": {
+      "buying": { "label_en": "Buying Channel & Incentives", "label_zh": "购车渠道与补贴", "icon": "🏪", "desc_en": "EV3.5 incentives, dealer experience, insurance decisions.", "desc_zh": "EV3.5 补贴政策、经销商体验、保险决策。", "cluster_slugs": [] },
+      "after_sales": { "label_en": "After-Sales Service", "label_zh": "售后服务", "icon": "🔧", "desc_en": "Service center coverage for Chinese brands, spare parts wait times.", "desc_zh": "中国品牌服务中心覆盖、配件等待时间。", "cluster_slugs": [] }
+    }
+  }
+}

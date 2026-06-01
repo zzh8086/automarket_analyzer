@@ -6,6 +6,11 @@ data/index.db-wal
 *.db-shm
 *.db-wal
 
+# DB backups in archive
+archive/index.db.*
+archive/index_pre_*.db
+archive/index.db.v*
+
 # Python
 __pycache__/
 .pytest_cache/
@@ -19,8 +24,17 @@ logs/
 # Claude Code
 .claude/
 
+# Original data (read-only, too large for git)
+Originaldata/
+
 # Tagged data (generated outputs)
 TaggedData/
+
+# Reports (generated)
+reports/
+
+# Agent skills (managed externally)
+.agents/
 
 # Environment
 .env

@@ -1,0 +1,103 @@
+{
+  "version": "1.0",
+  "description": "content_units.source_metadata JSON 结构约定, 按 source_type 分区定义",
+  "note": "此文件是约定文档, 不是运行时校验 schema。新增字段向后兼容 (旧数据缺失新字段 = null)",
+
+  "common_fields": {
+    "description": "所有 source_type 都可能出现的通用扩展字段",
+    "fields": {
+      "source_platform": "数据源平台名 (Whirlpool / Reddit / ProductReview / LINE / WhatsApp / YouTube)",
+      "source_url": "原始URL (如可公开访问)",
+      "raw_json_sha256": "原始数据JSON的SHA256摘要 (溯源用)",
+      "extracted_needs": ["AI提取的需求语句数组 (实验性, 验证后迁移至 need_statements 表)"],
+      "sentiment_targets": [
+        {
+          "feature": "指向的具体配置/功能名",
+          "sentiment": "positive | negative | neutral | mixed",
+          "reason": "情感原因摘要",
+          "severity": "safety | usability | cosmetic"
+        }
+      ],
+      "affected_features": ["帖子涉及的配置项列表 (用于下钻查询)"],
+      "emergent_topics": ["AI识别的新兴话题 (不在现有16个标签中)"],
+      "inferred_profile": {
+        "usage": "family | urban_commute | regional_long_distance | fleet | off_road",
+        "budget_sensitivity": "budget_driven | value_seeking | premium_oriented",
+        "ev_experience": "first_time_ev | experienced_ev | ice_skeptic",
+        "region": "metro | regional | remote"
+      },
+      "profile_source": "ai_inferred | direct",
+      "profile_confidence": "0.0-1.0"
+    }
+  },
+
+  "forum_post": {
+    "description": "论坛帖子 (Whirlpool, Reddit, ProductReview 等)",
+    "required": ["source_platform", "thread_title"],
+    "fields": {
+      "thread_title": "帖子标题",
+      "thread_url": "帖子URL",
+      "floor": "楼层号 (整数, 主楼 = 1)",
+      "is_op": "是否楼主 (true/false)",
+      "parent_author": "被回复的用户名",
+      "parent_floor": "被回复的楼层号",
+      "sub_ratings": {
+        "description": "仅ProductReview: 用户的维度打分, 直接映射标签",
+        "example": {"Value for Money": 4, "Ride Quality": 3}
+      },
+      "purchase_verified": "仅ProductReview: 是否认证购买 (true/false)"
+    }
+  },
+
+  "dealer_feedback": {
+    "description": "经销商反馈 (CRM导出/手动录入)",
+    "required": ["dealer_name", "region", "feedback_type"],
+    "fields": {
+      "dealer_name": "经销商名称 (可脱敏编码)",
+      "region": "经销商所在区域 (如 Bangkok Metro / Chiang Mai / Phuket)",
+      "feedback_type": "customer_objection | feature_request | pricing_feedback | competitor_mention | service_issue",
+      "customer_profile": {
+        "age_range": "25-35 | 35-45 | 45-55 | 55+",
+        "usage": "family | urban_commute | fleet | regional",
+        "budget_range": "预算区间 (当地货币)",
+        "current_vehicle": "现有车型 (如有)"
+      },
+      "follow_up_status": "pending | in_progress | resolved | escalated",
+      "reported_by": "反馈人 (职位/工号, 可脱敏)",
+      "report_date": "反馈日期 (YYYY-MM-DD)",
+      "urgency": "low | medium | high | critical",
+      "affected_models": ["涉及的车型列表"]
+    }
+  },
+
+  "chat_message": {
+    "description": "群聊消息 (LINE / WhatsApp / Telegram 群组聊天记录)",
+    "required": ["group_name", "platform", "speaker_id"],
+    "fields": {
+      "group_name": "群组名称 (可脱敏)",
+      "platform": "LINE | WhatsApp | Telegram | WeChat",
+      "speaker_id": "发言人脱敏ID (如 user_001)",
+      "reply_to_message_id": "回复的消息ID (用于重建对话链)",
+      "context_before": ["上一条消息原文"],
+      "context_after": ["下一条消息原文"],
+      "message_type": "text | image_caption | voice_transcript | sticker_description | shared_link",
+      "thread_topic": "AI推断的对话主题 (该条消息所属的讨论线索)",
+      "reactions": {"like": 3, "laugh": 1}
+    }
+  },
+
+  "youtube_comment": {
+    "description": "YouTube 视频评论",
+    "required": ["video_title", "video_url"],
+    "fields": {
+      "video_title": "视频标题",
+      "video_url": "视频URL",
+      "video_channel": "频道名",
+      "video_publish_date": "视频发布日期 (YYYY-MM-DD)",
+      "comment_like_count": "评论点赞数 (整数)",
+      "reply_count": "回复数",
+      "parent_comment_id": "父评论ID (如果是回复)",
+      "is_top_level": "是否顶级评论 (true/false)"
+    }
+  }
+}

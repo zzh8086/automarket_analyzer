@@ -1,0 +1,1856 @@
+[
+  {
+    "post_id": 19002,
+    "content": "section writes...\nEX60 P6 Ultra is $95,537 and EX60 P10 Ultra is $112,715\nThis means the P12 AWD (Ultra?) will be Drive Away for just under $130K?",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need to know the drive-away price of the P12 AWD EX60 Ultra.",
+        "need_category": "price_value",
+        "affected_feature": "EX60 P12 AWD Ultra",
+        "importance": "high",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 18805,
+    "content": "spirytus writes...\nhow can you tell if it makes any real difference in model y if you cannot switch AWD on and off?\nSame corner, different day, different drive train. Much more sure footed in the AWD.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要能够手动切换AWD的开关，以便在相同路况下对比两驱和四驱的实际差异。",
+        "need_category": "driving_dynamics",
+        "affected_feature": "AWD开关",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 18919,
+    "content": "this post was edited\n\t\t\t\t\n\t\t\t\tGuiding Light writes...\nAutogefuehl’s preview of the vehicle.\nhttps://youtu.be/SDHEm5aFOuE\nAs a previous XC60 owner and a Mercedes EQE owner, this looks great. Volvo also commits to its models for many many years.\nMoving the drivers display back towards the windscreen, and removing the heads up display is an interesting idea.\nThomas is one of the best reviewers out there.\nI like the idea of the driver's display higher up on the dash. Love my HUD in the 7x but when you've got polarised sunnies it's almost invisible. This would remove that issue and be more in your eyeline.\nOverall it looks great and comes with some good technology that'll see it stay relevant. Frunk, while not as big as Tesla's, is a good size but boot size is disappointing. Only 530L, which includes under floor space.\nPrice will be very interesting. Basically the same dimensions as the Zeekr 7x but will undoubtably be $20k more to the equivalent model. Big advantage is range though (edit: and weight). Yes yes, I know brand power and all that but coming from an XC60 myself to the 7x I cannot distinguish any quality difference.\nThose door handles though....",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我希望驾驶员显示屏位置更高，这样在戴偏光太阳镜时也能看清，而HUD在偏光镜下几乎看不见。",
+        "need_category": "tech_software",
+        "affected_feature": "驾驶员显示屏",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我希望后备箱空间更大，530L（含地板下空间）太小了。",
+        "need_category": "practicality",
+        "affected_feature": "后备箱容积",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我希望价格合理，不要比尺寸相近的Zeekr 7x贵太多。",
+        "need_category": "price_value",
+        "affected_feature": null,
+        "importance": "critical",
+        "satisfaction": "neutral"
+      },
+      {
+        "need_text": "我希望续航里程有优势。",
+        "need_category": "range_charging",
+        "affected_feature": "续航里程",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 18436,
+    "content": "Does anyone know when Tesla tend to announce their promotions? Does it tend to be at the start of each month, or just somewhere in the middle?\nI'm so annoyed, I just missed out on both the Novated Lease and the Trade in one, which would have both suited me perfectly. (Assuming they could have been stacked)\nSpecific to the Model Y refresh – Has anyone regretted going the RWD over the AWD? I'm trying to decide which way to go, the RWD should suit my needs 99% of the time for range, but i'm also weary that the battery may degrade over time – Does the battery in the LR model (Believe it's a different chemistry) degrade at a different rate to the one in the RWD?",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need to know when Tesla announces promotions so I can time my purchase to take advantage of them.",
+        "need_category": "buying_process",
+        "affected_feature": "promotions",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "I need to know if the Novated Lease and Trade-in promotions can be stacked.",
+        "need_category": "buying_process",
+        "affected_feature": "promotions stacking",
+        "importance": "high",
+        "satisfaction": "neutral"
+      },
+      {
+        "need_text": "I need to decide between RWD and AWD Model Y, considering range and battery degradation.",
+        "need_category": "range_charging",
+        "affected_feature": "battery type (RWD vs LR AWD)",
+        "importance": "high",
+        "satisfaction": "neutral"
+      },
+      {
+        "need_text": "I need to know if the battery in the LR Model Y degrades at a different rate than the RWD.",
+        "need_category": "reliability_safety",
+        "affected_feature": "battery degradation",
+        "importance": "high",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 18400,
+    "content": "this post was edited\n\t\t\t\t\n\t\t\t\tj1nx writes...\nI have the improved battery version (according to Tesla anyway – is there any way to confirm for sure?) and don’t have the option.\nThere was a VIN sequence mentioned on TMC. I'll see if I can find the post. How many KM range is showing at 100% in your car?\nYup, it says I have all of the subscriptions. No option to purchase acceleration boost. I’m on software version 2025.26.7. Any ideas?\nI dont think the AB Upgrade has been released yet for the WLTP 600km battery variant.\nEdit: \"Model code MTY62 on your invoice denotes the vehicle has the increased range battery pack.\"",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I want to know if the Acceleration Boost upgrade is available for my vehicle with the improved battery version.",
+        "need_category": "tech_software",
+        "affected_feature": "Acceleration Boost upgrade",
+        "importance": "medium",
+        "satisfaction": "dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 18660,
+    "content": "Vandelay Industries writes...\nYou don’t need a jack to plug a tyre. Wheel stays on.I've repaired a few in the last couple of years. Front tyres are easier than rear because you can give it full lock and work in a comfortable position.\nFor rear tyres, unless you are happy to keep laying down, check to identify the location of the nail, move the car 20cm, check again, rince and repeat until you find it, and then lay down on your side partly  under the car and push pulling in an arkward position to reem the hole and insert the plug because its gone in on an angle, it's definately easier to jack the car up and take the wheel off (unless you drive a 4WD and have good access).",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 18954,
+    "content": "Hayden120 writes...\nIt can avoid that fee if it's under the LCT. Hopefully an incentive for Volvo Aus to price it well! Maybe the P6 Plus and Ultra can slip under it.\nYep I agree. Fingers crossed Volvo Australia get the pricing right this time!",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我希望沃尔沃澳大利亚能合理定价，让P6 Plus和Ultra版本低于豪华车税门槛，这样我就能避免额外费用。",
+        "need_category": "price_value",
+        "affected_feature": "定价",
+        "importance": "high",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 18730,
+    "content": "envy breeds hate writes...\nI wonder why my mirrors have gone ⚫️Strange\nBug in the App\nWhen I had a Performance I had some bugs, like no red brakes then they came back\nMaybe change your wheels in the car, that updates the app then change the wheels back and see, or wait a week for an app update\nOr order black mirror caps to match now",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 18447,
+    "content": "greg-g writes...\nIs there any reason not to put 18-inch wheels on the Y LR?\nThe Y only has 19”or 20” as standard options for LR – you would have to buy aftermarket wheels to go 18” (and make sure they clear brakes, etc). Could be expensive for fairly small boost in range.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I want to know if there is any downside to putting 18-inch wheels on my Model Y Long Range.",
+        "need_category": "practicality",
+        "affected_feature": "wheels",
+        "importance": "medium",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 18253,
+    "content": "Leaf writes...\nIt suprises me in some ways and doesn’t suprise me in others how far ahead of the game Tesla is with the Model Y. Just want a 7 seater version\nTossing up a new MY or the 7 seater!\nBut after looking at the pre order numbers in China, I don't think we'll see the updated 7 seater for a long time. They have a massive backlog of orders.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I want a 7-seater version of the Tesla Model Y.",
+        "need_category": "practicality",
+        "affected_feature": "7-seat configuration",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 18060,
+    "content": "envy breeds hate writes...\nIm saddend to say my brand new model y with less than 1000 kms on the clock got door dinged yesterday.\nSorry to hear that :(, First one is always hard.",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 18071,
+    "content": "envy breeds hate writes...\nI'm getting a Graphene coating applied to try and make the ultra red as shiny as possible.\nWonderful, I also have ultra red on a Model 3. Too bad the car is covered in dirt and mud 90% of the time",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 18186,
+    "content": "TellMeMore writes...\nAny imminent rumours for Model Y to wait for or good to buy now?Looking at the referr\nThe first cars with the slightly upgraded battery/range are due on the shipment arriving next week. Apparently the boat is due in Brisbane today.\nThat’s about the only change I’m aware of.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I want to know if there are any imminent updates to the Model Y before I buy, so I don't miss out on improvements.",
+        "need_category": "buying_process",
+        "affected_feature": null,
+        "importance": "high",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 18769,
+    "content": "Off&On writes...\nHas anyone else felt a slight click or movement in their seat when coming to a complete stop or accelerating?\nBYD seats also do this. Just Chinese electric seats.\nIt’s less noticeable depending on the angle and amount of lumbar support. No doubt same manufacturers make them.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我希望我的座椅在停车或加速时没有咔嗒声或移动感。",
+        "need_category": "ride_comfort",
+        "affected_feature": "座椅",
+        "importance": "medium",
+        "satisfaction": "dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 18888,
+    "content": "ausphoon writes...\nThe EX90 starts at around $130k and probably gets away with that because there's not too many 7 seater EV's on the market. I don't know how many EX40's are selling at $75k but for a midsize EV SUV there's way too much competition for it to start at $100k.\nRe ex40 The polestar 2 under cuts it and selling lot better ! Volvo is on record saying they will forgo sales for price .. ie happy to sit out the price fight …\nJonC writes...\n70s to low 80s for the entry-level, stretching to mid to high 90s for the primo spec.\nThat’s where ex40 is now … so ex60 has to be higher ?\nWe’ll know soon enough ..",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need the EX90 to be priced competitively because there are few 7-seater EV options, but for a midsize EV SUV like the EX40, the price should not be $100k due to high competition.",
+        "need_category": "price_value",
+        "affected_feature": "EX90 and EX40 pricing",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "I think the Polestar 2 undercuts the EX40 and sells better, so Volvo should not forgo sales for price.",
+        "need_category": "competition",
+        "affected_feature": "EX40 vs Polestar 2",
+        "importance": "medium",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 18656,
+    "content": "Is there any indication or a rumour that the Model Y refreshes in China (that add the bigger screen and black headliner) add V2L?\nI find it a bit odd that it's currently limited to the Performance model.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我希望Model Y的改款车型（包括更大屏幕和黑色顶棚）能增加V2L功能，因为目前只有Performance版有，这让我觉得不太合理。",
+        "need_category": "tech_software",
+        "affected_feature": "V2L（车辆对外供电）",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 18997,
+    "content": "Can see the pricing on the AU configurator now. The Manufacturer's recommended Drive Away Price for the EX60 P6 Ultra is $95,537 and EX60 P10 Ultra is $112,715 (Victoria)",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need to know the pricing of the EX60 in Australia.",
+        "need_category": "price_value",
+        "affected_feature": "EX60 pricing",
+        "importance": "high",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 17886,
+    "content": "Vinyl doesnt do well in the sun, scratches easier and the cheap stuff can have issues with the glue going hard on the paint.Vinyl wrapped cars that change the vehicles colour look terrible with the door open.I see a lot of mat black wrapped Tesla's from a few years ago when everyone was wrapping everything in mat black. They dont look great today",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 18030,
+    "content": "jiggedy writes...\nI tried a Meross garage door opener initially and had so many issues with it dropping connection and generally being unreliable. It seems popular though so maybe it just didn’t work great for my setup.\nMyQ works really well. Never an issue. I hope tesla comes back to me with compatibility.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我希望我的车库门开启器与特斯拉兼容，并且像MyQ一样可靠。",
+        "need_category": "tech_software",
+        "affected_feature": "车库门开启器兼容性",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 17937,
+    "content": "spirytus writes...\nRead the manual you will find out ;)\nhahaha, thankfully it has stopped now. Also got the 2025.14 update overnight, took forever to download however which was unusual.",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 18126,
+    "content": "envy breeds hate writes...\nAm I wrong to think this is very poor service on Tesla's behalf?\nThere isn't a pool of mobile tech or cars sitting around waiting for someone to be sick. They all have work booked for weeks in advanced. The mobile tech cars are modified. No back seats to allow for more tools/parts etc.\nSo if one is off sick for the week or crashed the car, what do you want them to do?\nThey offered you a solution, bring your car in and they'll fit you in today.\nIve responded saying no, I dont have time to drive to the service centre today and wait around for the service to be carried out.\nIts a sub $100k Tesla, not a $400k supercar. If you said no, then you'll have to wait for the next available appointment.\nLucky you didn't buy a BYD, they are 3+ months wait for a service appoimment, no mobile techs and you have to leave the car for the day, only to be told they need to order parts, come back in 3 months time.",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 18014,
+    "content": "envy breeds hate writes...\nAs shown in the image below, \"Mr Smith\" is set to priority and \"Mrs Smith\" is not set to priority.\nYou’re in the wrong screen. That’s the priority decide for Bluetooth as an audio source, not as a key. Go to the Keys menu, find the phone (key) you want to link to your driver profile & click on the little person icon next to that phone (key). Then select which profile to associate with that phone (key).",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 17839,
+    "content": "Are the 19” Crossflow wheels in the standard RWD alloys or are they aerocap plastic hubcaps? Can’t find definitive answer. Tks.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要知道19英寸Crossflow轮毂是标准合金轮毂还是带有塑料轮毂罩。",
+        "need_category": "interior_build",
+        "affected_feature": "19英寸Crossflow轮毂",
+        "importance": "medium",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 18577,
+    "content": "MrMarbles writes...\nWatch the the latest video I posted and pinpoint the animosity you claim.\nTime heals all wounds",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 18985,
+    "content": "Hayden120 writes...\nLooks like they've fixed it up. Unfortunately still no pricing or anything other than \"keep me updated\".\nStill early days, maybe mid to 3rd quarter we'll know more.",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 17949,
+    "content": "Instruction writes...\nThe biggest issue with the RWD is the downgraded stereo :/\nI know it is weird but that is mu priority. Are you saying I should get the LR if i want the better audio?",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need a better audio system in the RWD model.",
+        "need_category": "tech_software",
+        "affected_feature": "stereo system",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 17856,
+    "content": "this post was edited\n\t\t\t\t\n\t\t\t\tI have been waiting for CarExpert to publish their Juniper review.https://www.youtube.com/watch?v=kW0mUrqFknQ\nIt's good to that Tesla have significantly improve the ride comfort. They still have some more work to dial in the handling performance though.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我希望特斯拉进一步优化Juniper的操控性能，使其更加出色。",
+        "need_category": "driving_dynamics",
+        "affected_feature": "操控性能",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 18995,
+    "content": "US pricing gives me slight hope it might be well priced in Aus – wishful thinking I guess ? – AWD under the LCT threshold would be sweet.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我希望AWD版本的价格低于豪车税门槛。",
+        "need_category": "price_value",
+        "affected_feature": "AWD版本定价",
+        "importance": "high",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 17798,
+    "content": "this post was edited\n\t\t\t\t\n\t\t\t\tLook forward to test driving the first brake by wire Tesla! Tesla dealers have been pretty quiet recently so shouldn’t be too hard to get in once they become available.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要试驾特斯拉的线控制动系统，看看实际表现如何。",
+        "need_category": "driving_dynamics",
+        "affected_feature": "线控制动系统",
+        "importance": "high",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 18520,
+    "content": "No doubt.  Its sucks to be both.The difference is one the sitting parked watching Netflix on the 15 inch screen with awesome surround sound paying around 40 – 60 cents per kw/h. While the other is sitting in traffic on the road paying $1.80 – $2.00 per litre.\nI know which i rather be.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I want to be able to sit parked and watch Netflix on a large screen with great sound while paying low energy costs, rather than sitting in traffic paying high fuel costs.",
+        "need_category": "purchase_motivation",
+        "affected_feature": "infotainment system",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 8705,
+    "content": "Yeah, absolutely achievable with only one charge stop.\n\nI am not sure how familiar you are with EV charging but charging above 80% is slower. Therefore it may be quicker to do 2 smaller stops.\n\nEven if you do a quick top up, the second stop would only be a few minutes.",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 17676,
+    "content": "You say that like these brands don’t treat them as they go hand in hand. Speed, quality, price (Pick two).",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 15007,
+    "content": "No I just want four star cars, mostly \n\nIt’s mostly the obsession of five stars or nothing that drives me batty",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I want cars that are rated four stars, not necessarily five stars.",
+        "need_category": "reliability_safety",
+        "affected_feature": "ANCAP safety rating",
+        "importance": "high",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 4701,
+    "content": "Or more likely, they just grew up with parents or grandparents who were alive prior to Australia changing to metric, and still use imperial in general speech.",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 10109,
+    "content": "Jaecoo, Aion and Zeekr are owned by chery, GAC and Geely respectively, all of which are large auto companies within China. Chery already has a reasonably well established distribution and servicing within Australia ",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 13516,
+    "content": "The roads are like the surface of the moon around here. Many pot holes, but “sealed”. I don’t drive far daily. Work is less than 15 mins, mostly fine. The thing is, is the roads is test drive on would be completely different so I can’t really go off that. I will have a battery, and like the idea of V2G too, so there is just an overwhelming amount of things to consider. This isn’t just a simple upgrade!",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要车辆能应对坑洼路面，悬挂要舒适，因为当地道路条件差。",
+        "need_category": "ride_comfort",
+        "affected_feature": "悬挂系统",
+        "importance": "high",
+        "satisfaction": "neutral"
+      },
+      {
+        "need_text": "我需要车辆支持V2G功能，因为我喜欢这个想法。",
+        "need_category": "range_charging",
+        "affected_feature": "V2G",
+        "importance": "medium",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 5488,
+    "content": "Are you saying you're thankful not to have instant throttle response? As I acknowledged Tesla has plenty of downsides, but for me that is a significant upside compared to the Sealion.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need instant throttle response in my car.",
+        "need_category": "driving_dynamics",
+        "affected_feature": "throttle response",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 11430,
+    "content": "I have driven both and honestly, BYD is closer to Tesla than you may think.\n\nBYD has HUD display, seats with heat and air and quality, android auto and feels good to drive.\n\nI am still to get used to regen braking on Tesla's and paying $9 per month is not something I love (but Tesla's UI is x10000 better than BYD)",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要车辆配备HUD显示、座椅加热通风、Android Auto，并且驾驶感受好。",
+        "need_category": "tech_software",
+        "affected_feature": "HUD, 座椅加热通风, Android Auto",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我不喜欢特斯拉的单踏板模式，需要适应。",
+        "need_category": "driving_dynamics",
+        "affected_feature": "单踏板模式",
+        "importance": "medium",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我不喜欢特斯拉每月9美元的订阅费。",
+        "need_category": "price_value",
+        "affected_feature": "订阅费",
+        "importance": "medium",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我需要特斯拉那样优秀的车机UI。",
+        "need_category": "tech_software",
+        "affected_feature": "车机UI",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 10262,
+    "content": "It wasn’t a nazi salute and you know it. Have you seen all the footage of other people waving their arm in a similar manner without being called a nazi. Most were leaders on the left.",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 8352,
+    "content": "We have the Tesla Y. Boot is huge. We went away as a family of 4 and stored the esky in the section under the boot floor leaving the boot clear for luggage, plus a smaller suitcase in the frunk. ",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要后备箱空间大，能轻松容纳家庭出行行李。",
+        "need_category": "practicality",
+        "affected_feature": "后备箱",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 11733,
+    "content": "I mean, to each his own. But hybrid , I learnt, to be the worst of both worlds. I was considering Camry earlier. But the benefits of going full EV outweighed the hybrid. That’s why processing the lease for seal now. ",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need a vehicle that is fully electric rather than hybrid because hybrid is the worst of both worlds.",
+        "need_category": "purchase_motivation",
+        "affected_feature": "powertrain type",
+        "importance": "critical",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need the benefits of going full EV to outweigh the hybrid.",
+        "need_category": "purchase_motivation",
+        "affected_feature": null,
+        "importance": "high",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 11993,
+    "content": "marvelous thought school piquant bow safe racial carpenter rob marry\n\n *This post was mass deleted and anonymized with [Redact](https://redact.dev/home)*",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 15010,
+    "content": "You probably need to figure out a concrete budget first.\n\nAlso decide if you prefer a more engaging drive (Mazda), or a more boring one (Toyota).",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 17230,
+    "content": "\"It is powered by dual electric motors developing 478kW and 770Nm in N Grin Boost mode, good for a 0-100km/h acceleration time of 3.4 seconds.\"\n\n3.4 seconds to 100 at 2.1 ton.",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 17287,
+    "content": "Hyundai dealers are crap. I will never buy another Hyundai because of them.  I ended up using the contact against them in the end. You will have to do th same",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要经销商提供良好的服务体验，否则我不会购买该品牌的车。",
+        "need_category": "after_sales",
+        "affected_feature": "经销商服务",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 3915,
+    "content": "2022 Model Y was the first of the tour to come to Australia. Hard/harsh suspension was a feature. Tesla eventually rectified this, well to a degree. Apart from that probably a solid choice.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我希望Model Y的悬挂不要那么硬/颠簸",
+        "need_category": "ride_comfort",
+        "affected_feature": "悬挂系统",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 1842,
+    "content": "For the main one I'm thinking of, the AGL EV saver plan, no. It was still the best rate we could find outside the window as well. ",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 17158,
+    "content": "SA is comparatively a charging blackspot.  Easier to drive outback NSW in an EV than some of the main routes in SA.\n\nNRMA really stepped up early on with putting more regional charging in while the SA equivalent didn't.\n\nI know it's a very well travelled route but had no issues 2 years ago doing Sydney to Brisbane in a Kia EV6.  Each legs was 2-300kms and I lined up 350kW chargers to reduce downtime.  Each stop took about 10 to 15 minutes.  Did 3 stops.  But it was about toilet and coffee break stop distances and took no longer than it took to find the coffee.\n\nOn the way back i wanted to do some exploring and ran a more inland route going back via Mudgee and then over the Blue Mountains.  Sadly mostly 50kW charging that way and charge time was about an hour when I really stretched the range out.  Going the way I did pushed the normal 1000km out to about 1200km and I had to make 5 stops on the route.\n\nThe inland route did indeed add considerably to my drive time.  But it was self inflicted choosing a less travelled and longer route deliberately.\n\nHad great fun on the drive testing the EV6 through tight mountain roads.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要更多的高速充电站，特别是在南澳大利亚和内陆路线上，以减少充电时间。",
+        "need_category": "range_charging",
+        "affected_feature": "充电基础设施",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我希望在长途旅行中能使用350kW快充站，这样每次充电只需10-15分钟，与休息时间匹配。",
+        "need_category": "range_charging",
+        "affected_feature": "充电速度",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要电动车在山区道路上具有良好的驾驶动态和操控性。",
+        "need_category": "driving_dynamics",
+        "affected_feature": "操控性",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 1515,
+    "content": "Doesn't matter now. Someone in the comments shared one with all the models on them \n\n\"By the way not sure if you know but someone in the Facebook EV group compiled a similar spreadsheet. \n\nhttps://docs.google.com/spreadsheets/d/1y7THXCoZZ-a2HEzdBPkaHQVpeelvR1IZcbooo15Bqnk/htmlview\n\n\"",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 1690,
+    "content": "It makes sense, it’s where ev novated makes driving an ev cheaper than almost any other new car option there is.  I love the Atto 1, and unless you drive 100’s of k’s a day who cares about range. Put a charge in, always charged!",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I want an EV novated lease to make driving an EV cheaper than other new car options.",
+        "need_category": "fbt_lease",
+        "affected_feature": "novated lease",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I love the Atto 1 and don't care about range unless I drive hundreds of km a day.",
+        "need_category": "range_charging",
+        "affected_feature": "range",
+        "importance": "low",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 11950,
+    "content": "That’s lucky for you.  I had it twice in my Hyundai Ioniq 5.\n\nIt’s definitely a problem in Australia and it also affects EV9.  Here’s an AFR about it https://www.afr.com/policy/energy-and-climate/his-ev-shut-down-while-he-was-driving-getting-it-fixed-was-worse-20250324-p5llw8",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need the ICCU issue in my Hyundai Ioniq 5 to be fixed reliably, as it has failed twice and is a known problem in Australia.",
+        "need_category": "reliability_safety",
+        "affected_feature": "ICCU (Integrated Charging Control Unit)",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 10526,
+    "content": "I’m in a similar situation to you-was thinking about buying an EV towards the end of the year, but have brought that decision forward and am getting my new Geely EX5  in a few weeks. I’ve been researching charging methods and prices.\n\nThe Zeekr 7X has a 75 kWh battery and a claimed range of 480 km so you will use 15-16 kWh per 100 km.\n\nPublic charger prices range from 30 cents per kWh to 85 cents plus per kWh. So, assuming the car uses 16 kWh you would be looking at costs of $4.80 to $13.60 to travel 100 km.\n\nWhile you are waiting on your new house build you might consider getting a ‘trickle’ charger that plugs in to a regular 10A powerpoint and charges at a max of 1.8 kWh an hour.  That way you can plug it in overnight and get about 100 km of range in 9 hours or so. \n\nIn terms of the choice between the Zeekr and the BYD, I would go for the Zeekr but I am biased Geely owns Zeekr. \n\nI’ve also downloaded a bunch of charging apps, Chargefox, Evie,Jolt, AGLEV, Ampol and Tesla to have as much information as possible about available charger locations, prices and charging speeds. \n\nI will probably be switching power retailers to get the best value from my setup. (6.6 kw panels, 26 kw battery). Globird Zero Hero seems like a strong contender.\n\n",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要了解不同充电方式的成本和效率，以便规划我的充电方案。",
+        "need_category": "range_charging",
+        "affected_feature": "充电方式（家用慢充、公共快充）",
+        "importance": "high",
+        "satisfaction": "neutral"
+      },
+      {
+        "need_text": "我需要比较不同充电网络的价格和覆盖，以便选择最合适的充电服务。",
+        "need_category": "range_charging",
+        "affected_feature": "充电网络（Chargefox, Evie, Jolt等）",
+        "importance": "high",
+        "satisfaction": "neutral"
+      },
+      {
+        "need_text": "我需要选择最合适的电力零售商和家庭能源方案，以降低充电成本。",
+        "need_category": "price_value",
+        "affected_feature": "家庭能源方案（太阳能、电池、电力零售商）",
+        "importance": "high",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 17667,
+    "content": "&gt;I’ve got an Audi RS3 and it does 0-100 in 4.1s straight out of the box. It was about $80k cash when new \n\nWould you pay an extra thirty (plus) grand for a car that’s only 0.7 seconds faster to the highway speed limit, with a crappier quality interior, basic suspension and tyres, and overall general finish and what would be subjectively better levels of tech than your Audi?\n\n&gt;and it comes with a warranty that at the time was only 3 years. \n\nThis whole obsession with warranties I just find hilarious. If a car is engineered and built properly in the first place you would theoretically never require a warranty. But then the warranty period ends and everyone gets anxious and has this fixation to be rid of their car because the guarantee that it won’t break or we’ll fix it for free has expired and they don’t want to be left holding the bag. \n\nI’ve never owned/purchased a vehicle under a factory warranty. I am the warranty. If it breaks, I’ll buy parts and fix it- no big deal. Usually I make it better so it’s not the weak link anymore. I also steer clear of anything that’s prone to catastrophic failures of a mechanical or electrical kind. \n\n&gt;It has CarPlay and modern tech but not on the level of the 5 N. \n\nWho cares. As long as I can play music and run Waze I couldn’t give a stuff about the other garbage. If the audio is shit, it’s nothing a DSP and some quality components can’t fix. \n\n&gt;Day to day it is very good but I wouldn’t even try from the lights against the 5 N.\n",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I want a car that is well-engineered and reliable so I don't need a warranty.",
+        "need_category": "reliability_safety",
+        "affected_feature": "warranty",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "I need basic tech like CarPlay and Waze, but I don't care about advanced tech features.",
+        "need_category": "tech_software",
+        "affected_feature": "infotainment system",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I want a car with good handling and cornering, not just straight-line speed.",
+        "need_category": "driving_dynamics",
+        "affected_feature": "suspension and handling",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "I want a car with high-quality interior materials and seats, not cheap ones.",
+        "need_category": "interior_build",
+        "affected_feature": "seats and interior quality",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "I want a car that is not prone to catastrophic mechanical or electrical failures.",
+        "need_category": "reliability_safety",
+        "affected_feature": "mechanical and electrical reliability",
+        "importance": "critical",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 5582,
+    "content": "Piano black isn’t cheap and scratchy. They’re actually quite scratch resistant if implemented correctly with the right protection from factory. Yes they might be fingerprint and dust magnets but they’re cleaned regularly by my valet, so it’s something that’s nice to me. \n\nMaybe it’s because you’ve only seen them in cheap cars and not in luxury ones. They’re everywhere in the EQE and EQS too.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我希望钢琴黑饰面是耐刮擦的，并且有适当的工厂保护。",
+        "need_category": "interior_build",
+        "affected_feature": "钢琴黑饰面",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 6479,
+    "content": "Tbh, I'd prefer to know what people think and who they support as opposed to paying lip service to you, and then secretly spending millions to do the opposite. ",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 13809,
+    "content": "You are correct, I didn’t think it was a great list at first glance. Would you have any recommendations if we pushed the budget up a bit?",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need recommendations for better cars if I increase my budget.",
+        "need_category": "competition",
+        "affected_feature": null,
+        "importance": "high",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 4449,
+    "content": "I'm considering the Model Y and the 7X at the moment. If the 7GT is going to be introduced this year, that will instantly become my #1 pick.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I want the 7GT to be introduced this year so I can buy it instead of the Model Y or 7X.",
+        "need_category": "purchase_motivation",
+        "affected_feature": null,
+        "importance": "critical",
+        "satisfaction": "neutral"
+      }
+    ]
+  },
+  {
+    "post_id": 12903,
+    "content": "Oh also, the middle row is really comfortable. Great seats. One other thing we like is that we reckon our dog will be able to lie on the floor between the two middle row seats - or easily get onto the third row seats without seats needing to be folded down etc ",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要第二排座椅非常舒适。",
+        "need_category": "ride_comfort",
+        "affected_feature": "第二排座椅",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要我的狗能轻松躺在第二排座椅之间的地板上，或者方便地进入第三排座椅，而无需折叠座椅。",
+        "need_category": "practicality",
+        "affected_feature": "车内空间布局",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 15496,
+    "content": "That was definitely not my experience the last few times. Mind, that wasnt the current model, in saying that",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 2959,
+    "content": "Yeh. That's why Seat has said enough is enough. They want it ASAP. How can veedub be so hopeless? Audi got it working.",
+    "ai_extracted_needs": []
+  },
+  {
+    "post_id": 760,
+    "content": "I bought this car new in 2014. It is my favourite car ever. It's comfortable, quiet and spacious. Lots of boot space which is great when you have a little one....who comes with a lot. I feel safe and secure, and know my son is too. I get it serviced yearly and have never had an issue with it. It is also extremely fuel efficient. Doesn't have all the bells and whistles of newer versions but I'm ok with that. It makes me happy to drive in it and that's good enough for me",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要一辆舒适、安静、宽敞的车，有足够的后备箱空间来放孩子的东西。",
+        "need_category": "ride_comfort",
+        "affected_feature": "座椅、NVH、后备箱",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆安全可靠，让我和我的孩子感到安全。",
+        "need_category": "reliability_safety",
+        "affected_feature": "安全配置",
+        "importance": "critical",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆燃油效率高。",
+        "need_category": "fuel_efficiency",
+        "affected_feature": "发动机",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆保养方便，每年保养一次且没有出过问题。",
+        "need_category": "after_sales",
+        "affected_feature": "保养服务",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我不需要最新的科技配置，现有的就足够了。",
+        "need_category": "tech_software",
+        "affected_feature": "车机系统",
+        "importance": "low",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 322,
+    "content": "Reviewed posted End Oct 2025\nThis might seem a bit lengthy, but if you are thinking of buying a CX5 it’s the kind of thing you want to know. Compromises often have to made when buying a car, so knowing which ones you are willing to make helps in the decision making process. I’m sure I’ve missed something; hopefully it’s not too important to you.\nBought a new Mazda CX-5 Maxx Sports produced Dec 2024 (have been driving for a few months)\n\nWhat I like:\n\nI enjoy driving it (we’re off to a good start)\nI find the seats are comfortable\nThe vision is good\nThe brakes work well\nI find steering wheel is pleasing to hold and turn\nThe tyres are great (costly to replace but still good)\nThe acceleration is ok (not amazing) but ok, and Sports mode is a bit better.\nThe rear seats are comfortable (so I have been told by passengers)\nThe interior is nicely appointed\nI like the ‘Heads up display’. I get that it tends to be a ‘love it or hate it thing’ but it can be turned off.\nI found the cruise control easy to use (which I didn’t find on a Rav4 I hired).\nI find the dash display quite good.\nThe hands free telephone is great, easy to use and very clear.\nThe sound system is good (not that I’m much of an expert, but son (who always plays music in his car) thinks so too\nPaint work is beautiful (at the moment)\nI find the boot space (and the adjustable floor) adequate for me (it’s an individual thing)\nGoes up hills no problem\nOk with turn signal sound (can be adjusted a bit)\nThe cross traffic alert when",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need a sliding center console armrest for comfort on long drives.",
+        "need_category": "interior_build",
+        "affected_feature": "center console armrest",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "I need auto-folding side mirrors that close automatically when I park.",
+        "need_category": "tech_software",
+        "affected_feature": "auto-folding side mirrors",
+        "importance": "medium",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "I want a touch screen option for the infotainment system.",
+        "need_category": "tech_software",
+        "affected_feature": "infotainment touch screen",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "I want the engine to be quieter during acceleration.",
+        "need_category": "ride_comfort",
+        "affected_feature": "engine noise",
+        "importance": "medium",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "I need adjustable headrests that tilt to avoid neck pain.",
+        "need_category": "ride_comfort",
+        "affected_feature": "headrest adjustability",
+        "importance": "high",
+        "satisfaction": "very_dissatisfied"
+      },
+      {
+        "need_text": "I want stronger tailgate lift arms that self-lift.",
+        "need_category": "practicality",
+        "affected_feature": "tailgate lift arms",
+        "importance": "medium",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "I want to be able to turn off the adaptive cruise control's automatic distance braking.",
+        "need_category": "tech_software",
+        "affected_feature": "adaptive cruise control automatic braking",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      },
+      {
+        "need_text": "I want to permanently disable the auto engine start/stop feature.",
+        "need_category": "tech_software",
+        "affected_feature": "auto engine start/stop",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "I want the passenger side mirror to be the same size as the driver's side for accurate lane change visibility.",
+        "need_category": "driving_dynamics",
+        "affected_feature": "side mirror size",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "I need a more intuitive infotainment system with better user interface.",
+        "need_category": "tech_software",
+        "affected_feature": "infotainment system usability",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      },
+      {
+        "need_text": "I need a touch screen for using Google Maps to avoid distraction while driving.",
+        "need_category": "tech_software",
+        "affected_feature": "touch screen for navigation",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      },
+      {
+        "need_text": "I want the fuel consumption display to be accurate and match my own calculations.",
+        "need_category": "fuel_efficiency",
+        "affected_feature": "fuel consumption display accuracy",
+        "importance": "medium",
+        "satisfaction": "dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 727,
+    "content": "The RAV4 is wildly popular. If you want a hybrid, you'll be waiting for months after you place your order at the dealership. \n\nIs it worth the wait? If you're after a reliable, efficient, comfortable and spacious SUV with a rugged edge to it, it's hard to beat. \n\nYou could cross shop a Subaru Forester Hybrid, but its hybrid system just isn't as good as Toyota's system. \n\nYou want a RAV4 because you're either upgrading from your old one, or find most modern SUVs a little tame and rounded. \n\nThe RAV4 retains some 'rugged' elements, like chunky dials and buttons, but is mostly a regular Toyota SUV on the inside. \n\nThis slightly-above entry-level spec RAV4 is a fine choice for those interested in some minor creature comforts like a reversing camera, 'premium' fabric seats, dual-zone climate controls and 18-inch wheels. \n\nWith plenty of ground clearance, smaller wheels and spongey suspension - the RAV4 provides a relaxed ride across most surfaces you're going to encounter day-to-day. \n\nA regen mode is available too, meaning you can maximise your time driving on pure EV power compared to some other hybrids too. \n\nAdd in 542L of boot space, and it's a great all-rounder. \n\nDuring my drive with the RAV4, I never wished for an AWD system. This FWD set-up is suitable for most, and the default drivetrain I'd recommend for most buyers. That's unless you're needing to drive on unsealed surfaces more often than not. \n\nThe RAV4 isn't exciting, and it's lost a little of its off-road charm it ",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要一辆可靠、高效、舒适且宽敞的SUV，同时带有一些粗犷风格。",
+        "need_category": "purchase_motivation",
+        "affected_feature": null,
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要丰田的混合动力系统，因为比其他品牌（如斯巴鲁）的混合动力系统更好。",
+        "need_category": "fuel_efficiency",
+        "affected_feature": "混合动力系统",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要RAV4保留一些粗犷元素，比如厚实的旋钮和按钮。",
+        "need_category": "interior_build",
+        "affected_feature": "内饰设计",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要一些基本舒适配置，如倒车摄像头、高级织物座椅、双区自动空调和18英寸轮毂。",
+        "need_category": "ride_comfort",
+        "affected_feature": "舒适配置",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆有足够的离地间隙、小轮毂和柔软的悬挂，以提供轻松的日常驾驶体验。",
+        "need_category": "ride_comfort",
+        "affected_feature": "悬挂系统",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要再生模式，以便最大化纯电驾驶时间。",
+        "need_category": "fuel_efficiency",
+        "affected_feature": "再生制动模式",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要542升的后备箱空间。",
+        "need_category": "practicality",
+        "affected_feature": "后备箱容积",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我不需要四驱系统，前驱设置适合我，除非我经常在非铺装路面行驶。",
+        "need_category": "driving_dynamics",
+        "affected_feature": "驱动形式",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要一辆省油、舒适、能把我从A点带到B点的方正中型SUV。",
+        "need_category": "purchase_motivation",
+        "affected_feature": null,
+        "importance": "high",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 330,
+    "content": "It has a very common seatbelt fault issue. My 6 year CX-5 is minimally used, and the rear seatbelt won’t retract now. Found out it is a very wide spread issue and if you try to get it fix, the dealer will slug u with a hefty non-refundable diagnostic fee and u are basically trying your lucky to get replacement covered. The HQ hotline is condescending and gave only roundabout answers to nowhere. Now I can understand why ACCC/Federal Court handed down a $11.5 millions penalty to Mazda! I will stay away as compromised seatbelt is the least you want when you have kids in the car!",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need the rear seatbelt to retract properly without issues.",
+        "need_category": "reliability_safety",
+        "affected_feature": "rear seatbelt retractor",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      },
+      {
+        "need_text": "I need the dealer to fix the seatbelt issue without charging a non-refundable diagnostic fee.",
+        "need_category": "after_sales",
+        "affected_feature": "dealer service",
+        "importance": "high",
+        "satisfaction": "very_dissatisfied"
+      },
+      {
+        "need_text": "I need Mazda's customer service to be helpful and not condescending.",
+        "need_category": "after_sales",
+        "affected_feature": "customer hotline",
+        "importance": "high",
+        "satisfaction": "very_dissatisfied"
+      },
+      {
+        "need_text": "I need the vehicle to be reliable, especially safety-related components like seatbelts.",
+        "need_category": "reliability_safety",
+        "affected_feature": "seatbelt system",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 789,
+    "content": "This is our 3rd RAV4. We just keep coming back because of the quality, reliability, practicality and space that the RAV4 offers compared to its mid size 4x4 competitors. We've never had one mechanical problem with our RAV4s. Invest in some good rubber like BFG for off-road or a wider profile tire for superior grip. Also impressed with the fuel economy. Heated seats in winter are amazing!",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need a vehicle with proven quality and reliability, as I've never had mechanical problems with my previous RAV4s.",
+        "need_category": "reliability_safety",
+        "affected_feature": null,
+        "importance": "critical",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need a vehicle that offers practicality and space compared to mid-size 4x4 competitors.",
+        "need_category": "practicality",
+        "affected_feature": null,
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need good fuel economy.",
+        "need_category": "fuel_efficiency",
+        "affected_feature": null,
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need heated seats in winter.",
+        "need_category": "ride_comfort",
+        "affected_feature": "heated seats",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 811,
+    "content": "Had our 2022 XC60 for 6 months, so we have given it a chance.  We purchased this as our first luxury car and as a way to lower our carbon footprint.\n\nFirst the GOOD:\n- Electric Engine is powerful and quiet. \n- The drive selections work very well in managing the battery (like putting it on Hold)\n- Airbag suspension is very (very) comfortable\n- Seats are amazing\n- Remote software works though it would be nice to have more functions as it feels like a bit of an afterthought.\n\nNow the Bad:\n- The Automotive Software is very poor; phones pick up randomly; too often I get a blank screen and I have to reboot.  On my first service, they had to upgrade the software to 2.0 - it took them almost three weeks, during which I did not have my luxury car.\n- Safety System is flawed.  The sensors cannot be turned off, so when you back down an even slightly steep driveway, the emergency brake jams on, and you hurt your back (started seeing a chiropractor).  A few times I have had people walk in front of the car and it is happy to accelerate into their legs.  The Skoda picks it up every time.\n- The Applications are poor; Spotify does not work half the time; applications I can get through AndroidAuto on my cheap little Skoda I cannot get in my Volvo\n\n\nConclusion - Volvo is a great car manufacturer but not a computer company.  For that reason, I expect they went with Google but whereas AndroidAuto is great the software being run by Volvo is not.  Had I known all this I would not have purchased this",
+    "ai_extracted_needs": [],
+    "error": "Expecting ',' delimiter: line 87 column 1 (char 2516)"
+  },
+  {
+    "post_id": 460,
+    "content": "Great car highly recommended, no issues in 3.5 years great drive. Good quality, easy to maintain, minimal servicing . Good fuel economy, smooth driving ..",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要一辆驾驶体验好、质量可靠、维护成本低、燃油经济性好的车。",
+        "need_category": "driving_dynamics",
+        "affected_feature": "驾驶体验",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆质量好，没有故障。",
+        "need_category": "reliability_safety",
+        "affected_feature": "质量",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆维护简单，保养成本低。",
+        "need_category": "after_sales",
+        "affected_feature": "维护保养",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆燃油经济性好。",
+        "need_category": "fuel_efficiency",
+        "affected_feature": "燃油经济性",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆驾驶平顺。",
+        "need_category": "driving_dynamics",
+        "affected_feature": "平顺性",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 230,
+    "content": "So much space in a small bit of Land Rover. I love it alot of Tech and its all cleverly designed and thought of...great on fuel....I should of bought one of these ages ago.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要一辆空间利用率高的小型SUV。",
+        "need_category": "practicality",
+        "affected_feature": "空间设计",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆配备大量科技配置且设计巧妙。",
+        "need_category": "tech_software",
+        "affected_feature": "科技配置",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆燃油经济性好。",
+        "need_category": "fuel_efficiency",
+        "affected_feature": "燃油经济性",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 219,
+    "content": "My husband bought the AWD Sea Lion 6, only 3 days old, landed in Australia \nA few weeks ago. Beautiful, spacious and luxurious. Car bought under novated lease, FleetPlus were amazing, as well, to help us take advantage of the FBT benefits which ends Mar/April 2025.  Great call from BYD to bring this Phev model to Australian market now, at such good value for money.  \nMy husband was very happy with the BYD sales staff at Alexandria Sydney BYD, Alan was very helpful.  \nThis suits our family very much and look forward to driving it soon myself, although I'll take my time before I drive it, there's a lot to get used to.  We opted to purchase the full after care package to protect the car and bought the dash camera BYD offered, as it's under the novated lease we want to look after this car. Shame about no spare tyre, but will deal with it . Speaking of tyres I  do wish they were Bridgestone tyres  or something similar, looking forward to when we get to change them. Sitting in the back is so roomy, I did at times feel slight bumps on the road from the back, but the pros definitely far outweighs the cons on offer. This is our first phev or environmentally friendly car we've owned. So feel good driving it. The car is very unpretentious and yet luxurious at the same time, without trying too hard. We've had a few heads turn as we drive by already.  I do like the small badges at the rear of the car, BYD instead of the whole phrase, as well as the small badge on the left bottom rear of c",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need a car with a spare tyre.",
+        "need_category": "practicality",
+        "affected_feature": "spare tyre",
+        "importance": "medium",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "I wish the tyres were Bridgestone or similar quality.",
+        "need_category": "ride_comfort",
+        "affected_feature": "tyres",
+        "importance": "low",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "I want a car with good rear seat comfort and minimal road bumps felt from the back.",
+        "need_category": "ride_comfort",
+        "affected_feature": "rear suspension",
+        "importance": "medium",
+        "satisfaction": "neutral"
+      },
+      {
+        "need_text": "I need a car with a karaoke function and compatible microphone.",
+        "need_category": "tech_software",
+        "affected_feature": "karaoke function",
+        "importance": "low",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I love the automated sunroof cover; I wish Tesla had this feature.",
+        "need_category": "tech_software",
+        "affected_feature": "automated sunroof cover",
+        "importance": "low",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I like using voice commands to control car functions without lifting a finger.",
+        "need_category": "tech_software",
+        "affected_feature": "voice command",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I prefer to drive with the rear camera on for better visibility compared to the rear view mirror.",
+        "need_category": "tech_software",
+        "affected_feature": "rear camera display",
+        "importance": "low",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I want a car that is good value for money under novated lease with FBT benefits.",
+        "need_category": "fbt_lease",
+        "affected_feature": "novated lease",
+        "importance": "critical",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need a spacious and luxurious car that is environmentally friendly (PHEV).",
+        "need_category": "purchase_motivation",
+        "affected_feature": null,
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I want a car with good after care package and dash camera options.",
+        "need_category": "after_sales",
+        "affected_feature": "after care package, dash camera",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I appreciate the subtle badging (BYD instead of full phrase, dmi-AWD).",
+        "need_category": "brand_perception",
+        "affected_feature": "badging",
+        "importance": "low",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I want a car that turns heads and is unpretentious yet luxurious.",
+        "need_category": "brand_perception",
+        "affected_feature": null,
+        "importance": "low",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 444,
+    "content": "Purchased my Mazda CX5 in August 2014 from John Newel Mazda - Alexandria. Comfortable, easy to drive, very economical on fuel. The interior is luxurious without the price tag.  It is a medium size SUV, providing adequate legroom, boot storage and a feeling of being a sturdy safe car. After service at John Newel brilliant....high focus on customer experience. I will continue to purchase Mazda vehicles from this dealership in future as will my family.\n\n",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need a comfortable and easy-to-drive car.",
+        "need_category": "driving_dynamics",
+        "affected_feature": null,
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need a fuel-efficient car.",
+        "need_category": "fuel_efficiency",
+        "affected_feature": null,
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need a car with a luxurious interior at a reasonable price.",
+        "need_category": "interior_build",
+        "affected_feature": null,
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need a medium-sized SUV with adequate legroom and boot storage.",
+        "need_category": "practicality",
+        "affected_feature": null,
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need a sturdy and safe car.",
+        "need_category": "reliability_safety",
+        "affected_feature": null,
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need excellent after-sales service with high focus on customer experience.",
+        "need_category": "after_sales",
+        "affected_feature": null,
+        "importance": "high",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 532,
+    "content": "Absolutely love my new cx5. Great looking. Plenty in car space. The Maxx version had blackspot sensor and auto stops engine at red lights. It also comes with reverse camera. I have chosen to add front parking sensor only cost less than 200 with Mazada. will recommend cx5 to others.\n\n",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要车辆外观好看",
+        "need_category": "purchase_motivation",
+        "affected_feature": "外观设计",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车内空间充足",
+        "need_category": "practicality",
+        "affected_feature": "车内空间",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要盲点监测功能",
+        "need_category": "tech_software",
+        "affected_feature": "盲点监测",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要自动启停功能",
+        "need_category": "fuel_efficiency",
+        "affected_feature": "自动启停",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要倒车摄像头",
+        "need_category": "tech_software",
+        "affected_feature": "倒车摄像头",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要前驻车雷达",
+        "need_category": "tech_software",
+        "affected_feature": "前驻车雷达",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 848,
+    "content": "Having owned a 2011 XC60 for 4 years we just bought another more recent  model from a relative and it is even better, The R Design/Polestar has some small but valuable extras and is slightly quieter with better tyres for highway driving. We live in the country on a dirt road and it is fantastic.\n\n",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need a vehicle that is quiet and has good tires for highway driving.",
+        "need_category": "ride_comfort",
+        "affected_feature": "tires",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need a vehicle that performs well on dirt roads.",
+        "need_category": "driving_dynamics",
+        "affected_feature": "suspension",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 691,
+    "content": "38K KMS in 18 months and loving it. We look for reasons to jump in a go for a drive. We charge with rooftop solar and have an intelligent 7kw Zappi home charger.  We load small crates in the back with our forklift as we use it in our business. It is so quiet and peaceful to drive and yet so powerful.  We have been on a few trips and used a Supercharger once.  There is a lot of anti EV misinformation spread by people who have never owned or driven an EV so beware. We couldn't be happier at this stage.  We are averaging 13.1kW/hrs per 100.  I have a 40km metro run to our warehouse I do a few times per week and often try hypermiling by drafting behind trucks etc.  So far our best result is 9.1kW/hr/100km but the average for that trip is about 11.5.  Have made a few visual mods such as 3M marine vinyl on the glass roof which cut down the heat substantially, a rear lip spoiler and 20\"alloys.  Our tyres were not yet due for replacement but I had some aftermarket 20\" alloys so we bought some Delmax Ultima Sport SUV tyres which are load rated for the Tesla for $150 ea fitted.  Road noise and rolling resistance have both increased a small amount but we saved about $1200-$1600 over what the Michelin or Hankook EV tyres we going to cost us.  Time will tell but we are extremely happy with the Y.  Our business has saved about $5000 over 18 months on what we would have spent on diesel and servicing of our Isuzu diesel ute.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need a car that is enjoyable to drive and makes me want to drive it.",
+        "need_category": "driving_dynamics",
+        "affected_feature": "driving experience",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need to be able to charge at home using rooftop solar and a smart charger.",
+        "need_category": "range_charging",
+        "affected_feature": "home charging",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need the car to be quiet and peaceful to drive.",
+        "need_category": "ride_comfort",
+        "affected_feature": "NVH",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need the car to be powerful.",
+        "need_category": "driving_dynamics",
+        "affected_feature": "acceleration",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need low energy consumption, ideally around 13 kWh/100km or less.",
+        "need_category": "fuel_efficiency",
+        "affected_feature": "energy consumption",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need the car to have a glass roof that can be treated to reduce heat.",
+        "need_category": "ride_comfort",
+        "affected_feature": "glass roof",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need affordable tyre options that are load-rated for the car.",
+        "need_category": "price_value",
+        "affected_feature": "tyres",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need the car to have low running costs, saving money on fuel and servicing compared to a diesel ute.",
+        "need_category": "price_value",
+        "affected_feature": "running costs",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need the car to be practical for business use, with ability to load small crates in the back using a forklift.",
+        "need_category": "practicality",
+        "affected_feature": "cargo space",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 696,
+    "content": "We bought a new Tesla Y in Aug 23. We are rural and it was important that we could do the 360km return trip from home to brisbane in one trip, as purchasing it for work and have Animals with us on the trips. I spoke to a person at Tesla to see if we needed the long range one instead, and was emphatically told that the normal one would do that easily. Imagine my horror when I drove home and it went from 100% to 40% in one direction on the first trip. Other notable trips- full at Scone and 200 km to Armidale and arrived with 13% left. THE  2023 TESLA Y HAS A UEABLE RANGE OF ABOUT 240 km of open road driving at 100km hour and in the early 20degree temperatures range. Nowhere near the 455 range advertised. Other than that, and a loud cabin rattle, virtually no handover when buying and not being able to speak to someone directly without hours in hold, we love it. Next year we will trade it in on a different EV and probably not a Tesla due to the above- especially poor contact. Note that we messaged Tesla about this within the first few days and asked for a call back but it never came. Very sad as you would have had a loyalcustomer.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要我的电动车在满载动物的情况下，能够单程行驶360公里往返布里斯班，但实际续航远低于宣传，这让我非常不满。",
+        "need_category": "range_charging",
+        "affected_feature": "续航里程",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      },
+      {
+        "need_text": "我需要车辆在高速公路上以100公里/小时的速度行驶时，实际续航能达到宣传的455公里，但实际只有约240公里。",
+        "need_category": "range_charging",
+        "affected_feature": "续航里程",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      },
+      {
+        "need_text": "我需要车辆没有烦人的车内异响，但我的车有响亮的车内嘎嘎声。",
+        "need_category": "ride_comfort",
+        "affected_feature": "NVH",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我需要购车时有完整的交车流程，但几乎没有交车过程。",
+        "need_category": "buying_process",
+        "affected_feature": "交车流程",
+        "importance": "medium",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我需要能够直接联系到特斯拉客服，但等待数小时无人接听，且请求回电从未得到回应。",
+        "need_category": "after_sales",
+        "affected_feature": "客户服务",
+        "importance": "high",
+        "satisfaction": "very_dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 3,
+    "content": "4th edit update\n\nSoftware update has been done. So far so good. I’m back to being a happier customer. \nMy comments on the way this has been handled remain. Audi Australia told me it would be this year and had no idea when it would occur.  Customer updates and communication were poor. \n\n\n\n3rd edit\n\nSoftware update has been released it appears. Audi Australia said not this year but maybe they popped their skates on and decided that great customer service required this. I’m hoping for a full restoration to full battery charge ability within the next few weeks. Watch out for the next edit because if it goes well i may  have  a change  of heart on the car but not the salesperson I bought it from. \n\n2nd edit\n\nSpoke to car salesman who said that they can do nothing hand balled me to Audi Australia.  Won’t be buying an Audi again and certainly not a hybrid or electric.  No after care service at all\n\n Ok edit update- the car I intially enjoyed is now subject to recall. Can’t use the battery and no idea when it will be fixed for fear of it catching fire. So I paid over $90k for a car to reduce my carbon footprint and now it can only be used on fossil fuel until a date yet to be decided. Unlikely to be this year.  Thumbs down. Don’t buy this model. I’ve offered to accept a swap to the newer model with no known battery catching alight  issues or receive a full refund, and I’m yet to receive a response. I’ll update when I hear more.\n\nPrior to the edit update I enjoyed the car. But as at S",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要我的车能够正常使用电池，而不是因为召回而只能使用化石燃料。",
+        "need_category": "reliability_safety",
+        "affected_feature": "电池系统",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      },
+      {
+        "need_text": "我需要奥迪提供更好的客户服务和沟通，及时告知我软件更新的时间。",
+        "need_category": "after_sales",
+        "affected_feature": "客户服务",
+        "importance": "high",
+        "satisfaction": "very_dissatisfied"
+      },
+      {
+        "need_text": "我需要车辆具备自动锁车功能（walk away auto lock）。",
+        "need_category": "tech_software",
+        "affected_feature": "自动锁车功能",
+        "importance": "medium",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我需要手套箱空间更大一些。",
+        "need_category": "practicality",
+        "affected_feature": "手套箱",
+        "importance": "low",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我需要中央扶手箱的开启方式更便捷，而不是用卡扣系统。",
+        "need_category": "interior_build",
+        "affected_feature": "中央扶手箱",
+        "importance": "low",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我需要车辆在碰撞时能提供良好的保护，就像我被追尾时那样。",
+        "need_category": "reliability_safety",
+        "affected_feature": "碰撞安全系统",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 57,
+    "content": "Purchased a Q5 in 2010. Over the last year the change down from 2nd to 1st gear is severe; like a jolt. In the last month the car has been stalling the engine when changing down. Would any know what the problem is and solution?\r\nOverall I've been very happy with the car and would not hesitate to purchase another Audi.\n\n",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need my Q5's transmission to shift smoothly from 2nd to 1st gear without jolting or stalling.",
+        "need_category": "reliability_safety",
+        "affected_feature": "Transmission",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 321,
+    "content": "I bought a Mazda CX-5B 10 months ago. For the most part I really love it. But there's one feature that's a deal killer. Knowing what I know now,  I wouldn't buy it again. The remote key is a piece of junk. I've had to press the buttons up to 15 times to get it to work. Lock and unlock. And if you don't lock it,  someone can hop in, start it, and drive it away. I've tried new batteries. I've tried both keys it came with. It's downright dangerous. I also own a Mazda 6. Never had a problem. Until Mazda fixes this,  stay away.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要遥控钥匙能够可靠地锁车和解锁，不能有延迟或失效问题，否则存在安全隐患。",
+        "need_category": "reliability_safety",
+        "affected_feature": "遥控钥匙",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 71,
+    "content": "This review will be coming from a daily driver DAD with 2 kids:-) We traded our X1 sDrive 20i to an X3 M40i and one of best decisions we made. We got one with 30k on mileage, but heavily optioned like lumbar support, ambient lightning, panoramic sunroof, 3 zone climate control, Harman Kardon etc. In addition, the Service Inclusive Plus still valid for another 2 years which is great.\n\nTransition from a smaller compact SUV is a bit of change, from a driver perspective it is taller, wider, but gives better views and driving experience is excellent. The sports seats have broad shoulders and lots of adjustment I can make which includes the front passenger ones and wife loves it. She indicated its very comfortable and she can sleep on long drives. Most of the days, its Urban driving, school drops off/pickup, work, shopping, and its easy to manuever within traffic and cruise accross town. The only downside I could say is it takes a while to move from a idle (light) but once I reach 20kms it moves so quickly and smooth. Steering wheel is fat but great on hands and also smooth and adapts to the current speed. With adaptive suspension the ride is soft even we have 21\" wheels, passing through speed bumps were not that harsh and on the zone with 90k limit or higher and its really smooth, the only noise you can hear could be wind hitting side mirrors and through run flat tyres. On bend roads, its sharp and agile even its a bigger car, could be the wide rear tyres. We mostly on Comfort Mod",
+    "ai_extracted_needs": [],
+    "error": "Unterminated string starting at: line 91 column 7 (char 2502)"
+  },
+  {
+    "post_id": 187,
+    "content": "Sports Diesel aptly describes this car, with the 3.0l twin turbo diesel capable of propelling the big car smoothly with sports-car like performance. Annual service costs are less than our 2004 Nissan Navara and comparable with our 2007 Suzuki SX4 but the level of dealer service leaves the other 2 marques cold. Averages 8.0l/100km on a long trip and we get around 9.0l/100km on hilly drives (80%rural/20%urban).\r\nPlenty of room, solid and sure footed. We have owned over 20 vehicles from different makers over the years and this one is undisputedly the best.\nComfort, performance, reliability and roomy interior.\nIf you use a lead-acid battery, be prepared to replace it every 20 months maximum. These cars should have been supplied with Absorbent Glass Matt Batteries and you would be crazy to choose anything else as a replacement. Dinky sized spare wheel is a joke, as is the replacement cost of run-flat tyres (quoted at $3200 a set from Bridgestone). Non run flat Atturo tyres are a great alternative and only cost us $600 a set (35000km so far and are only half worn)!",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要车辆有强劲的动力和运动性能，同时是柴油发动机。",
+        "need_category": "driving_dynamics",
+        "affected_feature": "3.0L twin turbo diesel engine",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆保养费用低，与我的其他车辆相当。",
+        "need_category": "after_sales",
+        "affected_feature": "annual service cost",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要经销商服务水平高，比其他品牌好。",
+        "need_category": "after_sales",
+        "affected_feature": "dealer service",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆油耗低，长途约8.0L/100km，山路约9.0L/100km。",
+        "need_category": "fuel_efficiency",
+        "affected_feature": "fuel consumption",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆内部空间宽敞。",
+        "need_category": "practicality",
+        "affected_feature": "interior room",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆可靠耐用。",
+        "need_category": "reliability_safety",
+        "affected_feature": null,
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆配备AGM电池，而不是普通铅酸电池，因为铅酸电池寿命短。",
+        "need_category": "reliability_safety",
+        "affected_feature": "battery type",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我需要备胎是全尺寸的，而不是小尺寸备胎。",
+        "need_category": "practicality",
+        "affected_feature": "spare wheel",
+        "importance": "medium",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我需要轮胎更换成本低，防爆胎太贵，我选择了非防爆胎。",
+        "need_category": "price_value",
+        "affected_feature": "tire replacement cost",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 341,
+    "content": "Ride is harsh my Bt 50 is better. sat nav is complex to be kind takes to long to put in can't beat a touch screen",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我希望我的车乘坐更舒适，悬挂不要那么硬。",
+        "need_category": "ride_comfort",
+        "affected_feature": "悬挂系统",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我希望导航系统更简单易用，输入地址更快，最好有触摸屏。",
+        "need_category": "tech_software",
+        "affected_feature": "导航系统",
+        "importance": "medium",
+        "satisfaction": "dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 678,
+    "content": "I’ve owned my 2023 Tesla Model Y Long Range for a while now, and this review is based entirely on my real‑world experience. It’s not perfect, but it’s still one of the most enjoyable cars I’ve ever driven.\n\n\nLIKES\n\n\nDriving Experience\n- Instant acceleration makes merging and overtaking effortless.\n\n- Quiet around town and very stable on highways.\n\n\nSeats and Comfort\n- Front seats are large and supportive.\n\n- All seats are heated.\n\n- Rear legroom is generous.\n\n\nTech and Display\n- Touchscreen is bright and responsive.\n\n- Dashcam and Sentry Mode work reliably.\n\n- Dashcam footage made my “not at fault” insurance claim very easy.\n\n- Software updates genuinely improve the car.\n\n\nMobile App\n- Pre‑heat or cool the cabin.\n\n- View cameras and dashcam clips.\n\n- Lock/unlock the car.\n\n- Book service appointments.\n\n\nPracticality\n- Huge boot with under‑floor storage.\n\n- Frunk is useful.\n\n- Cabin feels open and airy.\n\n\nServicing\n- Minimal routine servicing.\n\n- Mobile service is convenient.\n\n\nSupercharging Network\n- Consistently cheaper than Chargefox/Evie in my experience.\n\n- VIC/NSW Superchargers ~45c/kWh vs 65c+ elsewhere.\n\n- Reliable and easy to use.\n\n\nApps and OTA Updates\n- Frequent updates.\n\n- Some US apps not available in Australia.\n\n- YouTube/Netflix available while parked.\n\n- Other services work via the browser.\n\n\nDISLIKES\n\n\nDriving Experience\n- Ride is firm on Australian coarse‑chip roads.\n\n- Auto Lane Keep can feel inconsistent.\n\n- Regenerative braking takes time to adjust to.\n\n\nSe",
+    "ai_extracted_needs": [],
+    "error": "Unterminated string starting at: line 92 column 7 (char 3121)"
+  },
+  {
+    "post_id": 164,
+    "content": "The driving experience is amazing not much noise, easy to handle and great performance. The interior in mine is cream and it looks amazing I also have great legroom and the dashboard is very fancy. This is where the bad part comes it is really expensive to maintain i.e, fuel, oil, maintenance, brakes and etc. are super costly.\n\n",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I want a car with amazing driving experience, low noise, easy handling, and great performance.",
+        "need_category": "driving_dynamics",
+        "affected_feature": "driving dynamics",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I want a car with a nice interior, including cream color, great legroom, and fancy dashboard.",
+        "need_category": "interior_build",
+        "affected_feature": "interior design and materials",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need a car that is not expensive to maintain, including fuel, oil, maintenance, and brakes.",
+        "need_category": "after_sales",
+        "affected_feature": "maintenance costs",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 770,
+    "content": "Love my Rav 4 - bought second hand from Toyata dealer. It had done a lot of km but good service history - 80k when bought but we drove it from Mel to Perth 5 weeks after purchasing! There and back and not one hitch! Ecomonimcal to run but it is a diesel - We upgraded from a Coralla and happy we did - much more comfortable and surprisingly spacious in back seats. Body work a little light weight but all cars seem to be like that now. I agree with others the suspension is AWFUL - can't believe they got away with this for a SUV. Others brands I tried were so much better in that department - but is is super reliable and I would always buy Toyota as we do long drives and I trust the brand..... \nCup holders really badly positioned - get a practical woman to design them in the next model Toyota!!!",
+    "ai_extracted_needs": [
+      {
+        "need_text": "I need better suspension comfort in my SUV, as the current suspension is awful.",
+        "need_category": "ride_comfort",
+        "affected_feature": "suspension",
+        "importance": "high",
+        "satisfaction": "very_dissatisfied"
+      },
+      {
+        "need_text": "I need better positioned cup holders in the next model.",
+        "need_category": "practicality",
+        "affected_feature": "cup holders",
+        "importance": "medium",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "I need a reliable car for long drives, and I trust Toyota for that.",
+        "need_category": "reliability_safety",
+        "affected_feature": null,
+        "importance": "critical",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need a fuel-efficient car, and my diesel RAV4 is economical to run.",
+        "need_category": "fuel_efficiency",
+        "affected_feature": "fuel economy",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "I need a comfortable and spacious car, and the RAV4 is more comfortable and spacious than my previous Corolla.",
+        "need_category": "ride_comfort",
+        "affected_feature": "rear seat space",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 571,
+    "content": "Very good in all aspects and features. Love it. We bought it and travelled from NSW to Brisbane each end of the year and it is comfortable and run smoothly without any faults. It was our choice and  Mazda company we bought it have been very servicing it so far so good so we are no regretting any bit.\n\n",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要车辆在长途旅行中舒适且运行平稳，没有故障。",
+        "need_category": "ride_comfort",
+        "affected_feature": "悬挂系统",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要经销商提供良好的售后服务。",
+        "need_category": "after_sales",
+        "affected_feature": "售后服务",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 240,
+    "content": "Horrible car.  Rear brakes went out at 28,000 miles. Vehicle is only two years old.  Dealer stated not under warranty even though it’s an electronic issue that only wore out the rear driver break.  Cost $1100. So many problems with this car.  DO NOT BUY!",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我希望车辆的后刹车在正常使用下不会过早磨损，并且保修能覆盖电子系统导致的刹车问题。",
+        "need_category": "reliability_safety",
+        "affected_feature": "后刹车",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      },
+      {
+        "need_text": "我希望车辆在保修期内出现的问题能得到免费维修，而不是自费承担高昂费用。",
+        "need_category": "after_sales",
+        "affected_feature": "保修服务",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 191,
+    "content": "We recently purchased a 2006  X5 and are delighted. Definitely the Ultimate Driving Experience. A dream to drive. Supremely solid and stylish.    Diesel is very economical.        Amazing acoustics.....  it makes us smile every time.  If on going costs are a concern find a good mechanic that has appropriate BMW equipment and many $$$$$'s will be saved. Best to get oil change every 7,000 kms or so for maximum protection \r\nThe X5 is very thoughtfully designed and definitely sets the benchmark for other luxury car makers to follow.\n\n",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要一辆驾驶体验极佳的汽车，转向精准、操控灵活，能带来驾驶乐趣。",
+        "need_category": "driving_dynamics",
+        "affected_feature": "转向系统、油门响应",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆燃油经济性好，柴油版油耗低。",
+        "need_category": "fuel_efficiency",
+        "affected_feature": "柴油发动机",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆隔音效果好，音响系统出色。",
+        "need_category": "ride_comfort",
+        "affected_feature": "隔音、音响系统",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆维护成本可控，能找到好的维修店节省费用。",
+        "need_category": "after_sales",
+        "affected_feature": "保养维修",
+        "importance": "high",
+        "satisfaction": "neutral"
+      },
+      {
+        "need_text": "我需要车辆设计精良，做工扎实，外观时尚。",
+        "need_category": "interior_build",
+        "affected_feature": "内饰设计、外观造型",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 320,
+    "content": "I am extremely disappointed with both Mazda Australia and Mazda Melville Service.\n\nAfter several months of follow-ups, stress, delays, and absolutely no accountability, the only thing I received was a repair invoice for over AUD $26,000 — for a car that is worth around AUD $20,000.\n\nThis is beyond unreasonable.\n\nMazda Melville Service keeps saying they are “just a franchise business” and take no real responsibility. Mazda Australia also refuses to help and simply says it is not their problem. The customer is left completely abandoned between the dealer and the manufacturer.\n\nThe most frustrating part is the complete lack of after-sales support. Once they sell the car, it feels like nobody cares anymore. No ownership, no proper customer care, and no willingness to resolve serious issues fairly.\n\nI strongly encourage anyone considering buying a Mazda in Australia to first read the large number of customer complaints and consumer reviews online before making a decision.\n\nMy experience with Mazda has been one of the worst customer service experiences I have ever had in Australia.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要更好的售后支持和保修服务，而不是被经销商和制造商互相推诿。",
+        "need_category": "after_sales",
+        "affected_feature": "售后支持",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      },
+      {
+        "need_text": "我希望维修费用合理，不应超过车辆价值。",
+        "need_category": "price_value",
+        "affected_feature": "维修费用",
+        "importance": "high",
+        "satisfaction": "very_dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 233,
+    "content": "had to have towed 4 times in 2.5 years for DPF. Total lemon - customer service at Land Rover head office is more than terrible. Don't waste your money.",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我希望我的车不要因为DPF问题频繁需要拖车，这辆车在2.5年内被拖了4次，简直是柠檬车。",
+        "need_category": "reliability_safety",
+        "affected_feature": "DPF系统",
+        "importance": "critical",
+        "satisfaction": "very_dissatisfied"
+      },
+      {
+        "need_text": "我需要路虎总部的客户服务更好，目前的客户服务非常糟糕。",
+        "need_category": "after_sales",
+        "affected_feature": "客户服务",
+        "importance": "high",
+        "satisfaction": "very_dissatisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 198,
+    "content": "Bought the car brand new in Jan 2011, excellent build quality, handling awesome for this type of car, performance ok for standard diesel, features outstanding including nav package, hud, major service around $950, excellent service at dealer, stores all cds on car hard drive which is easy to navigate and maintains favourites\nHandling, build quality, music hard drive and playlists\nUnable to get any where near detailed fuel economy of 7.8l/100 best mid 8's",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我需要车辆有出色的操控性能。",
+        "need_category": "driving_dynamics",
+        "affected_feature": "操控",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆有优秀的做工质量。",
+        "need_category": "interior_build",
+        "affected_feature": "做工质量",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要车辆有良好的燃油经济性，达到官方标称的7.8L/100km。",
+        "need_category": "fuel_efficiency",
+        "affected_feature": "燃油经济性",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我需要车辆有出色的音响和媒体功能，包括硬盘存储和播放列表。",
+        "need_category": "tech_software",
+        "affected_feature": "音乐硬盘和播放列表",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我需要经销商提供优质的服务。",
+        "need_category": "after_sales",
+        "affected_feature": "经销商服务",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      }
+    ]
+  },
+  {
+    "post_id": 439,
+    "content": "The entertainment  unit  whe n playing music  from usb memory always restarts thebsame song every time the car is resarted.\r\nDivers you insane.\r\nCar is fantastic  for towing our van. Economy is great.Good  driving position. But the door closure  warning light does not indicate  which door is not closed  properly.\n\n",
+    "ai_extracted_needs": [
+      {
+        "need_text": "我希望娱乐系统在播放USB音乐时，每次重启车辆后能继续播放上次的歌曲，而不是总是从头开始。",
+        "need_category": "tech_software",
+        "affected_feature": "USB音乐播放记忆功能",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我希望车门未关警告灯能具体指示哪个车门没有关好。",
+        "need_category": "reliability_safety",
+        "affected_feature": "车门未关警告灯",
+        "importance": "high",
+        "satisfaction": "dissatisfied"
+      },
+      {
+        "need_text": "我对这辆车的拖拽能力很满意。",
+        "need_category": "practicality",
+        "affected_feature": "拖拽能力",
+        "importance": "high",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我对这辆车的燃油经济性很满意。",
+        "need_category": "fuel_efficiency",
+        "affected_feature": "燃油经济性",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      },
+      {
+        "need_text": "我对这辆车的驾驶位置很满意。",
+        "need_category": "ride_comfort",
+        "affected_feature": "驾驶位置",
+        "importance": "medium",
+        "satisfaction": "satisfied"
+      }
+    ]
+  }
+]

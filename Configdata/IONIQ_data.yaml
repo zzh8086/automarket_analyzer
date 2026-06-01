@@ -1,0 +1,330 @@
+vehicles:
+  # ========== 2026 年款（简化版，仅 4 个配置）==========
+  - canonical_name: "Hyundai_IONIQ_5_2026"
+    display_name: "Hyundai IONIQ 5 (2026)"
+    brand: "Hyundai"
+    category: "EV"
+    segment: "mid_size_suv"
+    market_position: "主流新能源"
+    target_price_range_aud: [76200, 115000]
+
+    variants:
+      # IONIQ 5 基础版 (2026) - RWD, 84kWh
+      - name: "IONIQ 5"
+        price_aud: 76200
+        price_note: "不含上路费，2026年款上调6400澳元，但同配置84kWh车型仅上涨400澳元"
+        drivetrain: "RWD"
+        battery_kwh: 84.0
+        range_wltp_km: 570
+        acceleration_0_100: null  # 未披露
+        top_speed_kmh: null
+        dc_charge_kw: null  # 支持 350kW 快充，具体未披露
+        seating: 5
+        tow_capacity_kg: 1600
+        ground_clearance_mm: 160
+        boot_space_l: 527
+        features_standard:
+          - "keyless_entry"
+          - "wireless_phone_charger"
+          - "wireless_apple_carplay"
+          - "wireless_android_auto"
+          - "digital_instrument_cluster"
+          - "large_center_screen"
+          - "adaptive_cruise_control"
+          - "forward_collision_warning"
+          - "auto_emergency_braking"
+          - "lane_keep_assist"
+          - "blind_spot_monitor"
+          - "rear_cross_traffic_alert"
+          - "traffic_sign_recognition"
+          - "tyre_pressure_monitor"
+          - "isofix"
+          - "curtain_airbags"
+          - "heat_pump"
+          - "panoramic_roof"
+          - "heated_seats"
+          - "multi_zone_climate"
+          - "rear_ac_vents"
+          - "foldable_rear_seats"
+          - "frunk"
+          - "privacy_glass"
+        features_optional: []
+        features_notable_missing: []
+        launch_date: "2025-12"
+        special_note: "2026款全系标配84kWh电池和Digital Key 2.0手机数字钥匙，取消了63kWh入门版本"
+      # Elite (2026) - RWD, 84kWh，20英寸轮毂
+      - name: "Elite"
+        price_aud: 81200
+        price_note: "不含上路费，取代 Dynamiq 命名"
+        drivetrain: "RWD"
+        battery_kwh: 84.0
+        range_wltp_km: 530
+        acceleration_0_100: null  # 未披露
+        top_speed_kmh: null
+        dc_charge_kw: null
+        seating: 5
+        tow_capacity_kg: 1600
+        ground_clearance_mm: 160
+        boot_space_l: 527
+        features_standard:
+          - "keyless_entry"
+          - "wireless_phone_charger"
+          - "wireless_apple_carplay"
+          - "wireless_android_auto"
+          - "digital_instrument_cluster"
+          - "large_center_screen"
+          - "adaptive_cruise_control"
+          - "forward_collision_warning"
+          - "auto_emergency_braking"
+          - "lane_keep_assist"
+          - "blind_spot_monitor"
+          - "rear_cross_traffic_alert"
+          - "traffic_sign_recognition"
+          - "tyre_pressure_monitor"
+          - "isofix"
+          - "curtain_airbags"
+          - "heat_pump"
+          - "panoramic_roof"
+          - "heated_seats"
+          - "multi_zone_climate"
+          - "rear_ac_vents"
+          - "foldable_rear_seats"
+          - "frunk"
+          - "privacy_glass"
+          - "powered_tailgate"
+          - "hud"
+          - "premium_audio"
+        features_optional: []
+        features_notable_missing: []
+        launch_date: "2025-12"
+        special_note: "中配版本，标配 20 英寸轮毂和电尾门，续航因轮毂增大降至530km"
+      # N Line Premium (2026) - AWD, 84kWh
+      - name: "N Line Premium"
+        price_aud: 91700
+        price_note: "不含上路费，取代 Epiq 命名，仅提供 AWD"
+        drivetrain: "AWD"
+        battery_kwh: 84.0
+        range_wltp_km: 495
+        acceleration_0_100: 5.2
+        top_speed_kmh: null
+        dc_charge_kw: null
+        seating: 5
+        tow_capacity_kg: 1600
+        ground_clearance_mm: 160
+        boot_space_l: 527
+        features_standard:
+          - "keyless_entry"
+          - "wireless_phone_charger"
+          - "wireless_apple_carplay"
+          - "wireless_android_auto"
+          - "digital_instrument_cluster"
+          - "large_center_screen"
+          - "adaptive_cruise_control"
+          - "forward_collision_warning"
+          - "auto_emergency_braking"
+          - "lane_keep_assist"
+          - "blind_spot_monitor"
+          - "rear_cross_traffic_alert"
+          - "traffic_sign_recognition"
+          - "tyre_pressure_monitor"
+          - "isofix"
+          - "curtain_airbags"
+          - "heat_pump"
+          - "panoramic_roof"
+          - "heated_seats"
+          - "ventilated_seats"
+          - "heated_rear_seats"
+          - "multi_zone_climate"
+          - "rear_ac_vents"
+          - "foldable_rear_seats"
+          - "frunk"
+          - "privacy_glass"
+          - "powered_tailgate"
+          - "hud"
+          - "premium_audio"
+          - "memory_seats"
+          - "matrix_headlights"
+        features_optional: []
+        features_notable_missing: []
+        launch_date: "2025-12"
+        special_note: "顶配非性能版，标配投影式LED大灯、玻璃全景天窗、通风按摩放松座椅、N Line 外观套件和麂皮内饰"
+      # N Performance (2026) - AWD, 84kWh
+      - name: "N"
+        price_aud: 115000
+        price_note: "不含上路费，上涨约4600澳元，全景玻璃天窗从选配变为标配"
+        drivetrain: "AWD"
+        battery_kwh: 84.0
+        range_wltp_km: 448
+        acceleration_0_100: 3.5
+        top_speed_kmh: 260
+        dc_charge_kw: null
+        seating: 5
+        tow_capacity_kg: 1600
+        ground_clearance_mm: 160
+        boot_space_l: 527
+        features_standard:
+          - "keyless_entry"
+          - "wireless_phone_charger"
+          - "wireless_apple_carplay"
+          - "wireless_android_auto"
+          - "digital_instrument_cluster"
+          - "large_center_screen"
+          - "adaptive_cruise_control"
+          - "forward_collision_warning"
+          - "auto_emergency_braking"
+          - "lane_keep_assist"
+          - "blind_spot_monitor"
+          - "rear_cross_traffic_alert"
+          - "traffic_sign_recognition"
+          - "tyre_pressure_monitor"
+          - "isofix"
+          - "curtain_airbags"
+          - "heat_pump"
+          - "panoramic_roof"
+          - "heated_seats"
+          - "ventilated_seats"
+          - "heated_rear_seats"
+          - "multi_zone_climate"
+          - "rear_ac_vents"
+          - "foldable_rear_seats"
+          - "frunk"
+          - "privacy_glass"
+          - "powered_tailgate"
+          - "hud"
+          - "premium_audio"
+          - "memory_seats"
+          - "matrix_headlights"
+          - "adaptive_suspension"
+          - "sport_suspension"
+          - "adjustable_ride_height"
+        features_optional: []
+        features_notable_missing: []
+        launch_date: "2024-02"
+        special_note: "高性能旗舰版，478kW 峰值功率（N Grin Boost 模式），赛道调校"
+    notes: "2026 年款大幅精简车系（从11个变体减至4个），全系标配84kWh电池和Digital Key 2.0，取消63kWh入门版"
+
+  # ========== 2025 年款（完整变体，含 DYNAMIQ、EPIQ 等）==========
+  - canonical_name: "Hyundai_IONIQ_5_2025"
+    display_name: "Hyundai IONIQ 5 (2025)"
+    brand: "Hyundai"
+    category: "EV"
+    segment: "mid_size_suv"
+    market_position: "主流新能源"
+    target_price_range_aud: [69800, 88800]
+
+    variants:
+      # 基础版 Standard Range - 63kWh RWD（2026款已取消）
+      - name: "Standard Range"
+        price_aud: 69800
+        price_note: "不含上路费，2025款起售价；2026款已取消此配置"
+        drivetrain: "RWD"
+        battery_kwh: 63.0
+        range_wltp_km: 440
+        acceleration_0_100: null
+        top_speed_kmh: null
+        dc_charge_kw: null
+        seating: 5
+        tow_capacity_kg: 1600
+        ground_clearance_mm: 160
+        boot_space_l: 527
+        features_standard: []
+        features_optional: []
+        features_notable_missing: []
+        launch_date: "2024-05"
+        special_note: "2025年款入门配置，配备63kWh电池，2026年款已停产"
+      # 基础版 Extended Range - 84kWh RWD
+      - name: "Extended Range"
+        price_aud: 75800
+        price_note: "不含上路费，2025款"
+        drivetrain: "RWD"
+        battery_kwh: 84.0
+        range_wltp_km: 570
+        acceleration_0_100: null
+        top_speed_kmh: null
+        dc_charge_kw: null
+        seating: 5
+        tow_capacity_kg: 1600
+        ground_clearance_mm: 160
+        boot_space_l: 527
+        features_standard: []
+        features_optional: []
+        features_notable_missing: []
+        launch_date: "2024-07"
+        special_note: "84kWh 长续航后驱版，19英寸轮毂时续航570km"
+      # Dynamiq RWD (2025)
+      - name: "Dynamiq"
+        price_aud: 80800
+        price_note: "不含上路费，2025款"
+        drivetrain: "RWD"
+        battery_kwh: 84.0
+        range_wltp_km: 530
+        acceleration_0_100: null
+        top_speed_kmh: null
+        dc_charge_kw: null
+        seating: 5
+        tow_capacity_kg: 1600
+        ground_clearance_mm: 160
+        boot_space_l: 527
+        features_standard: []
+        features_optional: []
+        features_notable_missing: []
+        launch_date: "2025-09"
+        special_note: "2026款更名为 Elite"
+      # Dynamiq N Line AWD (2025)
+      - name: "Dynamiq N Line"
+        price_aud: 87800
+        price_note: "不含上路费，含 N Line 套件"
+        drivetrain: "AWD"
+        battery_kwh: 84.0
+        range_wltp_km: 495
+        acceleration_0_100: 5.2
+        top_speed_kmh: null
+        dc_charge_kw: null
+        seating: 5
+        tow_capacity_kg: 1600
+        ground_clearance_mm: 160
+        boot_space_l: 527
+        features_standard: []
+        features_optional: []
+        features_notable_missing: []
+        launch_date: "2025-09"
+        special_note: "DYNAMIQ N LINE 版本，25/45 R20 轮胎，配备热泵"
+      # Epiq RWD (2025)
+      - name: "Epiq"
+        price_aud: 84300
+        price_note: "不含上路费，2025款，21英寸轮毂"
+        drivetrain: "RWD"
+        battery_kwh: 84.0
+        range_wltp_km: 515
+        acceleration_0_100: null
+        top_speed_kmh: null
+        dc_charge_kw: null
+        seating: 5
+        tow_capacity_kg: 1600
+        ground_clearance_mm: 160
+        boot_space_l: 527
+        features_standard: []
+        features_optional: []
+        features_notable_missing: []
+        launch_date: "2025-09"
+        special_note: "旗舰 RWD 版本，20英寸轮毂，续航 515km"
+      # Epiq N Line AWD (2025)
+      - name: "Epiq N Line"
+        price_aud: 91300
+        price_note: "不含上路费，2025款，含 N Line 套件"
+        drivetrain: "AWD"
+        battery_kwh: 84.0
+        range_wltp_km: 495
+        acceleration_0_100: 5.2
+        top_speed_kmh: null
+        dc_charge_kw: null
+        seating: 5
+        tow_capacity_kg: 1600
+        ground_clearance_mm: 160
+        boot_space_l: 527
+        features_standard: []
+        features_optional: []
+        features_notable_missing: []
+        launch_date: "2025-09"
+        special_note: "2025年款旗舰 N Line 版本，25/45 R20 轮胎，标配热泵和BOSE音响"
+    notes: "2025年款 IONIQ 5 系列提供63kWh和84kWh双电池选项，RWD与AWD两种驱动形式，起售价69800澳元"

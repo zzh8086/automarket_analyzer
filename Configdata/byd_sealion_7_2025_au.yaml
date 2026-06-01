@@ -1,0 +1,212 @@
+vehicles:
+  - canonical_name: "BYD_Sealion_7"
+    display_name: "BYD Sealion 7"
+    brand: "BYD"
+    category: "EV"
+    segment: "mid_size_suv"
+    market_position: "主流高性价比电动SUV，对标Tesla Model Y，以丰富标配和激进定价为核心卖点"
+    target_price_range_aud: [48990, 63990]
+
+    variants:
+      - name: "Dynamic"
+        price_aud: 48990
+        price_note: "预估价格，不含上路费，预计2025年Q3正式上市"
+        drivetrain: "RWD"
+        battery_kwh: 71.8
+        range_wltp_km: 414
+        acceleration_0_100: 7.3
+        top_speed_kmh: 0
+        dc_charge_kw: 110
+        seating: 5
+        tow_capacity_kg: 750
+        ground_clearance_mm: 140
+        boot_space_l: 500
+        features_standard:
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - surround_view_camera
+          - forward_collision_warning
+          - traffic_sign_recognition
+          - auto_emergency_braking
+          - driver_attention_monitor
+          - digital_instrument_cluster
+          - large_center_screen
+          - wireless_apple_carplay
+          - wireless_android_auto
+          - premium_upholstery
+          - power_seats
+          - foldable_rear_seats
+          - heat_pump
+          - multi_zone_climate
+          - rear_ac_vents
+          - panoramic_roof
+          - power_sunshade
+          - privacy_glass
+          - auto_high_beam
+          - entry_audio
+          - powered_tailgate
+          - wireless_phone_charger
+          - keyless_entry
+          - remote_climate_control
+          - curtain_airbags
+          - rear_cross_traffic_alert
+          - door_exit_warning
+          - tyre_pressure_monitor
+          - isofix
+          - roof_rails
+          - frunk
+        features_optional: []
+        features_notable_missing:
+          - hud
+          - heated_seats
+          - ventilated_seats
+          - memory_seats
+          - heated_rear_seats
+          - premium_audio
+          - ambient_lighting
+          - lumbar_support
+          - auto_park
+          - matrix_headlights
+          - acoustic_glass
+          - adaptive_suspension
+          - kick_sensor_tailgate
+          - dashcam
+        launch_date: "2025-09"
+        special_note: "入门版，71.8kWh LFP刀片电池/170kW后电机，合成皮革座椅、10扬声器基础音响、110kW快充、7kW AC慢充。完整配置清单待官方正式发布"
+
+      - name: "Premium"
+        price_aud: 54990
+        price_note: "不含上路费"
+        drivetrain: "RWD"
+        battery_kwh: 82.56
+        range_wltp_km: 482
+        acceleration_0_100: 6.7
+        top_speed_kmh: 215
+        dc_charge_kw: 150
+        seating: 5
+        tow_capacity_kg: 750
+        ground_clearance_mm: 140
+        boot_space_l: 500
+        features_standard:
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - surround_view_camera
+          - forward_collision_warning
+          - traffic_sign_recognition
+          - auto_emergency_braking
+          - driver_attention_monitor
+          - hud
+          - digital_instrument_cluster
+          - large_center_screen
+          - wireless_apple_carplay
+          - wireless_android_auto
+          - heated_seats
+          - ventilated_seats
+          - power_seats
+          - memory_seats
+          - lumbar_support
+          - premium_upholstery
+          - foldable_rear_seats
+          - heat_pump
+          - multi_zone_climate
+          - rear_ac_vents
+          - preconditioning
+          - panoramic_roof
+          - power_sunshade
+          - privacy_glass
+          - auto_high_beam
+          - ambient_lighting
+          - premium_audio
+          - powered_tailgate
+          - wireless_phone_charger
+          - keyless_entry
+          - remote_climate_control
+          - curtain_airbags
+          - rear_cross_traffic_alert
+          - door_exit_warning
+          - tyre_pressure_monitor
+          - isofix
+          - roof_rails
+          - frunk
+        features_optional: []
+        features_notable_missing:
+          - auto_park
+          - matrix_headlights
+          - acoustic_glass
+          - adaptive_suspension
+          - heated_rear_seats
+          - kick_sensor_tailgate
+          - dashcam
+        launch_date: "2025-02"
+        special_note: "ANCAP 5星（2025年4月公布）；82.56kWh LFP刀片电池/230kW后电机；12扬声器Dynaudio音响；真皮座椅通风加热；19寸轮毂"
+
+      - name: "Performance"
+        price_aud: 63990
+        price_note: "不含上路费"
+        drivetrain: "AWD"
+        battery_kwh: 82.56
+        range_wltp_km: 456
+        acceleration_0_100: 4.5
+        top_speed_kmh: 215
+        dc_charge_kw: 150
+        seating: 5
+        tow_capacity_kg: 1500
+        ground_clearance_mm: 140
+        boot_space_l: 500
+        features_standard:
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - surround_view_camera
+          - forward_collision_warning
+          - traffic_sign_recognition
+          - auto_emergency_braking
+          - driver_attention_monitor
+          - hud
+          - digital_instrument_cluster
+          - large_center_screen
+          - wireless_apple_carplay
+          - wireless_android_auto
+          - heated_seats
+          - ventilated_seats
+          - power_seats
+          - memory_seats
+          - lumbar_support
+          - heated_rear_seats
+          - premium_upholstery
+          - foldable_rear_seats
+          - heat_pump
+          - multi_zone_climate
+          - rear_ac_vents
+          - preconditioning
+          - panoramic_roof
+          - power_sunshade
+          - privacy_glass
+          - auto_high_beam
+          - ambient_lighting
+          - premium_audio
+          - powered_tailgate
+          - wireless_phone_charger
+          - keyless_entry
+          - remote_climate_control
+          - curtain_airbags
+          - rear_cross_traffic_alert
+          - door_exit_warning
+          - tyre_pressure_monitor
+          - isofix
+          - roof_rails
+          - frunk
+        features_optional: []
+        features_notable_missing:
+          - auto_park
+          - matrix_headlights
+          - acoustic_glass
+          - adaptive_suspension
+          - kick_sensor_tailgate
+          - dashcam
+        launch_date: "2025-02"
+        special_note: "ANCAP 5星（2025年4月公布）；390kW双电机AWD；1500kg拖拽能力（全系唯一）；20寸轮毂+红色刹车卡钳+加热方向盘为Performance专属"
+
+    notes: "全系标配：热泵空调、V2L反向供电（3.3kW适配器随车附赠）、9安全气囊（含前排中央气囊及后排侧气囊）、FSD频率选择性阻尼悬挂（非自适应空气悬挂）、15.6寸旋转中控屏+10.25寸液晶仪表、全景玻璃顶+电动遮阳帘、电动尾门、前备箱58L、后排座椅60:40放倒。Android Auto为有线连接（非无线），Apple CarPlay为无线。全系无后雨刷、无备胎（仅配补胎工具包）、无自动泊车、无矩阵大灯、无原厂行车记录仪（v2503软件更新后支持USB行车记录功能）。整车质保6年/15万公里，电池质保8年/16万公里。选装车身颜色：极光白（免费）、亚特兰蒂斯灰（+$1,500）、宇宙黑（+$1,500）、鲨鱼灰（+$2,000）。AC慢充：Premium/Performance 11kW三相，Dynamic 7kW单相。"

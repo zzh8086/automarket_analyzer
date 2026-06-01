@@ -1,0 +1,272 @@
+vehicles:
+  - canonical_name: "Kia_EV6"
+    display_name: "Kia EV6"
+    brand: "Kia"
+    category: "EV"
+    segment: "mid_size_suv"
+    market_position: "主流中端电动跨界车，主打设计感与800V超快充技术，澳洲本地调校底盘"
+    target_price_range_aud: [72660, 99660]
+
+    variants:
+      - name: "Air RWD"
+        price_aud: 72660
+        price_note: "厂商建议零售价，不含上路费（on-road costs）"
+        drivetrain: "RWD"
+        battery_kwh: 84.0
+        range_wltp_km: 582
+        acceleration_0_100: 7.3
+        top_speed_kmh: 188
+        dc_charge_kw: 350
+        seating: 5
+        tow_capacity_kg: 1800
+        ground_clearance_mm: 160
+        boot_space_l: 490
+        features_standard:
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - driver_attention_monitor
+          - forward_collision_warning
+          - traffic_sign_recognition
+          - auto_emergency_braking
+          - digital_instrument_cluster
+          - large_center_screen
+          - wireless_apple_carplay
+          - wireless_android_auto
+          - power_seats
+          - lumbar_support
+          - premium_upholstery
+          - foldable_rear_seats
+          - heat_pump
+          - multi_zone_climate
+          - rear_ac_vents
+          - preconditioning
+          - privacy_glass
+          - auto_high_beam
+          - entry_audio
+          - wireless_phone_charger
+          - keyless_entry
+          - frunk
+          - curtain_airbags
+          - rear_cross_traffic_alert
+          - door_exit_warning
+          - tyre_pressure_monitor
+          - isofix
+        features_optional: []
+        features_notable_missing:
+          - heated_seats
+          - ventilated_seats
+          - surround_view_camera
+          - hud
+          - premium_audio
+          - sunroof
+          - powered_tailgate
+          - auto_park
+          - ambient_lighting
+          - memory_seats
+          - heated_rear_seats
+          - acoustic_glass
+        launch_date: "2026-01"
+        special_note: "2026款改款（84kWh电池+无线CarPlay/AA+双12.3寸曲面屏），替代原77.4kWh旧款"
+
+      - name: "GT-Line RWD"
+        price_aud: 79660
+        price_note: "厂商建议零售价，不含上路费（on-road costs）"
+        drivetrain: "RWD"
+        battery_kwh: 84.0
+        range_wltp_km: 560
+        acceleration_0_100: 7.3
+        top_speed_kmh: 188
+        dc_charge_kw: 350
+        seating: 5
+        tow_capacity_kg: 1800
+        ground_clearance_mm: 160
+        boot_space_l: 490
+        features_standard:
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - driver_attention_monitor
+          - forward_collision_warning
+          - traffic_sign_recognition
+          - auto_emergency_braking
+          - digital_instrument_cluster
+          - large_center_screen
+          - wireless_apple_carplay
+          - wireless_android_auto
+          - hud
+          - premium_audio
+          - heated_seats
+          - ventilated_seats
+          - power_seats
+          - memory_seats
+          - lumbar_support
+          - premium_upholstery
+          - foldable_rear_seats
+          - heat_pump
+          - multi_zone_climate
+          - rear_ac_vents
+          - preconditioning
+          - sunroof
+          - acoustic_glass
+          - privacy_glass
+          - auto_high_beam
+          - ambient_lighting
+          - powered_tailgate
+          - kick_sensor_tailgate
+          - surround_view_camera
+          - auto_park
+          - wireless_phone_charger
+          - keyless_entry
+          - frunk
+          - curtain_airbags
+          - rear_cross_traffic_alert
+          - door_exit_warning
+          - tyre_pressure_monitor
+          - isofix
+        features_optional: []
+        features_notable_missing:
+          - heated_rear_seats
+          - massage_seats
+          - matrix_headlights
+          - adaptive_suspension
+          - electrochromic_roof
+          - adjustable_ride_height
+        launch_date: "2026-01"
+        special_note: "2026改款新增：全景天窗在RWD上成为标配（此前仅AWD有）；GT-Line专享Meridian 14扬声器音响+AR HUD+64色氛围灯"
+
+      - name: "GT-Line AWD"
+        price_aud: 87660
+        price_note: "厂商建议零售价，不含上路费（on-road costs）"
+        drivetrain: "AWD"
+        battery_kwh: 84.0
+        range_wltp_km: 522
+        acceleration_0_100: 5.2
+        top_speed_kmh: 188
+        dc_charge_kw: 350
+        seating: 5
+        tow_capacity_kg: 1800
+        ground_clearance_mm: 160
+        boot_space_l: 490
+        features_standard:
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - driver_attention_monitor
+          - forward_collision_warning
+          - traffic_sign_recognition
+          - auto_emergency_braking
+          - digital_instrument_cluster
+          - large_center_screen
+          - wireless_apple_carplay
+          - wireless_android_auto
+          - hud
+          - premium_audio
+          - heated_seats
+          - ventilated_seats
+          - power_seats
+          - memory_seats
+          - lumbar_support
+          - premium_upholstery
+          - foldable_rear_seats
+          - heat_pump
+          - multi_zone_climate
+          - rear_ac_vents
+          - preconditioning
+          - sunroof
+          - acoustic_glass
+          - privacy_glass
+          - auto_high_beam
+          - ambient_lighting
+          - powered_tailgate
+          - kick_sensor_tailgate
+          - surround_view_camera
+          - auto_park
+          - wireless_phone_charger
+          - keyless_entry
+          - frunk
+          - curtain_airbags
+          - rear_cross_traffic_alert
+          - door_exit_warning
+          - tyre_pressure_monitor
+          - isofix
+        features_optional: []
+        features_notable_missing:
+          - heated_rear_seats
+          - massage_seats
+          - matrix_headlights
+          - adaptive_suspension
+          - sport_suspension
+          - electrochromic_roof
+          - adjustable_ride_height
+        launch_date: "2026-01"
+        special_note: "前备箱仅20L（前轴电机占用空间）。GT-Line RWD与AWD配置几乎相同，差异仅在双电机四驱+更快加速"
+
+      - name: "GT AWD"
+        price_aud: 99660
+        price_note: "厂商建议零售价，不含上路费（on-road costs）"
+        drivetrain: "AWD"
+        battery_kwh: 84.0
+        range_wltp_km: 450
+        acceleration_0_100: 3.5
+        top_speed_kmh: 260
+        dc_charge_kw: 350
+        seating: 5
+        tow_capacity_kg: 1800
+        ground_clearance_mm: 155
+        boot_space_l: 480
+        features_standard:
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - driver_attention_monitor
+          - forward_collision_warning
+          - traffic_sign_recognition
+          - auto_emergency_braking
+          - digital_instrument_cluster
+          - large_center_screen
+          - wireless_apple_carplay
+          - wireless_android_auto
+          - hud
+          - premium_audio
+          - heated_seats
+          - ventilated_seats
+          - power_seats
+          - memory_seats
+          - lumbar_support
+          - heated_rear_seats
+          - premium_upholstery
+          - foldable_rear_seats
+          - heat_pump
+          - multi_zone_climate
+          - rear_ac_vents
+          - preconditioning
+          - sunroof
+          - acoustic_glass
+          - privacy_glass
+          - auto_high_beam
+          - ambient_lighting
+          - adaptive_suspension
+          - sport_suspension
+          - powered_tailgate
+          - kick_sensor_tailgate
+          - surround_view_camera
+          - auto_park
+          - wireless_phone_charger
+          - keyless_entry
+          - frunk
+          - curtain_airbags
+          - rear_cross_traffic_alert
+          - door_exit_warning
+          - tyre_pressure_monitor
+          - isofix
+        features_optional: []
+        features_notable_missing:
+          - massage_seats
+          - matrix_headlights
+          - electrochromic_roof
+          - adjustable_ride_height
+        launch_date: "2026-01"
+        special_note: "448kW/740Nm（Launch Control模式下478kW/770Nm），电子限滑差速器e-LSD，虚拟换挡Virtual Gear Shift，澳洲本地二次调校GT悬挂，前备箱仅20L"
+
+    notes: "全系基于E-GMP 800V平台，支持350kW超快充（10%-80%约18分钟）。全系标配热泵空调、V2L车内放电、10安全气囊（含后排侧气囊）、Kia Connect远程控制、OTA在线升级。7年/不限里程整车质保，7年/15万公里高压电池质保。2026年1月改款（84kWh电池）替代此前2022年2月上市的77.4kWh旧款，旧款续航分别为Air 528km/GT-Line RWD 504km/GT-Line AWD 484km/GT 424km，旧款价格分别低$70。"

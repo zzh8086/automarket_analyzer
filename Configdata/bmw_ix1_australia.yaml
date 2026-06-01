@@ -1,0 +1,169 @@
+vehicles:
+  - canonical_name: "BMW_iX1"
+    display_name: "BMW iX1"
+    brand: "BMW"
+    category: "EV"
+    segment: "compact_suv"
+    market_position: "入门豪华紧凑型电动SUV，BMW品牌最亲民纯电车型，主打操控质感与豪华内饰"
+    target_price_range_aud: [77900, 79900]
+
+    variants:
+      - name: "xDrive30"
+        price_aud: 77900
+        price_note: "厂商建议零售价，不含上路费（on-road costs）。2026年3月降价$8,900（原$86,800）"
+        drivetrain: "AWD"
+        battery_kwh: 64.8
+        range_wltp_km: 465
+        acceleration_0_100: 5.6
+        top_speed_kmh: 180
+        dc_charge_kw: 130
+        seating: 5
+        tow_capacity_kg: 1200
+        ground_clearance_mm: 170
+        boot_space_l: 490
+        features_standard:
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - driver_attention_monitor
+          - forward_collision_warning
+          - traffic_sign_recognition
+          - auto_emergency_braking
+          - auto_park
+          - digital_instrument_cluster
+          - wireless_apple_carplay
+          - wireless_android_auto
+          - power_seats
+          - memory_seats
+          - lumbar_support
+          - premium_upholstery
+          - foldable_rear_seats
+          - heat_pump
+          - multi_zone_climate
+          - rear_ac_vents
+          - preconditioning
+          - privacy_glass
+          - auto_high_beam
+          - entry_audio
+          - sport_suspension
+          - powered_tailgate
+          - wireless_phone_charger
+          - keyless_entry
+          - roof_rails
+          - curtain_airbags
+          - rear_cross_traffic_alert
+          - door_exit_warning
+          - tyre_pressure_monitor
+          - isofix
+        features_optional:
+          - name: "M Sport Package"
+            price_aud: 0
+            includes:
+              - adaptive_suspension
+              - sport_suspension
+            price_note: "价格待确认（估计约$3,000-$4,000）。含M Sport车身套件、自适应M悬挂、M运动方向盘、19寸M风格轮毂"
+          - name: "Enhancement / Technology Package"
+            price_aud: 0
+            includes:
+              - heated_seats
+              - hud
+              - surround_view_camera
+            price_note: "价格待确认。含前排座椅加热、BMW抬头显示、360°全景影像、Driving Assistant Professional。Sport Collection已将这些打包为标准配置"
+        features_notable_missing:
+          - heated_seats
+          - ventilated_seats
+          - massage_seats
+          - surround_view_camera
+          - hud
+          - premium_audio
+          - sunroof
+          - panoramic_roof
+          - ambient_lighting
+          - adaptive_suspension
+          - heated_rear_seats
+          - frunk
+          - matrix_headlights
+          - acoustic_glass
+        launch_date: "2026-03"
+        special_note: "2026年3月大幅降价后成为入门款（原eDrive20 FWD已停产）。全系2026款升级SiC碳化硅逆变器提升效率。标配运动悬挂（非自适应），加热座椅/HUD/360影像为选装"
+
+      - name: "xDrive30 Sport Collection"
+        price_aud: 79900
+        price_note: "全国统一定价含上路费（driveaway），仅提供Alpine White车身色"
+        drivetrain: "AWD"
+        battery_kwh: 64.8
+        range_wltp_km: 465
+        acceleration_0_100: 5.6
+        top_speed_kmh: 180
+        dc_charge_kw: 130
+        seating: 5
+        tow_capacity_kg: 1200
+        ground_clearance_mm: 170
+        boot_space_l: 490
+        features_standard:
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - driver_attention_monitor
+          - forward_collision_warning
+          - traffic_sign_recognition
+          - auto_emergency_braking
+          - auto_park
+          - digital_instrument_cluster
+          - wireless_apple_carplay
+          - wireless_android_auto
+          - hud
+          - heated_seats
+          - power_seats
+          - memory_seats
+          - lumbar_support
+          - premium_upholstery
+          - foldable_rear_seats
+          - heat_pump
+          - multi_zone_climate
+          - rear_ac_vents
+          - preconditioning
+          - privacy_glass
+          - auto_high_beam
+          - entry_audio
+          - adaptive_suspension
+          - sport_suspension
+          - surround_view_camera
+          - powered_tailgate
+          - wireless_phone_charger
+          - keyless_entry
+          - roof_rails
+          - curtain_airbags
+          - rear_cross_traffic_alert
+          - door_exit_warning
+          - tyre_pressure_monitor
+          - isofix
+        features_optional:
+          - name: "Harman Kardon Premium Audio"
+            price_aud: 0
+            includes:
+              - premium_audio
+            price_note: "价格待确认。12扬声器Harman Kardon环绕音响系统"
+          - name: "Panoramic Glass Roof"
+            price_aud: 0
+            includes:
+              - panoramic_roof
+            price_note: "价格待确认。固定式全景玻璃天窗（不可开启）"
+        features_notable_missing:
+          - ventilated_seats
+          - massage_seats
+          - heated_rear_seats
+          - premium_audio
+          - panoramic_roof
+          - sunroof
+          - ambient_lighting
+          - frunk
+          - matrix_headlights
+          - acoustic_glass
+          - electrochromic_roof
+          - adjustable_ride_height
+          - dashcam
+        launch_date: "2026-03"
+        special_note: "2026年3月新上市超值版，打包M Sport套件+自适应M悬挂+HUD+360影像+前排座椅加热+Driving Assistant Professional，仅$79,900全国开走价。仅提供Alpine White（雪山白）外观色。实际比基础版xDrive30选装同样配置便宜约$5,000以上"
+
+    notes: "全系基于UKL2平台（油电共享平台），非纯电专用平台，因此无前备箱。2026年3月BMW Australia大幅降价$8,900并精简产品线：eDrive20（FWD/150kW）停产，全系仅保留xDrive30 AWD。2026款升级SiC碳化硅逆变器，可用电池容量从64.7kWh提升至约65.2kWh，WLTP续航从约440km提升至约465km。DC快充峰值130kW（10%-80%约29分钟），AC慢充支持22kW三相。5年/不限里程整车质保，8年/16万公里高压电池质保。5星ANCAP（2022年测试）。产地：德国雷根斯堡。"

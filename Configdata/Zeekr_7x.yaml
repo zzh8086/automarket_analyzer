@@ -1,0 +1,164 @@
+vehicles:
+  - canonical_name: "Zeekr_7X"
+    display_name: "Zeekr 7X"
+    brand: "Zeekr"
+    category: "EV"
+    segment: "mid_size_suv"
+    market_position: "中高端纯电SUV，主打800V快充与全域安全"
+    target_price_range_aud: [57900, 72900]
+
+    variants:
+      - name: "RWD"
+        price_aud: 57900
+        price_note: "不含上路费，媒体参考价"
+        drivetrain: "RWD"
+        battery_kwh: 75.0
+        range_wltp_km: 480
+        acceleration_0_100: 6.0
+        top_speed_kmh: 0
+        dc_charge_kw: 450
+        seating: 5
+        tow_capacity_kg: 0
+        ground_clearance_mm: 172
+        boot_space_l: 0
+        features_standard:
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - auto_park
+          - surround_view_camera
+          - forward_collision_warning
+          - auto_emergency_braking
+          - blind_spot_monitor
+          - traffic_sign_recognition
+          - curtain_airbags
+          - isofix
+          - tyre_pressure_monitor
+          - ambient_lighting
+          - powered_tailgate
+          - panoramic_roof
+          - power_sunshade
+          - power_seats
+          - memory_seats
+          - heated_seats
+          - foldable_rear_seats
+          - keyless_entry
+          - wireless_phone_charger
+          - multi_zone_climate
+          - rear_ac_vents
+          - frunk
+        features_optional: []
+        features_notable_missing:
+          - ventilated_seats
+          - massage_seats
+          - premium_audio
+          - hud
+          - adaptive_suspension
+          - matrix_headlights
+          - rear_privacy_glass
+        launch_date: "2025-08"
+        special_note: "75kWh LFP 金砖二代电池，10-80%快充13分钟；座椅为 Soft PU；无后排隐私玻璃；全系标配 ACC+LCC、自动变道辅助、APA自动泊车、360全景影像（brochure 注明）。"
+
+      - name: "Long Range RWD"
+        price_aud: 63900
+        price_note: "不含上路费，媒体参考价"
+        drivetrain: "RWD"
+        battery_kwh: 100.0
+        range_wltp_km: 615
+        acceleration_0_100: 6.0
+        top_speed_kmh: 0
+        dc_charge_kw: 420
+        seating: 5
+        tow_capacity_kg: 0
+        ground_clearance_mm: 172
+        boot_space_l: 0
+        features_standard:
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - auto_park
+          - surround_view_camera
+          - forward_collision_warning
+          - auto_emergency_braking
+          - blind_spot_monitor
+          - traffic_sign_recognition
+          - curtain_airbags
+          - isofix
+          - tyre_pressure_monitor
+          - ambient_lighting
+          - powered_tailgate
+          - panoramic_roof
+          - power_sunshade
+          - power_seats
+          - memory_seats
+          - heated_seats
+          - ventilated_seats
+          - massage_seats
+          - foldable_rear_seats
+          - privacy_glass
+          - premium_upholstery
+          - keyless_entry
+          - wireless_phone_charger
+          - multi_zone_climate
+          - rear_ac_vents
+          - frunk
+        features_optional: []
+        features_notable_missing:
+          - adaptive_suspension
+          - matrix_headlights
+          - hud
+          - premium_audio
+        launch_date: "2025-08"
+        special_note: "100kWh NCM 麒麟电池；前排座椅通风/按摩、Nappa 真皮、后排隐私玻璃；无 CCD 阻尼控制和空气悬挂。"
+
+      - name: "Performance AWD"
+        price_aud: 72900
+        price_note: "不含上路费，媒体参考价"
+        drivetrain: "AWD"
+        battery_kwh: 100.0
+        range_wltp_km: 543
+        acceleration_0_100: 3.8
+        top_speed_kmh: 0
+        dc_charge_kw: 420
+        seating: 5
+        tow_capacity_kg: 0
+        ground_clearance_mm: 172
+        boot_space_l: 0
+        features_standard:
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - auto_park
+          - surround_view_camera
+          - forward_collision_warning
+          - auto_emergency_braking
+          - blind_spot_monitor
+          - traffic_sign_recognition
+          - curtain_airbags
+          - isofix
+          - tyre_pressure_monitor
+          - ambient_lighting
+          - powered_tailgate
+          - panoramic_roof
+          - power_sunshade
+          - power_seats
+          - memory_seats
+          - heated_seats
+          - ventilated_seats
+          - massage_seats
+          - foldable_rear_seats
+          - privacy_glass
+          - premium_upholstery
+          - adaptive_suspension
+          - adjustable_ride_height
+          - keyless_entry
+          - wireless_phone_charger
+          - multi_zone_climate
+          - rear_ac_vents
+          - frunk
+        features_optional: []
+        features_notable_missing:
+          - matrix_headlights
+          - hud
+          - premium_audio
+        launch_date: "2025-08"
+        special_note: "双电机 475kW/710Nm，标配 CCD 连续阻尼控制系统和单腔空气悬挂（可调车高）；21寸轮毂（brochure 写19寸，此处以实际配置为准）；无矩阵大灯和 HUD。"
+
+    notes: "所有数据源自 Zeekr Australia 官方 brochure（2025年8月版）。全系标配 800V 架构、22kW 交流充电、3.3kW V2L、PTM 2.0 热管理系统、7 气囊。ADAS 标配：ACC、LCC（车道居中保持）、自动变道辅助、APA 自动泊车、360° 全景影像。官方未提供的数据（最高时速、拖拽能力、后备箱容积）留空。注意：矩阵大灯、HUD、高级音响在澳洲版全系均不提供。"

@@ -1,0 +1,145 @@
+{
+  "version": "1.0",
+  "description": "澳洲高端新能源SUV论坛数据标签体系",
+  "topic_tags": {
+    "categories": {
+      "价格价值": [
+        {
+          "id": "price_value",
+          "name_zh": "价格与价值",
+          "description": "购车价格、性价比、总持有成本(TCO)、二手残值、保险费用",
+          "examples": ["$78,000 driveaway", "cheaper than expected", "not worth the premium", "resale value will be terrible"]
+        },
+        {
+          "id": "fbt_lease",
+          "name_zh": "FBT与租赁",
+          "description": "FBT豁免政策、Novated lease薪资牺牲租赁、税务优惠",
+          "examples": ["FBT exemption makes it a no-brainer", "novated lease is the way to go", "salary sacrifice saves thousands"]
+        }
+      ],
+      "产品体验": [
+        {
+          "id": "range_charging",
+          "name_zh": "续航与充电",
+          "description": "续航里程、电池类型(LFP/NMC)、充电速度(400V/800V)、充电网络(超充/家充/公共桩)、充电成本",
+          "examples": ["WLTP range 530km", "charges at 200kW", "Supercharger network is unbeatable", "home charging costs $0.08/kWh"]
+        },
+        {
+          "id": "ride_comfort",
+          "name_zh": "驾乘舒适性",
+          "description": "悬挂调校、操控手感、NVH隔音、座椅舒适度、乘坐质感",
+          "examples": ["ride is firm on coarse-chip roads", "handling is spectacular", "quiet at highway speeds", "seats are supportive"]
+        },
+        {
+          "id": "interior_build",
+          "name_zh": "内饰与做工",
+          "description": "内饰材质质感、装配工艺、外观设计、空间布局与实用性",
+          "examples": ["build quality is impressive", "piano black scratches easily", "interior feels premium", "looks great in white"]
+        },
+        {
+          "id": "tech_software",
+          "name_zh": "科技与软件",
+          "description": "车机系统、OTA更新、FSD/辅助驾驶、V2L外放电、App体验",
+          "examples": ["FSD is like a learner driver", "software updates improve the car", "V2L is handy for camping", "infotainment is responsive"]
+        },
+        {
+          "id": "practicality",
+          "name_zh": "空间实用性",
+          "description": "后备箱容积、拖拽能力(towing)、天窗/玻璃顶、儿童座椅接口、储物格",
+          "examples": ["huge boot with under-floor storage", "tows 1600kg braked", "glass roof makes cabin feel airy", "fits two child seats easily"]
+        }
+      ],
+      "售后服务": [
+        {
+          "id": "after_sales",
+          "name_zh": "售后与服务",
+          "description": "维修体验、保养周期与成本、配件供应等待时间、保修条款、经销商网络覆盖",
+          "examples": ["service centre is booked out for weeks", "no fixed service intervals", "parts took 3 months to arrive", "dealer network in WA is sparse"]
+        }
+      ],
+      "品牌市场": [
+        {
+          "id": "brand_perception",
+          "name_zh": "品牌认知",
+          "description": "品牌信任度与历史、中国品牌接受度、Elon Musk对品牌的影响、品牌形象",
+          "examples": ["toxic leader killing the brand", "Chinese brands have come a long way", "badge snobbery is real", "wouldn't touch a BYD with a barge pole"]
+        },
+        {
+          "id": "competition",
+          "name_zh": "竞品对比",
+          "description": "跨车型对比讨论、Cross-shopping行为、替代选择讨论",
+          "examples": ["Model Y vs Zeekr 7X comparison", "cross-shopping between these three", "alternatives to consider"]
+        }
+      ],
+      "购买决策": [
+        {
+          "id": "buying_process",
+          "name_zh": "购买流程",
+          "description": "下单体验、定金与合同、交车等待时间、试驾感受、融资方式、旧车置换",
+          "examples": ["ordered online in 5 minutes", "delivery delayed by 3 months", "test drive was impressive", "traded in my old RAV4"]
+        },
+        {
+          "id": "purchase_motivation",
+          "name_zh": "购买动机",
+          "description": "为什么买/为什么不买、决策关键因素、推荐给他人、后悔/不后悔",
+          "examples": ["best decision I ever made", "only regret is not buying sooner", "would recommend to anyone", "saving $300/month on fuel"]
+        }
+      ],
+      "澳洲特有": [
+        {
+          "id": "au_conditions",
+          "name_zh": "澳洲路况与环境",
+          "description": "澳洲粗粒路面、夏季高温对车辆的影响、区域/乡村长途驾驶、公路旅行(road trip)、尘土环境",
+          "examples": ["coarse-chip roads make the ride harsh", "cabin gets very hot in summer", "perfect for the Sydney to Melbourne run", "handles dirt roads well"]
+        },
+        {
+          "id": "au_policy",
+          "name_zh": "澳洲法规政策",
+          "description": "ADR澳洲设计规则、LCT豪车税、各州EV补贴与激励政策、进口关税",
+          "examples": ["LED projections banned under ADR", "LCT threshold makes it expensive", "NSW rebate has ended", "import tariffs on Chinese EVs"]
+        }
+      ],
+      "其他": [
+        {
+          "id": "delivery_tracking",
+          "name_zh": "交车追踪",
+          "description": "Whirlpool特有话题：船只船期追踪、VIN分配进度、预计交付日期(EDD)讨论",
+          "examples": ["Morning Clara docking Friday", "VIN assigned today", "EDD updated to March 15", "which ship is my car on"]
+        },
+        {
+          "id": "off_topic",
+          "name_zh": "水帖/无意义",
+          "description": "纯附和、纯表情、纯链接、无实质内容的短帖",
+          "examples": ["I agree", "lol", "+1", "nice"]
+        }
+      ]
+    }
+  },
+  "sentiment_values": {
+    "positive": "总体正面/满意/推荐",
+    "negative": "总体负面/不满意/不推荐",
+    "neutral": "中立/客观陈述/信息分享",
+    "mixed": "既有正面也有负面评价"
+  },
+  "intent_values": {
+    "question": "提问/求助",
+    "complaint": "投诉/吐槽/抱怨",
+    "praise": "赞赏/推荐/安利",
+    "advice": "给他人建议/经验分享/答疑",
+    "info_sharing": "信息分享（新闻、数据、政策更新）",
+    "speculation": "推测/猜测/传言",
+    "comparison": "对比分析（两车或多车对比）"
+  },
+  "mention_relations": {
+    "favors": "看好/推荐此车型",
+    "dismisses": "不看好/不推荐此车型",
+    "cross_shopping": "正在考虑/备选此车型",
+    "compared_against": "中立方，作为对比参照",
+    "mentioned": "顺带提及，无语境偏向"
+  },
+  "tag_source_values": {
+    "subratings": "ProductReview用户分维度打分（权威）",
+    "rule": "关键词规则匹配",
+    "ai": "DeepSeek AI判断"
+  }
+}

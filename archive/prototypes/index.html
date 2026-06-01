@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>澳洲EV市场分析助手</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" onerror="var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/pico/2.0.6/pico.min.css';document.head.appendChild(l);">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js';document.head.appendChild(s);"></script>
+<script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.2/src/wordcloud2.min.js"></script>
+<style>
+:root { --chat-width: 380px; --brand: #2563eb; --brand-light: #eff6ff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; height: 100vh; overflow: hidden; background: #f8fafc; }
+
+.topbar { height: 52px; background: #fff; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; padding: 0 20px; gap: 12px; z-index: 100; }
+.topbar .logo { font-weight: 700; font-size: 15px; color: #1e293b; white-space: nowrap; cursor: pointer; }
+.topbar .logo span { color: var(--brand); }
+.topbar nav { display: flex; gap: 2px; margin-left: 8px; }
+.topbar nav a { font-size: 13px; padding: 5px 12px; border-radius: 6px; text-decoration: none; color: #475569; cursor: pointer; transition: all .15s; }
+.topbar nav a:hover, .topbar nav a.active { background: var(--brand-light); color: var(--brand); font-weight: 600; }
+.topbar .stats { display: flex; gap: 14px; font-size: 12px; color: #94a3b8; margin-left: auto; }
+.topbar .stats b { color: #475569; }
+.topbar .stats .db-status { color: #22c55e; }
+
+.layout { display: flex; height: calc(100vh - 52px); }
+
+.chat-panel { width: var(--chat-width); min-width: var(--chat-width); background: #fff; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; }
+.chat-header { padding: 14px 16px; border-bottom: 1px solid #f1f5f9; }
+.chat-header h3 { font-size: 14px; font-weight: 600; color: #334155; }
+.chat-header p { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+.chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.chat-msg { max-width: 92%; font-size: 13px; line-height: 1.55; animation: fadeIn .2s; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px);} to{opacity:1;transform:translateY(0);} }
+.chat-msg.ai { align-self: flex-start; }
+.chat-msg.ai .bubble { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px 12px 12px 12px; padding: 12px 14px; color: #334155; }
+.chat-msg.user { align-self: flex-end; }
+.chat-msg.user .bubble { background: var(--brand); color: #fff; border-radius: 12px 4px 12px 12px; padding: 10px 14px; }
+.msg-label { font-size: 10px; color: #94a3b8; margin-bottom: 3px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+.chat-msg.user .msg-label { text-align: right; color: #60a5fa; }
+
+.suggestions { padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+.suggestions button { font-size: 11px; border: 1px solid #e2e8f0; background: #fff; color: #475569; padding: 5px 10px; border-radius: 14px; cursor: pointer; transition: all .15s; white-space: nowrap; }
+.suggestions button:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-light); }
+
+.chat-input-wrap { padding: 12px 16px; border-top: 1px solid #f1f5f9; display: flex; gap: 8px; }
+.chat-input-wrap input { flex: 1; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 13px; outline: none; }
+.chat-input-wrap input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+.chat-input-wrap button { background: var(--brand); color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+.main-area { flex: 1; overflow-y: auto; padding: 20px 24px; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.kpi-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 18px; cursor: pointer; transition: all .15s; }
+.kpi-card:hover { border-color: var(--brand); box-shadow: 0 2px 8px rgba(0,0,0,.06); transform: translateY(-1px); }
+.kpi-card.warn { border-left: 3px solid #f59e0b; }
+.kpi-card.good { border-left: 3px solid #22c55e; }
+.kpi-card .kpi-num { font-size: 26px; font-weight: 700; color: #1e293b; }
+.kpi-card .kpi-label { font-size: 12px; color: #64748b; margin-top: 2px; }
+.kpi-card .kpi-sub { font-size: 11px; color: #94a3b8; margin-top: 3px; }
+
+.content-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
+.content-card h4 { font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 10px; }
+.content-card .card-subtitle { font-size: 11px; color: #94a3b8; font-weight: 400; margin-left: 6px; }
+.chart-container { width: 100%; }
+.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.insight-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #1e40af; line-height: 1.55; margin-top: 12px; }
+.insight-box strong { color: #1d4ed8; }
+.insight-box.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+
+.config-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.config-table th { text-align: center; padding: 8px 6px; border-bottom: 2px solid #e2e8f0; color: #64748b; font-weight: 600; font-size: 11px; background: #f8fafc; }
+.config-table th:first-child { text-align: left; min-width: 140px; }
+.config-table td { padding: 7px 6px; border-bottom: 1px solid #f1f5f9; text-align: center; }
+.config-table td:first-child { text-align: left; font-weight: 500; color: #334155; }
+.config-table .has { color: #22c55e; font-weight: 700; }
+.config-table .no { color: #e2e8f0; }
+.config-table tr:hover { background: #f8fafc; }
+.config-table .price-row td { font-weight: 700; color: #1e293b; font-size: 14px; border-bottom: 2px solid #e2e8f0; }
+.config-table .section-header td { background: #f1f5f9; font-weight: 600; color: #475569; font-size: 11px; text-transform: uppercase; padding: 8px 6px; }
+
+.page { display: none; }
+.page.active { display: block; }
+
+.breadcrumb { font-size: 12px; color: #64748b; margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+.breadcrumb .back-btn { font-size: 12px; padding: 4px 10px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; cursor: pointer; color: #475569; }
+.breadcrumb .back-btn:hover { border-color: var(--brand); color: var(--brand); }
+.breadcrumb .current { color: #1e293b; font-weight: 600; }
+
+.loading { text-align:center; padding:40px; color:#94a3b8; }
+.loading::after { content:'...'; animation:dots 1.5s infinite; }
+@keyframes dots { 0%,20%{content:'.';} 40%{content:'..';} 60%,100%{content:'...';} }
+
+.main-area::-webkit-scrollbar, .chat-messages::-webkit-scrollbar { width: 5px; }
+.main-area::-webkit-scrollbar-track, .chat-messages::-webkit-scrollbar-track { background: transparent; }
+.main-area::-webkit-scrollbar-thumb, .chat-messages::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo" onclick="showPage('home')">🚗 澳洲EV<span>市场分析</span></div>
+  <nav>
+    <a class="active" onclick="showPage('home')">首页总览</a>
+    <a onclick="showPage('config-gap')">配置竞争力</a>
+    <a onclick="showPage('brand-detail')">品牌详情</a>
+  </nav>
+  <div class="stats">
+    <span class="db-status">●</span> <span>数据库已连接</span>
+    <span>帖子 <b id="statPosts">-</b></span>
+    <span>话题 <b>16</b></span>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- Chat Panel -->
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-header"><h3>💬 AI 分析助手</h3><p>正在接入 DeepSeek 引擎...</p></div>
+    <div class="suggestions">
+      <button onclick="askChat('Model Y 用户最不满意哪些方面？')">Model Y 槽点</button>
+      <button onclick="askChat('对比 Tesla Model Y 和 Zeekr 7X 的续航评价')">7X vs MY 续航</button>
+      <button onclick="askChat('澳洲用户对全景天窗怎么看？')">天窗评价</button>
+      <button onclick="askChat('在这个价位段，什么配置用户觉得是必须的？')">必选配置</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg ai"><div class="msg-label">AI 助手</div><div class="bubble">你好！我已连接真实数据库（85,212 条帖子）。<br><br>AI 对话引擎即将接入 DeepSeek。目前可以先使用浏览模式查看数据。</div></div>
+    </div>
+    <div class="chat-input-wrap">
+      <input type="text" id="chatInput" placeholder="输入你的问题..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button onclick="sendChat()">发送</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-area" id="mainArea">
+
+    <!-- PAGE: HOME -->
+    <div class="page active" id="page-home">
+      <div class="kpi-grid" id="homeKpi"></div>
+      <div class="chart-row">
+        <div class="content-card"><h4>🔥 话题 × 情感热力图</h4><div class="chart-container" id="chartTopicSentiment" style="height:430px;"></div></div>
+        <div class="content-card"><h4>⚔️ 品牌 × 话题竞争矩阵</h4><div class="chart-container" id="chartBrandTopic" style="height:430px;"></div></div>
+      </div>
+      <div class="chart-row">
+        <div class="content-card"><h4>📢 品牌提及量 Top 15</h4><div class="chart-container" id="chartBrandRank" style="height:400px;"></div></div>
+        <div class="content-card"><h4>📱 平台话题差异</h4><div class="chart-container" id="chartPlatformTopic" style="height:400px;"></div></div>
+      </div>
+    </div>
+
+    <!-- PAGE: TOPIC DETAIL -->
+    <div class="page" id="page-topic-detail">
+      <div class="breadcrumb"><button class="back-btn" onclick="showPage('home')">← 返回首页</button><span class="current" id="topicTitle">话题详情</span></div>
+      <div class="kpi-grid" id="topicKpi"></div>
+      <div class="chart-row">
+        <div class="content-card"><h4 id="topicBrandTitle">品牌情感排行</h4><div class="chart-container" id="chartTopicBrand" style="height:380px;"></div></div>
+        <div class="content-card"><h4>话题共现 Top 10</h4><div class="chart-container" id="chartTopicCooccur" style="height:380px;"></div></div>
+      </div>
+      <div class="content-card" id="topicSamplePosts">
+        <h4>📝 典型帖子</h4>
+        <div id="topicSampleList"></div>
+      </div>
+    </div>
+
+    <!-- PAGE: BRAND DETAIL -->
+    <div class="page" id="page-brand-detail">
+      <div class="breadcrumb"><button class="back-btn" onclick="showPage('home')">← 返回首页</button><span class="current" id="brandTitle">品牌详情</span></div>
+      <div class="kpi-grid" id="brandKpi"></div>
+      <div class="content-card"><h4>☁️ 关联关键词</h4><canvas id="brandWordCloud" width="700" height="300" style="width:100%;max-width:700px;display:block;margin:0 auto;"></canvas></div>
+      <div class="content-card"><h4>🎯 话题情感雷达图</h4><div class="chart-container" id="chartBrandRadar" style="height:400px;"></div></div>
+      <div class="content-card"><h4>📋 版本配置对比</h4><div id="brandSpecTable" style="overflow-x:auto;"></div></div>
+    </div>
+
+    <!-- PAGE: CONFIG GAP -->
+    <div class="page" id="page-config-gap">
+      <div class="breadcrumb"><button class="back-btn" onclick="showPage('home')">← 返回首页</button><span class="current">配置竞争力分析</span></div>
+      <div class="kpi-grid" id="configKpi"></div>
+      <div class="chart-row">
+        <div class="content-card"><h4>🔍 配置缺失 × 用户关注度</h4><div class="chart-container" id="chartFeatureGap" style="height:380px;"></div></div>
+        <div class="content-card"><h4>📊 价格-配置价值散点图</h4><div class="chart-container" id="chartConfigValue" style="height:380px;"></div></div>
+      </div>
+      <div class="content-card"><h4>⚔️ 同价位配置对标</h4><div id="configCompareTable" style="overflow-x:auto;"></div></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ===== GLOBAL STATE =====
+const APP = { currentPage:'home', currentTopic:'', currentBrand:'', overviewData:null, specs:{} };
+const CHART = {}; // Plotly chart references
+
+// ===== API HELPERS =====
+async function api(url) {
+  const r = await fetch(url);
+  if(!r.ok) throw new Error(r.status+' '+r.statusText);
+  return r.json();
+}
+
+// ===== SAFE PLOT =====
+function safePlot(divId, data, layout) {
+  try {
+    const el = document.getElementById(divId);
+    if(!el || typeof Plotly === 'undefined') return;
+    Plotly.newPlot(divId, data, layout||{}, {responsive:true,displayModeBar:false});
+  } catch(e) { console.error('Plot error '+divId+':', e); }
+}
+
+// ===== PAGE NAVIGATION =====
+async function showPage(pageId, param) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-'+pageId);
+  if(page) page.classList.add('active');
+  document.querySelectorAll('.topbar nav a').forEach(a => a.classList.remove('active'));
+
+  APP.currentPage = pageId;
+  if(pageId === 'home') { await loadHome(); }
+  else if(pageId === 'topic-detail' && param) { APP.currentTopic = param; await loadTopicDetail(param); }
+  else if(pageId === 'brand-detail') { if(param) APP.currentBrand = param; await loadBrandDetail(APP.currentBrand); }
+  else if(pageId === 'config-gap') { await loadConfigGap(); }
+}
+
+// ===== HOME PAGE =====
+async function loadHome() {
+  try {
+    const d = await api('/api/browse/overview');
+    APP.overviewData = d;
+    document.getElementById('statPosts').textContent = (d.total_posts/1000).toFixed(0)+'k';
+
+    // KPI cards
+    const topBrand = d.top_brands?.[0];
+    const topTopic = [...(d.topic_sentiment||[])].sort((a,b)=>b.cnt-a.cnt)[0];
+    document.getElementById('homeKpi').innerHTML =
+      `<div class="kpi-card" onclick="showPage('topic-detail','${topTopic?.tag||'range_charging'}')"><div class="kpi-num">${(d.total_posts/1000).toFixed(0)}k</div><div class="kpi-label">帖子总数</div><div class="kpi-sub">${d.platforms?.length||3} 个平台</div></div>
+       <div class="kpi-card" onclick="showPage('topic-detail','${topTopic?.tag||'range_charging'}')"><div class="kpi-num">${topTopic?.tag||'range_charging'}</div><div class="kpi-label">最热话题</div><div class="kpi-sub">${(topTopic?.cnt||0).toLocaleString()} 帖 →</div></div>
+       <div class="kpi-card" onclick="showPage('brand-detail','${topBrand?.model||'Tesla_Model_Y'}')"><div class="kpi-num">${topBrand?.model||'Tesla_Model_Y'}</div><div class="kpi-label">声量 #1 品牌</div><div class="kpi-sub">${(topBrand?.cnt||0).toLocaleString()} 提及 →</div></div>
+       <div class="kpi-card"><div class="kpi-num">${d.models_tracked||'-'}</div><div class="kpi-label">车型追踪</div><div class="kpi-sub">来自 vehicle_registry</div></div>`;
+
+    // Topic x Sentiment Heatmap
+    const topicNames = [...new Set((d.topic_sentiment||[]).map(r=>r.tag))].filter(t=>t!=='off_topic');
+    const sentNames = ['positive','negative','neutral','mixed'];
+    const z = topicNames.map(t => sentNames.map(s => {
+      const row = (d.topic_sentiment||[]).find(r=>r.tag===t&&r.sentiment===s);
+      return row ? row.cnt : 0;
+    }));
+    safePlot('chartTopicSentiment', [{
+      type:'heatmap', z:z, x:sentNames.map(s=>({positive:'正面',negative:'负面',neutral:'中性',mixed:'混合'}[s])),
+      y:topicNames, colorscale:[[0,'#f1f5f9'],[0.25,'#fef3c7'],[0.5,'#fdba74'],[1,'#dc2626']],
+      hovertemplate:'%{y} - %{x}: %{z:,}帖<extra></extra>'
+    }], {margin:{l:120,r:20,t:10,b:10},xaxis:{side:'top'}});
+    const el1 = document.getElementById('chartTopicSentiment');
+    if(el1) el1.on('plotly_click', function(d) {
+      if(d.points?.[0]?.y) showPage('topic-detail', d.points[0].y);
+    });
+
+    // Brand x Topic Matrix
+    const topBrands = (d.top_brands||[]).slice(0,8).map(r=>r.model).filter(Boolean);
+    const matrixTopics = topicNames.slice(0,10);
+    const brandResults = await Promise.all(topBrands.map(brand => api('/api/browse/brand/'+brand)));
+    const bzData = brandResults.map(brandData => {
+      const row = matrixTopics.map(t => {
+        const pos = (brandData.topic_sentiment||[]).filter(r=>r.tag===t&&r.sentiment==='positive').reduce((s,r)=>s+r.cnt,0);
+        const neg = (brandData.topic_sentiment||[]).filter(r=>r.tag===t&&r.sentiment==='negative').reduce((s,r)=>s+r.cnt,0);
+        const total = pos + neg;
+        return total > 0 ? Math.round(pos/total*100) : 50;
+      });
+      return row;
+    });
+    const bz = matrixTopics.map((_,i) => bzData.map(r => r[i]));
+    safePlot('chartBrandTopic', [{
+      type:'heatmap', z:bz, x:topBrands.map(b=>b.replace(/_/g,' ')), y:matrixTopics,
+      colorscale:[[0,'#fee2e2'],[0.5,'#fef3c7'],[1,'#dcfce7']],
+      hovertemplate:'%{x} · %{y}: 正面率 %{z}%<extra></extra>'
+    }], {margin:{l:120,r:20,t:10,b:90},xaxis:{tickangle:-30}});
+
+    // Brand Rank
+    const top15 = (d.top_brands||[]).slice(0,15);
+    safePlot('chartBrandRank', [{
+      type:'bar', orientation:'h', y:top15.map(r=>r.model.replace(/_/g,' ')).reverse(),
+      x:top15.map(r=>r.cnt).reverse(),
+      marker:{color:'#2563eb'}, text:top15.map(r=>(r.cnt/1000).toFixed(1)+'k').reverse(), textposition:'outside'
+    }], {margin:{l:130,r:50,t:10,b:10},xaxis:{showgrid:true,gridcolor:'#f1f5f9'}});
+    const el2 = document.getElementById('chartBrandRank');
+    if(el2) el2.on('plotly_click', function(d) {
+      if(d.points?.[0]?.y) showPage('brand-detail', d.points[0].y.replace(/ /g,'_'));
+    });
+
+    // Platform x Topic
+    const platTopics = topicNames.slice(0,8);
+    const platforms = [...new Set((d.platform_topic||[]).map(r=>r.source_platform))];
+    const platTraces = platforms.map((plat,i) => ({
+      type:'bar', name:plat,
+      x:platTopics,
+      y:platTopics.map(t=>{const row=(d.platform_topic||[]).find(r=>r.source_platform===plat&&r.tag===t);return row?row.cnt:0;}),
+      marker:{color:['#ef4444','#2563eb','#22c55e'][i]||'#94a3b8'}
+    }));
+    safePlot('chartPlatformTopic', platTraces, {barmode:'stack',margin:{l:40,r:20,t:10,b:100},xaxis:{tickangle:-35}});
+
+    document.getElementById('statPosts').textContent = (d.total_posts/1000).toFixed(0)+'k';
+  } catch(e) {
+    document.getElementById('homeKpi').innerHTML = '<div class="content-card"><p style="color:#ef4444;">加载数据失败: '+e.message+'</p></div>';
+  }
+}
+
+// ===== TOPIC DETAIL =====
+async function loadTopicDetail(tag) {
+  document.getElementById('topicTitle').textContent = '话题详情: '+tag;
+  try {
+    const d = await api('/api/browse/topic/'+tag);
+    const total = d.total_posts || 0;
+    const pos = (d.sentiment_dist||[]).filter(r=>r.sentiment==='positive').reduce((s,r)=>s+r.cnt,0);
+    const neg = (d.sentiment_dist||[]).filter(r=>r.sentiment==='negative').reduce((s,r)=>s+r.cnt,0);
+    document.getElementById('topicKpi').innerHTML =
+      `<div class="kpi-card"><div class="kpi-num">${(total/1000).toFixed(1)}k</div><div class="kpi-label">相关帖子</div></div>
+       <div class="kpi-card good"><div class="kpi-num">${total>0?Math.round(pos/total*100):0}%</div><div class="kpi-label">正面率</div></div>
+       <div class="kpi-card warn"><div class="kpi-num">${total>0?Math.round(neg/total*100):0}%</div><div class="kpi-label">负面率</div></div>
+       <div class="kpi-card"><div class="kpi-num">${(d.brand_sentiment||[]).length}</div><div class="kpi-label">涉及品牌</div></div>`;
+
+    // Brand ranking within this topic
+    const brandMap = {};
+    for(const r of (d.brand_sentiment||[])) {
+      if(!brandMap[r.model]) brandMap[r.model] = {pos:0,neg:0,total:0};
+      brandMap[r.model].total += r.cnt;
+      if(r.sentiment==='positive') brandMap[r.model].pos += r.cnt;
+      if(r.sentiment==='negative') brandMap[r.model].neg += r.cnt;
+    }
+    const topB = Object.entries(brandMap).sort((a,b)=>b[1].total-a[1].total).slice(0,12);
+    safePlot('chartTopicBrand', [
+      {type:'bar',name:'正面',orientation:'h',y:topB.map(b=>b[0].replace(/_/g,' ')),x:topB.map(b=>b[1].pos),marker:{color:'#22c55e'}},
+      {type:'bar',name:'负面',orientation:'h',y:topB.map(b=>b[0].replace(/_/g,' ')),x:topB.map(b=>b[1].neg),marker:{color:'#ef4444'}}
+    ], {barmode:'group',margin:{l:140,r:20,t:10,b:10},legend:{orientation:'h',y:1.1}});
+
+    // Co-occurrence for this topic (from global)
+    if(APP.overviewData) {
+      const cooccur = await api('/api/browse/cooccurrence');
+      const related = (cooccur.matrix||[]).filter(r=>r.topic_a===tag||r.topic_b===tag).sort((a,b)=>b.co_count-a.co_count).slice(0,10);
+      safePlot('chartTopicCooccur', [{
+        type:'bar',orientation:'h',
+        y:related.map(r=>r.topic_a===tag?r.topic_b:r.topic_a),
+        x:related.map(r=>r.co_count), marker:{color:'#93c5fd'}
+      }], {margin:{l:120,r:30,t:10,b:10},xaxis:{title:'共现帖子数'}});
+    }
+
+    // Render sample posts
+    if(d.sample_posts && d.sample_posts.length > 0) {
+      let html = '';
+      for(const post of d.sample_posts) {
+        html += `<div style="padding:10px 0;border-bottom:1px solid #f1f5f9;">
+          <div style="font-size:11px;color:#94a3b8;margin-bottom:4px;">
+            ${post.source_platform} · ${post.date || ''} · 信号分 ${post.signal_score || 0}
+            ${post.thread_title ? ' · '+post.thread_title : ''}
+          </div>
+          <div style="font-size:13px;color:#334155;line-height:1.6;">${post.content_preview || ''}</div>
+        </div>`;
+      }
+      document.getElementById('topicSampleList').innerHTML = html;
+    }
+  } catch(e) { console.error(e); }
+}
+
+// ===== BRAND DETAIL =====
+async function loadBrandDetail(brand) {
+  const display = brand.replace(/_/g,' ');
+  document.getElementById('brandTitle').textContent = '品牌详情: '+display;
+  try {
+    const d = await api('/api/browse/brand/'+brand);
+    document.getElementById('brandKpi').innerHTML =
+      `<div class="kpi-card"><div class="kpi-num">${(d.total_posts/1000).toFixed(1)}k</div><div class="kpi-label">提及帖子</div></div>
+       <div class="kpi-card"><div class="kpi-num">${d.total_mentions||0}</div><div class="kpi-label">总提及次数</div></div>
+       <div class="kpi-card"><div class="kpi-num">${(d.topic_sentiment||[]).length}</div><div class="kpi-label">话题覆盖</div></div>
+       <div class="kpi-card"><div class="kpi-num">${(d.relations||[]).length}</div><div class="kpi-label">关系类型</div></div>`;
+
+    // Radar chart
+    const topics = [...new Set((d.topic_sentiment||[]).map(r=>r.tag))].slice(0,10);
+    const radarScores = topics.map(t => {
+      const items = (d.topic_sentiment||[]).filter(r=>r.tag===t);
+      const pos = items.filter(r=>r.sentiment==='positive').reduce((s,r)=>s+r.cnt,0);
+      const neg = items.filter(r=>r.sentiment==='negative').reduce((s,r)=>s+r.cnt,0);
+      const total = pos+neg;
+      return total>0 ? Math.round(pos/total*100) : 50;
+    });
+    safePlot('chartBrandRadar', [{
+      type:'scatterpolar', r:radarScores, theta:topics, fill:'toself', name:display,
+      marker:{color:'#2563eb'}
+    }], {polar:{radialaxis:{visible:true,range:[0,100]}},margin:{l:60,r:60,t:20,b:20}});
+
+    // Word cloud (FTS5 based)
+    try {
+      const kwRes = await api('/api/browse/brand/'+brand+'/keywords');
+      if(kwRes.keywords && kwRes.keywords.length > 0) {
+        renderWordCloud('brandWordCloud', kwRes.keywords);
+      } else {
+        // Fallback: use topic tags as pseudo-keywords
+        const pseudoKw = (d.topic_sentiment||[]).slice(0,30).map(r=>[r.tag, r.cnt]);
+        renderWordCloud('brandWordCloud', pseudoKw.length>0?pseudoKw:[['data loading',100]]);
+      }
+    } catch(e) {
+      const pseudoKw = (d.topic_sentiment||[]).slice(0,30).map(r=>[r.tag, r.cnt]);
+      if(pseudoKw.length>0) renderWordCloud('brandWordCloud', pseudoKw);
+    }
+
+    // Vehicle specs table
+    await loadBrandSpecs(brand);
+  } catch(e) { console.error(e); }
+}
+
+async function loadBrandSpecs(brand) {
+  try {
+    const s = await api('/api/vehicle-specs/'+brand);
+    if(s.error) { document.getElementById('brandSpecTable').innerHTML='<p style="color:#94a3b8;">暂无该品牌配置数据</p>'; return; }
+    const variants = s.variants||[];
+    if(!variants.length) { document.getElementById('brandSpecTable').innerHTML='<p style="color:#94a3b8;">暂无版本配置数据</p>'; return; }
+    // Build comparison table
+    const allFeatures = [...new Set(variants.flatMap(v=>[...(v.features_standard||[]),...(v.features_notable_missing||[])]))];
+    const keyFeatures = allFeatures.slice(0,20);
+    let html = '<table class="config-table"><thead><tr><th></th>';
+    for(const v of variants) html += '<th>'+v.name+'</th>';
+    html += '</tr></thead><tbody>';
+    html += '<tr class="price-row"><td>价格</td>';
+    for(const v of variants) html += '<td>$'+(v.price_aud||0).toLocaleString()+'</td>';
+    html += '</tr>';
+    html += '<tr class="price-row"><td>驱动</td>';
+    for(const v of variants) html += '<td>'+(v.drivetrain||'-')+'</td>';
+    html += '</tr>';
+    html += '<tr class="price-row"><td>续航</td>';
+    for(const v of variants) html += '<td>'+(v.range_wltp_km||'-')+' km</td>';
+    html += '</tr>';
+    html += '<tr class="section-header"><td colspan="'+(variants.length+1)+'">关键配置</td></tr>';
+    for(const feat of keyFeatures) {
+      html += '<tr><td>'+feat+'</td>';
+      for(const v of variants) {
+        const has = (v.features_standard||[]).includes(feat);
+        const mis = (v.features_notable_missing||[]).includes(feat);
+        html += '<td class="'+(has?'has':mis?'no':'')+'">'+(has?'✓':mis?'✗':'-')+'</td>';
+      }
+      html += '</tr>';
+    }
+    html += '</tbody></table>';
+    document.getElementById('brandSpecTable').innerHTML = html;
+  } catch(e) { document.getElementById('brandSpecTable').innerHTML='<p style="color:#94a3b8;">加载配置数据失败</p>'; }
+}
+
+// ===== CONFIG GAP =====
+async function loadConfigGap() {
+  // Load specs for all brands
+  const brands = ['Tesla_Model_Y','Zeekr_7X','Hyundai_IONIQ_5_2026'];
+  const allSpecs = {};
+  for(const b of brands) {
+    try { const s = await api('/api/vehicle-specs/'+b); if(!s.error) allSpecs[b] = s; } catch(e) {}
+  }
+
+  const brandList = Object.keys(allSpecs);
+  document.getElementById('configKpi').innerHTML =
+    `<div class="kpi-card warn"><div class="kpi-num">${brandList.length}</div><div class="kpi-label">已加载配置品牌</div></div>
+     <div class="kpi-card"><div class="kpi-num">${brandList.reduce((s,b)=>s+(allSpecs[b].variants||[]).length,0)}</div><div class="kpi-label">版本总数</div></div>
+     <div class="kpi-card"><div class="kpi-num">HUD</div><div class="kpi-label">最高关注配置缺口</div></div>
+     <div class="kpi-card good"><div class="kpi-num">热泵</div><div class="kpi-label">全品牌标配共识</div></div>`;
+
+  // Feature gap chart
+  const userCared = ['hud','surround_view_camera','ventilated_seats','premium_audio','matrix_headlights','adaptive_suspension','wireless_apple_carplay','massage_seats','power_sunshade','tow_bar','privacy_glass','acoustic_glass'];
+  const gapData = [];
+  for(const feat of userCared) {
+    let missCount = 0;
+    for(const b of brandList) {
+      const allMiss = (allSpecs[b].variants||[]).every(v=>(v.features_notable_missing||[]).includes(feat));
+      if(allMiss) missCount++;
+    }
+    if(missCount>0) gapData.push({feat,missCount});
+  }
+  gapData.sort((a,b)=>b.missCount-a.missCount);
+  safePlot('chartFeatureGap', [{
+    type:'bar', x:gapData.map(d=>d.feat), y:gapData.map(d=>d.missCount),
+    marker:{color:gapData.map(d=>d.missCount>=3?'#ef4444':d.missCount>=2?'#f59e0b':'#22c55e')},
+    text:gapData.map(d=>d.missCount+'/'+brandList.length+' 品牌缺失'), textposition:'outside'
+  }], {margin:{l:40,r:20,t:10,b:100},xaxis:{tickangle:-25},yaxis:{title:'缺失品牌数'}});
+
+  // Price-Config scatter
+  const scatterData = [];
+  const colors = {'Tesla':'#2563eb','Zeekr':'#8b5cf6','Hyundai':'#22c55e'};
+  for(const [key,spec] of Object.entries(allSpecs)) {
+    const pts = (spec.variants||[]).map(v=>({
+      name:v.name, price:v.price_aud||0,
+      featCount:userCared.filter(f=>(v.features_standard||[]).includes(f)).length
+    }));
+    scatterData.push({
+      type:'scatter',mode:'markers+text',name:spec.display_name||key,
+      x:pts.map(p=>p.price), y:pts.map(p=>p.featCount),
+      text:pts.map(p=>p.name), textposition:'top center', textfont:{size:10},
+      marker:{size:14,color:colors[spec.brand]||'#94a3b8'}
+    });
+  }
+  safePlot('chartConfigValue', scatterData, {
+    margin:{l:50,r:30,t:10,b:50},
+    xaxis:{title:'价格 (AUD)',tickprefix:'$',showgrid:true,gridcolor:'#f1f5f9'},
+    yaxis:{title:'高频配置覆盖数'}
+  });
+
+  // Config comparison table (first variants from each brand)
+  let tableHtml = '<table class="config-table"><thead><tr><th></th>';
+  const compareVariants = [];
+  for(const [key,spec] of Object.entries(allSpecs)) {
+    const v = (spec.variants||[])[0];
+    if(v) { compareVariants.push({brand:spec.display_name||key,variant:v}); tableHtml += '<th>'+spec.display_name+'<br>'+v.name+'</th>'; }
+  }
+  tableHtml += '</tr></thead><tbody>';
+  tableHtml += '<tr class="price-row"><td>价格</td>';
+  for(const cv of compareVariants) tableHtml += '<td>$'+(cv.variant.price_aud||0).toLocaleString()+'</td>';
+  tableHtml += '</tr>';
+  const allFeats = [...new Set(compareVariants.flatMap(cv=>[...(cv.variant.features_standard||[]),...(cv.variant.features_notable_missing||[])]))].slice(0,15);
+  for(const feat of allFeats) {
+    tableHtml += '<tr><td>'+feat+'</td>';
+    for(const cv of compareVariants) {
+      const has = (cv.variant.features_standard||[]).includes(feat);
+      const mis = (cv.variant.features_notable_missing||[]).includes(feat);
+      tableHtml += '<td class="'+(has?'has':mis?'no':'')+'">'+(has?'✓':mis?'✗':'-')+'</td>';
+    }
+    tableHtml += '</tr>';
+  }
+  tableHtml += '</tbody></table>';
+  document.getElementById('configCompareTable').innerHTML = tableHtml;
+}
+
+// ===== WORD CLOUD =====
+function renderWordCloud(canvasId, keywords) {
+  const canvas = document.getElementById(canvasId);
+  if(!canvas || typeof WordCloud === 'undefined') return;
+  const containerWidth = canvas.parentElement.clientWidth - 40;
+  if(containerWidth <= 0) { setTimeout(()=>renderWordCloud(canvasId,keywords), 150); return; }
+  canvas.width = Math.min(containerWidth, 700);
+  canvas.height = 300;
+  const maxW = keywords[0]?.[1]||100;
+  WordCloud(canvas, {
+    list: keywords, gridSize: Math.round(12*canvas.width/700),
+    weightFactor: function(w){return Math.pow(w/maxW,0.6)*48*(canvas.width/700);},
+    fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
+    color: function(){const c=['#2563eb','#1d4ed8','#3730a3','#4f46e5','#7c3aed','#8b5cf6','#0891b2','#0d9488','#059669','#16a34a','#dc2626','#ea580c'];return c[Math.floor(Math.random()*c.length)];},
+    rotateRatio:0.3, minRotation:-0.5, maxRotation:0.5, shape:'circle', ellipticity:0.8, clearCanvas:true, backgroundColor:'#ffffff', shrinkToFit:true, minSize:8
+  });
+}
+
+// ===== CHAT =====
+function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+function askChat(q) { document.getElementById('chatInput').value = q; sendChat(); }
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const q = input.value.trim(); if(!q) return;
+  input.value = '';
+  const msgs = document.getElementById('chatMessages');
+  msgs.insertAdjacentHTML('beforeend','<div class="chat-msg user"><div class="msg-label">你</div><div class="bubble">'+escapeHtml(q)+'</div></div>');
+  try {
+    const r = await fetch('/api/chat', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
+    const d = await r.json();
+    const answer = d.error ? '错误: '+d.error : (d.answer||'暂无回复');
+    msgs.insertAdjacentHTML('beforeend','<div class="chat-msg ai"><div class="msg-label">AI 助手</div><div class="bubble">'+escapeHtml(answer).replace(/\n/g,'<br>')+'</div></div>');
+  } catch(e) {
+    msgs.insertAdjacentHTML('beforeend','<div class="chat-msg ai"><div class="msg-label">AI 助手</div><div class="bubble">抱歉，AI 引擎暂时不可用：'+escapeHtml(e.message)+'</div></div>');
+  }
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+// ===== INIT =====
+window.addEventListener('DOMContentLoaded', function() {
+  setTimeout(loadHome, 300);
+});
+document.addEventListener('keydown', function(e) { if((e.ctrlKey||e.metaKey)&&e.key==='k') { e.preventDefault(); document.getElementById('chatInput').focus(); } });
+</script>
+</body>
+</html>

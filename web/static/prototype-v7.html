@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEV SUV Market Intelligence V7 — AU/TH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+/* ============================================================
+   DESIGN SYSTEM — Anthropic Brand + Luxury Automotive Editorial
+   ============================================================ */
+:root {
+  --ink: #141413;
+  --paper: #faf9f5;
+  --stone: #8a8880;
+  --stone-text: #5c5952;
+  --warm-stone: #e8e6dc;
+  --clay: #c06a4d;
+  --sky: #4a7ba8;
+  --moss: #5a6e42;
+  --clay-light: #f2e3db;
+  --sky-light: #e6eff6;
+  --moss-light: #e6ece0;
+  --danger-light: #fae9e5;
+  --sans: 'Poppins', 'Arial', sans-serif;
+  --serif: 'Lora', 'Georgia', serif;
+  --unit: 8px;
+  --sidebar: 380px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+
+body {
+  font-family: var(--serif);
+  color: var(--ink);
+  background: var(--paper);
+  height: 100vh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* body::before grid texture removed — caused visual artifacts on Plotly charts */
+
+h1,h2,h3,h4,h5,h6,.sans { font-family: var(--sans); }
+p,li,blockquote,textarea,input,select,.serif { font-family: var(--serif); }
+
+.section-title {
+  font-family: var(--sans); font-size: 11px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--stone-text); margin-bottom: var(--unit);
+}
+.section-number {
+  font-family: var(--sans); font-size: 9px; font-weight: 500;
+  color: var(--clay); letter-spacing: .08em; margin-right: 6px;
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+  height: 56px; background: var(--ink); color: var(--paper);
+  display: flex; align-items: center; padding: 0 24px; gap: 16px;
+  z-index: 100; position: relative;
+}
+.topbar .logo {
+  font-family: var(--sans); font-weight: 700; font-size: 14px;
+  letter-spacing: -.02em; cursor: pointer; white-space: nowrap;
+  display: flex; align-items: center; gap: 8px;
+}
+.topbar .logo .mark {
+  width: 28px; height: 28px; background: var(--clay); border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: var(--paper);
+}
+.topbar .logo span { color: #9e9c94; font-weight: 400; }
+.topbar nav { display: flex; gap: 2px; }
+.topbar nav button {
+  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  padding: 6px 14px; border-radius: 4px; text-decoration: none;
+  color: #c8c6bd; cursor: pointer; transition: all .2s;
+  border: none;
+}
+.topbar nav button:hover { color: var(--paper); background: rgba(255,255,255,.06); }
+.topbar nav button.active { color: var(--paper); background: rgba(255,255,255,.12); }
+.topbar .topbar-right { display: flex; align-items: center; gap: 12px; }
+.market-switch { display: flex; gap: 2px; background: rgba(255,255,255,.08); border-radius: 4px; padding: 2px; }
+.market-switch button {
+  font-family: var(--sans); font-size: 11px; font-weight: 500;
+  padding: 4px 12px; border: none; border-radius: 2px; cursor: pointer;
+  background: transparent; color: #c8c6bd; transition: all .15s;
+}
+.market-switch button.active { background: var(--clay); color: var(--paper); }
+.lang-btn {
+  font-family: var(--sans); font-size: 11px; padding: 4px 10px;
+  border: 1px solid rgba(255,255,255,.2); border-radius: 3px;
+  background: transparent; color: #c8c6bd; cursor: pointer;
+}
+.lang-btn:hover { border-color: var(--paper); color: var(--paper); }
+
+/* ===== LAYOUT ===== */
+.page { display: none; padding: 24px; }
+.page.active { display: block; }
+.panel { background: var(--paper); border: 1px solid var(--warm-stone); border-radius: 6px; padding: 20px; margin-bottom: 20px; }
+.panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.panel-header h2 { font-size: 15px; font-weight: 600; }
+.help-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--stone);
+  color: var(--stone-text); font-size: 10px; font-weight: 600;
+  cursor: help; font-family: var(--serif); position: relative;
+}
+.help-btn:hover { border-color: var(--ink); color: var(--ink); }
+.help-btn .tooltip {
+  display: none; position: absolute; top: 24px; right: 0;
+  width: 280px; background: var(--ink); color: var(--paper);
+  font-family: var(--serif); font-size: 12px; font-weight: 400;
+  padding: 12px 14px; border-radius: 4px; z-index: 50;
+  text-align: left; letter-spacing: 0; text-transform: none; line-height: 1.5;
+}
+.help-btn:hover .tooltip { display: block; }
+
+/* ===== GRID ===== */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+
+/* ===== KPI CARDS ===== */
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.kpi-card {
+  background: #fff; border-radius: 6px; padding: 18px 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04); cursor: pointer;
+  transition: box-shadow .2s, transform .15s; position: relative;
+  border-left: 3px solid transparent;
+}
+.kpi-card:hover { box-shadow: 0 3px 12px rgba(0,0,0,.08); transform: translateY(-1px); }
+.kpi-card.info { border-left-color: var(--sky); }
+.kpi-card.danger { border-left-color: var(--clay); }
+.kpi-card.success { border-left-color: var(--moss); }
+.kpi-card .kpi-num { font-family: var(--sans); font-size: 26px; font-weight: 700; color: var(--ink); }
+.kpi-card .kpi-label { font-family: var(--sans); font-size: 11px; font-weight: 500; color: var(--stone-text); margin-top: 2px; }
+.kpi-card .kpi-sub { font-size: 11px; color: var(--stone-text); margin-top: 4px; }
+
+/* ===== CLUSTER CARDS (Market Lens style) ===== */
+.cluster-card {
+  background: #fff; border-radius: 4px; padding: 14px 16px;
+  border-left: 3px solid var(--clay); cursor: pointer;
+  transition: box-shadow .15s; margin-bottom: 8px;
+}
+.cluster-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.cluster-card .cluster-name { font-family: var(--sans); font-size: 13px; font-weight: 600; }
+.cluster-card .cluster-meta { font-size: 11px; color: var(--stone-text); margin-top: 4px; display: flex; gap: 12px; }
+.cluster-card .cluster-cat {
+  display: inline-block; font-family: var(--sans); font-size: 9px;
+  padding: 2px 6px; border-radius: 2px; background: var(--warm-stone); color: #4a4840;
+  text-transform: uppercase; letter-spacing: .05em; margin-left: 8px;
+}
+
+/* ===== PAIN LIST ===== */
+.pain-list { list-style: none; }
+.pain-list li {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  border-radius: 4px; cursor: pointer; transition: background .15s;
+}
+.pain-list li:hover { background: var(--clay-light); }
+.pain-rank {
+  font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--stone);
+  min-width: 28px; text-align: center;
+}
+.pain-rank.top { color: var(--clay); }
+.pain-body { flex: 1; }
+.pain-name { font-family: var(--sans); font-size: 13px; font-weight: 500; display: block; }
+.pain-detail { font-size: 11px; color: var(--stone-text); margin-top: 2px; display: flex; gap: 8px; flex-wrap: wrap; }
+.pain-value { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--clay); }
+
+/* ===== CONFIG TABLE ===== */
+.config-table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 12px; }
+.config-table th {
+  text-align: center; padding: 10px 8px; font-weight: 600; font-size: 11px;
+  border-bottom: 2px solid var(--ink); background: #faf9f5; white-space: nowrap;
+}
+.config-table td {
+  text-align: center; padding: 8px; border-bottom: 1px solid var(--warm-stone);
+}
+.config-table td:first-child {
+  text-align: left; font-weight: 500; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+}
+.config-table td:first-child:hover { color: var(--clay); }
+.config-table td.has { color: var(--moss); font-weight: 600; }
+.config-table td.no { color: var(--clay); font-weight: 600; }
+.config-table td.opt { color: var(--stone); }
+.config-table tr.row-opp td:first-child { border-left: 3px solid var(--clay); }
+.config-table tr.row-base td:first-child { border-left: 3px solid var(--moss); }
+.config-table tr.row-diff td:first-child { border-left: 3px solid var(--warm-stone); }
+.config-table tr.hl-flash { animation: hlPulse .75s ease-in-out 4; }
+@keyframes hlPulse { 0%,100% { background: transparent; } 50% { background: var(--clay-light); } }
+
+.feature-flag {
+  font-size: 9px; padding: 2px 6px; border-radius: 2px; font-weight: 600;
+  font-family: var(--sans); white-space: nowrap;
+}
+.flag-danger { background: var(--danger-light); color: var(--clay); }
+.flag-ok { background: var(--moss-light); color: var(--moss); }
+.flag-warn { background: var(--sky-light); color: var(--sky); }
+
+/* ===== MOCK / SAMPLE DATA BADGE (C-6.5 data-honesty marker) ===== */
+.mock-badge {
+  display: inline-block; font-size: 9px; padding: 2px 7px; border-radius: 3px;
+  font-family: var(--sans); font-weight: 700; letter-spacing: .04em; vertical-align: middle;
+  background: repeating-linear-gradient(45deg, #f4e4c8, #f4e4c8 4px, #faf2e3 4px, #faf2e3 8px);
+  color: #8a6d3b; border: 1px dashed #c9a96b; margin-left: 6px; cursor: help;
+}
+.mock-banner {
+  background: repeating-linear-gradient(45deg, #fbeec9, #fbeec9 8px, #fff6e0 8px, #fff6e0 16px);
+  border: 1px solid #d9b96b; color: #7a5d1f; font-family: var(--sans); font-size: 12.5px;
+  font-weight: 600; padding: 9px 16px; border-radius: 4px; margin-bottom: 14px; text-align: center;
+}
+
+/* ===== QUOTE CARD ===== */
+.quote-card {
+  background: #fff; border-radius: 4px; padding: 16px 18px; margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04); position: relative;
+}
+.quote-card .quote-text {
+  font-family: var(--serif); font-size: 13px; line-height: 1.6;
+  color: var(--ink); font-style: italic; margin-bottom: 10px;
+}
+.quote-card .quote-meta {
+  font-family: var(--sans); font-size: 10px; color: var(--stone-text);
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+}
+.quote-card .save-btn {
+  position: absolute; top: 12px; right: 12px;
+  font-family: var(--sans); font-size: 11px; padding: 4px 10px;
+  border: 1px solid var(--stone); border-radius: 3px; background: #fff;
+  cursor: pointer; transition: all .15s;
+}
+.quote-card .save-btn.saved { background: var(--clay); color: var(--ink); border-color: var(--clay); }
+.source-tag {
+  font-family: var(--sans); font-size: 9px; padding: 2px 6px; border-radius: 2px;
+  font-weight: 500; text-transform: uppercase;
+}
+.source-tag.forum { background: var(--sky-light); color: var(--sky); }
+.source-tag.dealer { background: var(--clay-light); color: var(--clay); }
+.source-tag.youtube { background: var(--danger-light); color: #a04530; }
+.source-tag.chat { background: var(--moss-light); color: var(--moss); }
+
+/* ===== REPORT WORKSPACE ===== */
+.report-workspace {
+  background: var(--warm-stone); border-radius: 6px; padding: 20px; margin-top: 16px;
+}
+.report-workspace h4 { font-size: 14px; margin-bottom: 12px; }
+.report-workspace textarea {
+  width: 100%; min-height: 60px; padding: 10px; border: 1px solid var(--stone);
+  border-radius: 3px; font-family: var(--serif); font-size: 13px; resize: vertical;
+  margin-bottom: 8px; background: #fff;
+}
+.report-workspace .btn-row { display: flex; gap: 8px; }
+.btn {
+  font-family: var(--sans); font-size: 12px; font-weight: 500; padding: 8px 18px;
+  border: none; border-radius: 3px; cursor: pointer; transition: all .15s;
+}
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: #2a2a28; }
+.btn-secondary { background: #fff; color: var(--ink); border: 1px solid var(--stone); }
+
+/* ===== FILTERS ===== */
+.filter-row { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+.filter-row select, .filter-row input {
+  font-family: var(--sans); font-size: 12px; padding: 6px 10px;
+  border: 1px solid var(--stone); border-radius: 3px; background: #fff;
+}
+.filter-row input { min-width: 200px; }
+.filter-label { font-family: var(--sans); font-size: 10px; color: var(--stone-text); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; }
+
+/* ===== DRAWER ===== */
+.drawer-overlay {
+  display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(20,20,19,.3); z-index: 200;
+}
+.drawer-overlay.open { display: block; }
+.drawer {
+  position: fixed; top: 0; right: 0; width: 440px; max-width: 95vw; height: 100%;
+  background: var(--paper); z-index: 201; overflow-y: auto; padding: 28px 24px;
+  box-shadow: -4px 0 24px rgba(0,0,0,.12); transform: translateX(100%); transition: transform .25s ease;
+}
+.drawer.open { transform: translateX(0); }
+.drawer-close {
+  position: absolute; top: 16px; right: 16px;
+  font-size: 20px; cursor: pointer; border: none; background: none; color: var(--stone);
+}
+.drawer h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.drawer .drawer-desc { font-size: 13px; color: var(--stone-text); margin-bottom: 18px; line-height: 1.5; }
+
+/* ===== SENTIMENT BAR ===== */
+.sentiment-bar {
+  display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 8px 0;
+}
+.sentiment-bar .seg-neg { background: var(--clay); }
+.sentiment-bar .seg-pos { background: var(--moss); }
+.sentiment-bar .seg-neu { background: var(--stone); }
+.sentiment-bar .seg-mix { background: var(--sky); }
+
+/* ===== CONDITION CARDS ===== */
+.cond-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.cond-card {
+  background: #fff; border-radius: 6px; padding: 18px 16px; cursor: pointer;
+  border: 1px solid var(--warm-stone); border-left: 4px solid var(--clay);
+  transition: all .2s; position: relative; overflow: hidden;
+}
+.cond-card:hover { border-color: var(--clay); box-shadow: 0 2px 8px rgba(192,106,77,.12); transform: translateY(-1px); }
+.cond-card.active { border-color: var(--clay); background: var(--clay-light); border-left-color: var(--clay); }
+.cond-card .cond-icon { font-size: 26px; margin-bottom: 8px; }
+.cond-card .cond-name { font-family: var(--sans); font-size: 13px; font-weight: 600; line-height: 1.4; }
+.cond-card .cond-count { font-size: 11px; color: var(--stone-text); margin-top: 6px; }
+
+/* ===== CONDITION BAR CHART (HTML) ===== */
+.cond-bar-list { display: flex; flex-direction: column; gap: 10px; }
+.cond-bar-row { display: flex; align-items: center; gap: 10px; }
+.cond-bar-label { font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--ink); min-width: 220px; max-width: 380px; flex-shrink: 0; line-height: 1.3; overflow: visible; }
+.cond-bar-track { flex: 1; height: 20px; background: var(--warm-stone); border-radius: 3px; overflow: hidden; position: relative; }
+.cond-bar-fill { height: 100%; border-radius: 3px; transition: width .4s ease; }
+.cond-bar-value { font-family: var(--sans); font-size: 11px; font-weight: 600; color: var(--stone-text); min-width: 60px; text-align: right; flex-shrink: 0; }
+
+/* ===== SAVED QUOTES ===== */
+.saved-quotes { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.saved-quotes span {
+  font-size: 11px; padding: 4px 8px; background: var(--clay-light); border-radius: 3px;
+  cursor: pointer; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ===== AI SIDEBAR (left, 380px) ===== */
+.main-layout { display: flex; height: calc(100vh - 56px); }
+.sidebar {
+  width: 48px; min-width: 48px; max-width: 48px;
+  background: #fff; border-right: 1px solid var(--warm-stone);
+  display: flex; flex-direction: column; overflow: hidden;
+  transition: width .25s ease, min-width .25s ease, max-width .25s ease;
+}
+.sidebar.expanded { width: var(--sidebar); min-width: var(--sidebar); max-width: var(--sidebar); }
+.sidebar:not(.expanded) .sidebar-header,
+.sidebar:not(.expanded) .sidebar-prompts,
+.sidebar:not(.expanded) .chat-input-wrap { display: none; }
+.sidebar-toggle { display: flex; align-items: center; justify-content: center; height: 48px; font-size: 20px; cursor: pointer; border-bottom: 1px solid rgba(20,20,19,.06); }
+.sidebar.expanded .sidebar-toggle { text-align: right; padding-right: 16px; font-size: 14px; }
+.sidebar.expanded .sidebar-toggle::after { content: '\2715'; font-size: 14px; color: var(--stone); margin-left: auto; }
+.sidebar-header { padding: 20px; border-bottom: 1px solid rgba(20,20,19,.06); }
+.sidebar-header h2 { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.sidebar-header p { font-size: 12px; color: var(--stone-text); font-style: italic; }
+.sidebar-prompts { padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 6px; }
+.sidebar-prompts button {
+  font-family: var(--sans); font-size: 11px; padding: 6px 10px;
+  border: 1px solid var(--stone); border-radius: 16px; background: #fff;
+  color: var(--ink); cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.sidebar-prompts button:hover { border-color: var(--clay); color: var(--clay); }
+.chat-input-wrap { padding: 14px 20px; border-top: 1px solid rgba(20,20,19,.06); display: flex; gap: 8px; margin-top: auto; }
+.chat-input-wrap input {
+  flex: 1; padding: 8px 12px; border: 1px solid var(--stone); border-radius: 4px;
+  font-family: var(--serif); font-size: 12px; outline: none;
+}
+.chat-input-wrap input:focus { border-color: var(--clay); }
+.chat-input-wrap button {
+  font-family: var(--sans); font-size: 11px; font-weight: 600; padding: 8px 14px;
+  border: none; border-radius: 4px; background: var(--clay); color: #fff;
+  cursor: pointer; transition: background .15s;
+}
+.chat-input-wrap button:hover { background: #a85a3e; }
+.main-content { flex: 1; overflow-y: auto; }
+
+/* ===== PLOTLY ANTI-MISUSE (W6: DOM-level, not layout-level) ===== */
+/* .draglayer { pointer-events: none !important; } -- TEST: removed to debug plotly_click; fixedrange+scrollZoom:false handle zoom prevention */
+/* Kill all Plotly SVG grid/zero lines from DOM (belt-and-suspenders with showgrid:false) */
+.js-plotly-plot .gridlayer { display: none !important; }
+.js-plotly-plot .zerolinelayer { display: none !important; }
+/* Kill Plotly modebar, scrollbar, autosize & extra SVG artifacts */
+.js-plotly-plot .modebar-container { display: none !important; }
+.js-plotly-plot .scrollbar { display: none !important; }
+.js-plotly-plot > object,
+.js-plotly-plot > iframe { display: none !important; }
+/* Plotly 2.35 creates extra SVGs inside .plot-container after the main chart SVG — hide them */
+.plot-container.plotly > svg ~ svg { display: none !important; }
+/* Chart containers: clip any overflow, match plot background to eliminate gap bars */
+#chartClusterHeat, #chartBrandMatrix, #chartTrend, #chartConfigValue {
+  overflow: hidden; background: #fff;
+}
+.js-plotly-plot .plotly .cursor-pointer { cursor: default !important; }
+.js-plotly-plot .plotly .cursor-crosshair { cursor: default !important; }
+.js-plotly-plot .plotly .cursor-move { cursor: default !important; }
+.js-plotly-plot .plotly .cursor-col-resize { cursor: default !important; }
+.js-plotly-plot .plotly .cursor-row-resize { cursor: default !important; }
+.js-plotly-plot .plotly .cursor-ns-resize { cursor: default !important; }
+.js-plotly-plot .plotly .cursor-ew-resize { cursor: default !important; }
+.js-plotly-plot .plotly .cursor-nesw-resize { cursor: default !important; }
+.js-plotly-plot .plotly .cursor-nwse-resize { cursor: default !important; }
+
+/* ===== SKELETON LOADING ===== */
+.skeleton-row { padding: 10px 0; }
+.skel-block { height: 14px; background: var(--warm-stone); border-radius: 3px; animation: skelPulse 1.2s ease-in-out infinite; }
+@keyframes skelPulse { 0%,100% { opacity: .4; } 50% { opacity: .8; } }
+
+/* ===== MODAL ===== */
+.modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(20,20,19,.5); z-index:300; justify-content:center; align-items:center; }
+.modal-overlay.open { display:flex; }
+.modal { background:var(--paper); border-radius:6px; padding:24px; max-width:700px; width:90%; max-height:80vh; overflow-y:auto; box-shadow:0 8px 32px rgba(0,0,0,.2); }
+.modal h3 { font-size:16px; margin-bottom:12px; }
+.modal pre { background:#fff; border:1px solid var(--warm-stone); border-radius:4px; padding:16px; font-size:12px; line-height:1.6; overflow-x:auto; white-space:pre-wrap; max-height:50vh; }
+.modal .btn-row { display:flex; gap:8px; margin-top:16px; justify-content:flex-end; }
+
+/* ===== MARK HIGHLIGHT ===== */
+mark { background:var(--clay-light); padding:0 2px; border-radius:2px; }
+
+/* ===== TAG BAR ===== */
+.tag-bar-container { margin-top:12px; }
+.tag-bar-item { display:inline-flex; align-items:center; gap:4px; padding:4px 8px; margin:2px; border-radius:3px; cursor:pointer; font-family:var(--sans); font-size:10px; transition:all .15s; border:1px solid transparent; }
+.tag-bar-item:hover { border-color:var(--ink); }
+
+/* ===== BRAND PROFILES ===== */
+.brand-profile-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:12px 0; }
+.brand-liked, .brand-disliked { padding:12px; border-radius:4px; }
+.brand-liked { background:var(--moss-light); }
+.brand-disliked { background:var(--danger-light); }
+.brand-aspect { padding:6px 0; border-bottom:1px solid rgba(0,0,0,.05); font-size:12px; cursor:pointer; }
+.brand-aspect:last-child { border-bottom:none; }
+.brand-aspect:hover { color:var(--clay); }
+.brand-pct { font-family:var(--sans); font-weight:600; font-size:11px; float:right; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1100px) {
+  .grid-2, .grid-2-1 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+  .cond-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:auto;z-index:9999;padding:8px 16px;background:var(--clay);color:var(--ink);font-family:var(--sans);font-size:12px;font-weight:600;text-decoration:none;border-radius:0 0 4px 0;" onfocus="this.style.left='0';this.style.top='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+
+<!-- ============================================================
+     TOPBAR
+     ============================================================ -->
+<header class="topbar" role="banner">
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">NEV SUV Market Intelligence</h1>
+  <div class="logo" onclick="navigate('home')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' ')navigate('home')">
+    <div class="mark">S</div>SUV Intel<span> &mdash; V7 Cluster View</span>
+  </div>
+  <nav>
+    <button onclick="navigate('home')" class="active" data-page="home" type="button">Overview</button>
+    <button onclick="navigate('battlecard')" data-page="battlecard" type="button">Battlecard</button>
+    <button onclick="navigate('marketlens')" data-page="marketlens" type="button">Market Insights</button>
+    <button onclick="navigate('quotebank')" data-page="quotebank" type="button">Quote Bank</button>
+  </nav>
+  <div style="flex:1;"></div>
+  <div class="topbar-right">
+    <div class="market-switch">
+      <button data-market="au" class="active" onclick="switchMarket('au')">🇦🇺 AU</button>
+      <button data-market="th" onclick="switchMarket('th')">🇹🇭 TH</button>
+    </div>
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">中文</button>
+  </div>
+</header>
+
+<!-- ============================================================
+     AI SIDEBAR + MAIN LAYOUT
+     ============================================================ -->
+<div class="main-layout">
+<div class="sidebar" id="aiSidebar">
+  <div class="sidebar-toggle" onclick="toggleSidebar()" title="Toggle AI Analyst">💬</div>
+  <div class="sidebar-header"><h2 id="aiHeader">AI Analyst</h2><p id="aiSubtitle">Natural language → insights. Powered by DeepSeek</p></div>
+  <div class="sidebar-prompts" id="aiPrompts"></div>
+  <div class="chat-input-wrap">
+    <input type="text" id="chatInput" placeholder="Ask about user needs, clusters, or competitive gaps..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()" id="sendBtn">Send</button>
+  </div>
+</div>
+<main class="main-content" id="main-content">
+
+<!-- ============================================================
+     PAGE 1: OVERVIEW
+     ============================================================ -->
+<div id="page-home" class="page active">
+  <div class="kpi-row" id="homeKpi"></div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-header">
+        <h2 id="heatmapTitle">User Needs by Theme</h2>
+        <span class="help-btn" id="helpHeatmap">?<span class="tooltip" id="tipHeatmap"><strong>How to read:</strong> Each row is a user need cluster. Color intensity = discussion volume. Click a cell to see quotes.<br><br><strong>Rationale:</strong> Clusters are LLM-induced from real user needs, more business-meaningful than abstract tags.</span></span>
+      </div>
+      <div id="chartClusterHeat" style="height:380px;"></div>
+      <div id="tagPanorama" class="tag-bar-container"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header">
+        <h2 id="brandMatrixTitle">Brand × Need Matrix</h2>
+        <span class="help-btn" id="helpBrand">?<span class="tooltip" id="tipBrand"><strong>How to read:</strong> Cross-tab of brand vs. user need cluster. Color = net sentiment (green = positive, red = negative). Gray cells = insufficient data.<br><br><strong>Rationale:</strong> Shows which brands are associated with which needs and whether sentiment is positive or negative.</span></span>
+      </div>
+      <div id="chartBrandMatrix" style="height:450px;"></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-header">
+        <h2 id="painTitle">Top User Pain Points</h2>
+        <span class="help-btn" id="helpPain">?<span class="tooltip" id="tipPain"><strong>How to read:</strong> Clusters ranked by pain score = need_count × negativity_rate × importance_weight. Click for details.<br><br><strong>Rationale:</strong> Derived from need_statements. Tells R&D which user needs are most urgent.</span></span>
+      </div>
+      <ul class="pain-list" id="painList"></ul>
+    </div>
+    <div class="panel">
+      <div class="panel-header">
+        <h2 id="trendTitle">Need Trend (6 months)</h2>
+        <span class="help-btn" id="helpTrend">?<span class="tooltip" id="tipTrend"></span></span>
+      </div>
+      <div id="chartTrend" style="height:370px;"></div>
+      <div id="trendAnnotation" style="font-size:11px;color:var(--stone-text);padding:6px 8px 0 8px;line-height:1.6;border-top:1px solid var(--warm-stone);"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 2: BATTLECARD
+     ============================================================ -->
+<div id="page-battlecard" class="page">
+  <div class="panel">
+    <div class="panel-header">
+      <h2 id="battleTitle">Competitive Battlecard</h2>
+      <span class="help-btn" id="helpBattle">?<span class="tooltip" id="tipBattle"><strong>How to read:</strong> Each row = a feature. 🟠 = opportunity (all miss), 🟢 = baseline (all have), ⚪ = differentiator.<br><br><strong>Rationale:</strong> Feature comparison enriched with user need intensity.</span></span>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Price Segment:</span>
+      <div id="priceSegs" style="display:flex;gap:4px;"></div>
+      <span class="filter-label" style="margin-left:12px;" id="brandsLabel">Brands:</span>
+      <div id="brandChecks" style="display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;"></div>
+    </div>
+    <div id="battleTable"></div>
+    <div id="battleLegend" style="margin-top:8px;"></div>
+    <div id="battleInsight" style="margin-top:12px;padding:12px 16px;background:var(--clay-light);border-radius:4px;font-size:13px;"></div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-header"><h2 id="configValueTitle">Config Value Map</h2></div>
+      <div id="chartConfigValue" style="height:300px;"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><h2 id="oppTitle">Opportunity Windows</h2></div>
+      <ul class="pain-list" id="opportunityList"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 3: MARKET LENS
+     ============================================================ -->
+<div id="page-marketlens" class="page">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+    <h2 style="margin:0;" id="lensTitle">Market Insights</h2>
+    <span class="help-btn" id="helpMarket">?<span class="tooltip" id="tipMarket"><strong>How to read:</strong> Click a condition card to see related clusters and quotes.<br><br><strong>Rationale:</strong> Market-specific conditions create unique needs that generic analysis misses.</span></span>
+  </div>
+  <p style="color:var(--stone-text);font-size:13px;margin-bottom:18px;" id="lensSubtitle">Unique conditions create unique user needs. Click to explore.</p>
+
+  <h3 class="section-title" id="lensAreaATitle" style="margin-bottom:12px;">DRIVING CONDITIONS</h3>
+  <div class="cond-grid" id="conditionGrid"></div>
+  <div id="conditionDetail" style="display:none;">
+    <div class="panel">
+      <div class="panel-header"><h2 id="condDetailTitle"></h2></div>
+      <div id="chartCondFeatures" style="padding:16px 20px;"></div>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-header"><h2 id="condQuotesTitle">Related Quotes</h2></div>
+        <div id="condQuotes"></div>
+      </div>
+      <div class="panel">
+        <div id="condInsight" style="padding:16px;background:var(--sky-light);border-radius:4px;font-size:13px;line-height:1.6;"></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="section-title" id="lensAreaBTitle" style="margin-top:24px;margin-bottom:12px;">PURCHASE &amp; SERVICE</h3>
+  <div class="cond-grid" id="serviceGrid"></div>
+  <div id="serviceDetail" style="display:none;">
+    <div class="panel">
+      <div class="panel-header"><h2 id="serviceDetailTitle"></h2></div>
+      <div id="serviceContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 4: QUOTE BANK
+     ============================================================ -->
+<div id="page-quotebank" class="page">
+  <div class="grid-2-1">
+    <div>
+      <div class="panel">
+        <div class="panel-header"><h2 id="qbTitle">Quote Bank</h2><span class="help-btn" id="helpQuote">?<span class="tooltip" id="tipQuote"><strong>How to read:</strong> Filter by cluster, tag, brand, sentiment, source. Search for keywords.<br><br><strong>Rationale:</strong> Primary evidence layer. Every insight should trace back to a real user quote.</span></span></div>
+        <div class="filter-row">
+          <span class="filter-label">Cluster:</span>
+          <select id="qbCluster" onchange="renderQuotes()"><option value="">All Clusters</option></select>
+          <span class="filter-label">Tag:</span>
+          <select id="qbTag" onchange="renderQuotes()"><option value="">All Tags</option></select>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Brand:</span>
+          <select id="qbBrand" onchange="renderQuotes()"><option value="">All Brands</option></select>
+          <span class="filter-label">Sentiment:</span>
+          <select id="qbSentiment" onchange="renderQuotes()">
+            <option value="">All</option>
+            <option value="positive">Positive</option>
+            <option value="negative">Negative</option>
+            <option value="mixed">Mixed</option>
+          </select>
+          <span class="filter-label">Source:</span>
+          <select id="qbSource" onchange="renderQuotes()">
+            <option value="">All</option>
+            <option value="forum_post">Forum</option>
+            <option value="dealer_feedback">Dealer</option>
+            <option value="youtube_comment">YouTube</option>
+            <option value="chat_message">Chat</option>
+          </select>
+          <input type="text" id="qbSearch" placeholder="Search quotes..." oninput="renderQuotes()">
+          <button class="btn btn-secondary" onclick="clearAllFilters()" style="font-size:11px;padding:4px 10px;">✕ Clear</button>
+        </div>
+        <div id="quoteList"></div>
+      </div>
+    </div>
+    <div>
+      <div class="report-workspace">
+        <h3>📋 Report Workspace</h3>
+        <div class="saved-quotes" id="savedQuotes"><span>Click ☆ on quotes to collect them here</span></div>
+        <label id="fwLabel1" style="font-family:var(--sans);font-size:11px;font-weight:600;display:block;margin-top:12px;">1. 用户说 (What Users Say)</label>
+        <textarea id="fwUsersay" placeholder="Collected quotes appear here..."></textarea>
+        <label id="fwLabel2" style="font-family:var(--sans);font-size:11px;font-weight:600;display:block;">2. 这意味着 (What This Means)</label>
+        <textarea id="fwMeaning" placeholder="Your analysis..."></textarea>
+        <label id="fwLabel3" style="font-family:var(--sans);font-size:11px;font-weight:600;display:block;">3. 竞品怎么做 (What Competitors Do)</label>
+        <textarea id="fwCompetitor" placeholder="Competitive benchmark..."></textarea>
+        <label id="fwLabel4" style="font-family:var(--sans);font-size:11px;font-weight:600;display:block;">4. 建议配置 (Configuration Recommendation)</label>
+        <textarea id="fwReco" placeholder="R&D input..."></textarea>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="exportReport()">Export Markdown</button>
+          <button class="btn btn-secondary" onclick="clearReport()">Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     EXPORT MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="exportModal">
+  <div class="modal">
+    <h3 id="exportModalTitle">Export Preview</h3>
+    <pre id="exportPreview"></pre>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="exportDownloadBtn" onclick="downloadReport()">Download</button>
+      <button class="btn btn-secondary" onclick="closeExportModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DRAWER
+     ============================================================ -->
+</main><!-- /main-content -->
+</div><!-- /main-layout -->
+
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true">
+  <button class="drawer-close" onclick="closeDrawer()" aria-label="Close panel">&times;</button>
+  <div id="drawerContent"></div>
+</div>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script>
+// ============================================================
+// STATE
+// ============================================================
+const STATE = {
+  page: 'home', market: 'au', lang: 'zh',
+  priceSegs: [2], selectedBrands: [], selectedCondition: null,
+  highlightFeature: null, savedQuotes: [],
+  pendingQuoteFilters: null, sidebarOpen: false, _renderToken: 0
+};
+
+// ============================================================
+// I18N
+// ============================================================
+const I18N = {
+  en: {
+    totalPosts: 'Total Posts', clusterCount: 'Clusters', brandCount: 'Brands',
+    vehiclesTracked: 'Vehicles Tracked', posts: 'posts', mentions: 'mentions',
+    negative: 'negative', positive: 'positive', missing: 'missing',
+    clickToSee: 'Click to see in battlecard',
+    opportunityFmt: (f,n) => `<strong>Opportunity window:</strong> ${f} — all ${n} selected variants lack these features. Strong differentiation potential.`,
+    noOpportunity: 'No clear opportunity window in selected price range.',
+    marketLensAU: 'Australian Market Lens', marketLensTH: 'Thai Market Lens',
+    aiHeader: 'AI Analyst', aiSubtitle: 'Natural language → insights. Powered by DeepSeek',
+    aiPlaceholder: 'Ask about user needs, clusters, or competitive gaps...',
+    send: 'Send',
+    aiThinking: 'Analyzing...',
+    aiPrompt1: 'Which user needs have the most negative sentiment?',
+    aiPrompt2: 'Compare HUD sentiment across brands',
+    aiPrompt3: 'What are the top pain points for family SUV buyers?',
+    aiPrompt4: 'How does ventilated seat demand differ AU vs TH?',
+    sampleBadge: 'SAMPLE', sampleTip: 'Illustrative data — real values come from the API in C-7.',
+    sampleTrendTip: 'Trend series is placeholder. Real monthly aggregation (need_statements × post date) lands in C-7.',
+    presetBadge: 'PRESET', presetTip: 'Curated preset (persona/sentiment_targets too sparse to compute brand-own sentiment). C-7/C-8.',
+    themeLevel: 'theme-level', themeLevelTip: 'Pain is cluster/theme-level, not per-feature (affected_feature 1.7% match). Feature-level lands in C-9.',
+    brandMatrixTip: 'Sample: cells share cluster-level sentiment. Real brand×cluster sentiment (mentions×topics JOIN) comes in C-7.',
+    valueMapTitle: 'Feature Richness vs List Price',
+    valueMapTip: 'X = brochure list price (NOT willingness-to-pay). vehicle_prices is empty; WTP analysis is C-9.',
+    thBanner: '⚠ Thailand data not yet ingested — everything below is illustrative sample data.'
+  },
+  zh: {
+    totalPosts: '帖子总数', clusterCount: '需求主题', brandCount: '追踪品牌',
+    vehiclesTracked: '追踪车型', posts: '帖', mentions: '提及',
+    negative: '负面', positive: '正面', missing: '缺失',
+    clickToSee: '点击查看竞品对标',
+    opportunityFmt: (f,n) => `<strong>机会窗口：</strong>${f} — 所选 ${n} 个版本全部缺失，差异化竞争机会。`,
+    noOpportunity: '当前价位段未发现明显机会窗口。',
+    marketLensAU: '澳洲市场特化视角', marketLensTH: '泰国市场特化视角',
+    aiHeader: 'AI 分析师', aiSubtitle: '自然语言 → 数据洞察。基于 DeepSeek',
+    aiPlaceholder: '提问：用户需求、聚类主题、竞品差距...',
+    send: '发送',
+    aiThinking: '分析中...',
+    aiPrompt1: '哪些用户需求的负面情绪最严重？',
+    aiPrompt2: '对比各品牌 HUD 相关的用户情绪',
+    aiPrompt3: '家庭 SUV 买家最大的痛点是什么？',
+    aiPrompt4: '澳洲和泰国的通风座椅需求有何不同？',
+    sampleBadge: '示例', sampleTip: '示意数据 — 真实数值将在 C-7 由 API 提供。',
+    sampleTrendTip: '趋势序列为占位。真实月度聚合(need_statements × 发帖日期)在 C-7 接入。',
+    presetBadge: '预设', presetTip: '人工预设(persona/sentiment_targets 过稀疏，无法计算品牌自有情感)。C-7/C-8 处理。',
+    themeLevel: '主题级', themeLevelTip: '痛点为聚类/主题级，非配置级(affected_feature 仅 1.7% 匹配)。配置级在 C-9。',
+    brandMatrixTip: '示例:单元格共用聚类级情感。真实"品牌×聚类"情感(mentions×topics JOIN)在 C-7 接入。',
+    valueMapTitle: '配置丰富度 vs 标价',
+    valueMapTip: 'X 轴 = 厂商标价(非"愿付溢价")。vehicle_prices 为空;愿付分析在 C-9。',
+    thBanner: '⚠ 泰国数据未接入 — 以下均为示意性示例数据。'
+  }
+};
+function t(key) { return (I18N[STATE.lang] || I18N.en)[key] || I18N.en[key] || key; }
+
+// ============================================================
+// MOCK DATA — Cluster-centric
+// ============================================================
+
+// -- Topic Clusters (primary display unit) --
+const TOPIC_CLUSTERS_AU = [
+  { id:27, slug:'adas_autonomous_driving_features', topic_label:'ADAS and autonomous driving features', primary_category:'tech_software', need_count:847, sentiment:{positive:69,negative:702,neutral:76,mixed:62}, trend:[], description:'Advanced driver assistance: FSD, Autopilot, ACC, lane keeping, speed sign recognition, collision avoidance, AEB, blind spot monitoring.', top_features:[], top_brands:["Tesla Model Y", "Tesla Model 3", "BYD Sealion 7"], importance_avg:'high', satisfaction:{dissatisfied:83,neutral:9,satisfied:8} },
+  { id:28, slug:'reliable_parking_sensors_camera', topic_label:'Reliable parking sensors and camera systems', primary_category:'tech_software', need_count:299, sentiment:{positive:45,negative:214,neutral:40,mixed:19}, trend:[], description:'Users need parking sensors and 360-degree cameras to work reliably, especially in tight spaces and adverse weather.', top_features:[], top_brands:["Tesla Model Y", "Tesla Model 3", "Zeekr 7X"], importance_avg:'high', satisfaction:{dissatisfied:72,neutral:13,satisfied:15} },
+  { id:29, slug:'timely_effective_vehicle_delivery', topic_label:'Timely and effective vehicle delivery', primary_category:'buying_process', need_count:646, sentiment:{positive:57,negative:446,neutral:143,mixed:7}, trend:[], description:'Users need their ordered vehicle to be delivered within a reasonable and communicated timeframe without repeated delays.', top_features:[], top_brands:["Tesla Model Y", "Toyota RAV4", "Zeekr 7X"], importance_avg:'high', satisfaction:{dissatisfied:69,neutral:22,satisfied:9} },
+  { id:30, slug:'transparent_fair_purchase_process', topic_label:'Transparent and fair purchase process', primary_category:'buying_process', need_count:2007, sentiment:{positive:155,negative:992,neutral:860,mixed:12}, trend:[], description:'Users need a clear, fair, and communicative buying process including deposits, allocations, and test drive options.', top_features:[], top_brands:["Tesla Model Y", "Hyundai IONIQ 5", "Zeekr 7X"], importance_avg:'high', satisfaction:{dissatisfied:49,neutral:43,satisfied:8} },
+  { id:31, slug:'competitive_fair_pricing', topic_label:'Competitive and fair pricing', primary_category:'price_value', need_count:2428, sentiment:{positive:323,negative:1563,neutral:542,mixed:25}, trend:[], description:'Users need the vehicle price to be fair, competitive, and within their budget, with good value for money.', top_features:[], top_brands:["Tesla Model Y", "Zeekr 7X", "Hyundai IONIQ 5"], importance_avg:'high', satisfaction:{dissatisfied:64,neutral:22,satisfied:13} },
+  { id:32, slug:'fast_reliable_dc_charging', topic_label:'Fast and reliable DC charging network', primary_category:'range_charging', need_count:673, sentiment:{positive:137,negative:397,neutral:139,mixed:5}, trend:[], description:'Users need a widespread, reliable, and fast DC charging infrastructure for road trips and long-distance travel.', top_features:[], top_brands:["Tesla Model Y", "Hyundai IONIQ 5", "Zeekr 7X"], importance_avg:'high', satisfaction:{dissatisfied:59,neutral:21,satisfied:20} },
+  { id:33, slug:'sufficient_realworld_range_daily', topic_label:'Sufficient real-world range for daily and long trips', primary_category:'range_charging', need_count:662, sentiment:{positive:208,negative:253,neutral:201,mixed:22}, trend:[], description:'Users need the EV to have enough real-world range to cover daily commutes and long road trips without range anxiety.', top_features:[], top_brands:["Tesla Model Y", "BYD Sealion 7", "Hyundai IONIQ 5"], importance_avg:'high', satisfaction:{dissatisfied:38,neutral:30,satisfied:31} },
+  { id:34, slug:'familyfriendly_interior_space_seating', topic_label:'Family-friendly interior space and seating', primary_category:'practicality', need_count:1585, sentiment:{positive:447,negative:714,neutral:424,mixed:17}, trend:[], description:'Users need ample interior space for passengers, child seats, and cargo, with flexible seating configurations.', top_features:[], top_brands:["Tesla Model Y", "BYD Sealion 7", "Mazda CX 5"], importance_avg:'high', satisfaction:{dissatisfied:45,neutral:27,satisfied:28} },
+  { id:35, slug:'easy_access_high_driving', topic_label:'Easy access and high driving position', primary_category:'practicality', need_count:97, sentiment:{positive:23,negative:60,neutral:14,mixed:0}, trend:[], description:'Users need a vehicle that is easy to enter and exit, especially for those with mobility issues or young children.', top_features:[], top_brands:["Mazda CX 5", "Hyundai IONIQ 5", "Tesla Model Y"], importance_avg:'high', satisfaction:{dissatisfied:62,neutral:14,satisfied:24} },
+  { id:36, slug:'reliable_aftersales_service_parts', topic_label:'Reliable after-sales service and parts availability', primary_category:'after_sales', need_count:1558, sentiment:{positive:104,negative:1150,neutral:304,mixed:16}, trend:[], description:'Users need prompt, reliable service and readily available parts to minimize vehicle downtime.', top_features:[], top_brands:["Mercedes GLC", "Hyundai IONIQ 5", "Tesla Model Y"], importance_avg:'high', satisfaction:{dissatisfied:74,neutral:20,satisfied:7} },
+  { id:37, slug:'accountable_trustworthy_brand_support', topic_label:'Accountable and trustworthy brand support', primary_category:'after_sales', need_count:118, sentiment:{positive:2,negative:113,neutral:3,mixed:0}, trend:[], description:'Users need the brand to honor warranties, promotions, and consumer rights without hassle.', top_features:[], top_brands:["BMW iX3", "Mercedes GLC", "Hyundai IONIQ 5"], importance_avg:'critical', satisfaction:{dissatisfied:96,neutral:3,satisfied:2} },
+  { id:38, slug:'overall_vehicle_reliability_durability', topic_label:'Overall vehicle reliability and durability', primary_category:'reliability_safety', need_count:1323, sentiment:{positive:177,negative:991,neutral:155,mixed:12}, trend:[], description:'Users need the vehicle to be mechanically and electrically reliable over the long term without unexpected failures.', top_features:[], top_brands:["Mercedes GLC", "Hyundai IONIQ 5", "Tesla Model Y"], importance_avg:'critical', satisfaction:{dissatisfied:75,neutral:12,satisfied:13} },
+  { id:39, slug:'critical_safety_systems_features', topic_label:'Critical safety systems and features', primary_category:'reliability_safety', need_count:237, sentiment:{positive:19,negative:203,neutral:15,mixed:2}, trend:[], description:'Users need safety-critical systems like brakes, lights, and door handles to function reliably in all conditions.', top_features:[], top_brands:["Tesla Model Y", "Tesla Model 3", "Hyundai IONIQ 5"], importance_avg:'critical', satisfaction:{dissatisfied:86,neutral:6,satisfied:8} },
+  { id:40, slug:'familyoriented_purchase_motivation', topic_label:'Family-oriented purchase motivation', primary_category:'purchase_motivation', need_count:1358, sentiment:{positive:444,negative:324,neutral:590,mixed:65}, trend:[], description:'Users are motivated by family needs such as space, safety, comfort, and spouse approval.', top_features:[], top_brands:["Tesla Model Y", "BYD Sealion 7", "BYD Sealion 6"], importance_avg:'high', satisfaction:{dissatisfied:24,neutral:43,satisfied:33} },
+  { id:41, slug:'performance_driving_enjoyment', topic_label:'Performance and driving enjoyment', primary_category:'driving_dynamics', need_count:1047, sentiment:{positive:328,negative:541,neutral:178,mixed:41}, trend:[], description:'Users want a vehicle that is fun to drive with strong acceleration, sharp handling, and responsive powertrain.', top_features:[], top_brands:["Tesla Model Y", "Mercedes GLC", "Tesla Model 3"], importance_avg:'high', satisfaction:{dissatisfied:52,neutral:17,satisfied:31} },
+  { id:42, slug:'smooth_comfortable_ride_quality', topic_label:'Smooth and comfortable ride quality', primary_category:'ride_comfort', need_count:345, sentiment:{positive:86,negative:197,neutral:62,mixed:11}, trend:[], description:'Users need a comfortable ride with compliant suspension, minimal noise, and effective climate control.', top_features:[], top_brands:["Tesla Model Y", "Mercedes GLC", "Zeekr 7X"], importance_avg:'high', satisfaction:{dissatisfied:57,neutral:18,satisfied:25} },
+  { id:43, slug:'premium_interior_quality_durability', topic_label:'Premium interior quality and durability', primary_category:'interior_build', need_count:901, sentiment:{positive:159,negative:607,neutral:135,mixed:31}, trend:[], description:'Users want a high-quality, durable interior with premium materials and good fit and finish.', top_features:[], top_brands:["Tesla Model Y", "Zeekr 7X", "Hyundai IONIQ 5"], importance_avg:'medium', satisfaction:{dissatisfied:67,neutral:15,satisfied:18} },
+  { id:44, slug:'practical_familyfriendly_interior_features', topic_label:'Practical and family-friendly interior features', primary_category:'interior_build', need_count:120, sentiment:{positive:28,negative:60,neutral:32,mixed:0}, trend:[], description:'Users need interior features that are easy to clean, durable, and safe for children.', top_features:[], top_brands:["Zeekr 7X", "Tesla Model Y", "Mercedes GLC"], importance_avg:'medium', satisfaction:{dissatisfied:50,neutral:27,satisfied:23} },
+  { id:45, slug:'high_fuel_efficiency_low', topic_label:'High fuel efficiency and low running costs', primary_category:'fuel_efficiency', need_count:604, sentiment:{positive:259,negative:180,neutral:165,mixed:6}, trend:[], description:'Users need excellent fuel or energy efficiency to minimize running costs and environmental impact.', top_features:[], top_brands:["Tesla Model Y", "BYD Sealion 6", "BYD Sealion 7"], importance_avg:'high', satisfaction:{dissatisfied:30,neutral:27,satisfied:43} },
+  { id:46, slug:'meaningful_electric_range_phevs', topic_label:'Meaningful electric range for PHEVs', primary_category:'fuel_efficiency', need_count:35, sentiment:{positive:21,negative:9,neutral:5,mixed:0}, trend:[], description:'Users need PHEVs to have sufficient electric-only range to cover daily commutes and short trips.', top_features:[], top_brands:["BYD Sealion 6", "BMW X5", "Mazda CX 60"], importance_avg:'high', satisfaction:{dissatisfied:26,neutral:14,satisfied:60} },
+  { id:47, slug:'brand_trust_ethical_alignment', topic_label:'Brand trust and ethical alignment', primary_category:'brand_perception', need_count:544, sentiment:{positive:74,negative:411,neutral:59,mixed:23}, trend:[], description:'Users need to trust the brand\'s integrity, longevity, and ethical stance before purchasing.', top_features:[], top_brands:["Tesla Model Y", "Tesla Model 3", "Zeekr 7X"], importance_avg:'high', satisfaction:{dissatisfied:75,neutral:11,satisfied:14} },
+  { id:48, slug:'vehicle_suitability_australian_conditions', topic_label:'Vehicle suitability for Australian conditions', primary_category:'au_conditions', need_count:293, sentiment:{positive:49,negative:165,neutral:79,mixed:1}, trend:[], description:'Users need the vehicle to perform well in Australian heat, on rough roads, and for off-road or regional use.', top_features:[], top_brands:["Tesla Model Y", "Zeekr 7X", "Toyota RAV4"], importance_avg:'high', satisfaction:{dissatisfied:56,neutral:27,satisfied:17} },
+  { id:49, slug:'compliance_australian_regulations_incentives', topic_label:'Compliance with Australian regulations and incentives', primary_category:'au_policy', need_count:228, sentiment:{positive:9,negative:160,neutral:59,mixed:0}, trend:[], description:'Users need the vehicle to comply with local laws, taxes, and incentives like LCT and FBT exemption.', top_features:[], top_brands:["Tesla Model Y", "Hyundai IONIQ 5", "Tesla Model 3"], importance_avg:'high', satisfaction:{dissatisfied:70,neutral:26,satisfied:4} },
+  { id:50, slug:'smooth_novated_lease_fbt', topic_label:'Smooth novated lease and FBT benefits', primary_category:'fbt_lease', need_count:147, sentiment:{positive:17,negative:59,neutral:71,mixed:0}, trend:[], description:'Users need a hassle-free novated lease process with clear FBT exemption benefits and financial clarity.', top_features:[], top_brands:["Tesla Model Y", "Zeekr 7X", "BYD Sealion 6"], importance_avg:'high', satisfaction:{dissatisfied:40,neutral:48,satisfied:12} },
+  { id:51, slug:'vehicle_comparison_decision_support', topic_label:'Vehicle comparison and decision support', primary_category:'competition', need_count:376, sentiment:{positive:41,negative:76,neutral:259,mixed:7}, trend:[], description:'Users need help comparing different models to make an informed purchase decision.', top_features:[], top_brands:["Tesla Model Y", "BYD Sealion 7", "Zeekr 7X"], importance_avg:'high', satisfaction:{dissatisfied:20,neutral:69,satisfied:11} },
+  { id:52, slug:'accurate_delivery_tracking_communication', topic_label:'Accurate delivery tracking and communication', primary_category:'delivery_tracking', need_count:394, sentiment:{positive:9,negative:253,neutral:132,mixed:4}, trend:[], description:'Users need clear, timely updates on delivery status including VIN assignment and shipping progress.', top_features:[], top_brands:["Tesla Model Y", "Hyundai IONIQ 5", "BMW X1"], importance_avg:'high', satisfaction:{dissatisfied:64,neutral:34,satisfied:2} },
+  { id:53, slug:'reliable_charging_home_work', topic_label:'Reliable charging at home and work', primary_category:'range_charging', need_count:596, sentiment:{positive:197,negative:165,neutral:234,mixed:4}, trend:[], description:'Users need reliable home and workplace charging solutions for daily convenience.', top_features:[], top_brands:["Tesla Model Y", "Hyundai IONIQ 5", "BYD Sealion 7"], importance_avg:'high', satisfaction:{dissatisfied:28,neutral:39,satisfied:33} },
+  { id:54, slug:'vehicle_security_theft_prevention', topic_label:'Vehicle security and theft prevention', primary_category:'reliability_safety', need_count:32, sentiment:{positive:4,negative:21,neutral:7,mixed:1}, trend:[], description:'Users need the vehicle to be secure against theft and unauthorized access.', top_features:[], top_brands:["Toyota RAV4", "Hyundai IONIQ 5", "Tesla Model Y"], importance_avg:'high', satisfaction:{dissatisfied:66,neutral:22,satisfied:12} },
+  { id:55, slug:'basic_vehicle_automation_hardware', topic_label:'Basic vehicle automation and hardware', primary_category:'tech_software', need_count:792, sentiment:{positive:60,negative:731,neutral:43,mixed:59}, trend:[], description:'Non-ADAS vehicle functions: auto wipers, auto headlights, power doors, charge port, tow mode, park sensors, mirrors, key fob.', top_features:[], top_brands:["Tesla Model Y", "Tesla Model 3", "Zeekr 7X"], importance_avg:'high', satisfaction:{dissatisfied:88,neutral:5,satisfied:7} },
+  { id:56, slug:'stable_timely_software_updates', topic_label:'Stable and timely software updates', primary_category:'tech_software', need_count:1012, sentiment:{positive:56,negative:805,neutral:151,mixed:35}, trend:[], description:'Needs for software updates that are delivered promptly, install reliably, do not introduce bugs or regressions, and maintain or improve the vehicle\'s functionality over time.', top_features:[], top_brands:["Tesla Model Y", "Tesla Model 3", "BYD Sealion 7"], importance_avg:'high', satisfaction:{dissatisfied:80,neutral:15,satisfied:6} },
+  { id:57, slug:'reliable_connectivity_app_integration', topic_label:'Reliable connectivity and app integration', primary_category:'tech_software', need_count:850, sentiment:{positive:64,negative:703,neutral:83,mixed:25}, trend:[], description:'Needs for consistent and dependable connections between the vehicle and external devices or services, including smartphone apps, Bluetooth, WiFi, navigation, and streaming apps.', top_features:[], top_brands:["Tesla Model Y", "Tesla Model 3", "Zeekr 7X"], importance_avg:'high', satisfaction:{dissatisfied:83,neutral:10,satisfied:8} },
+  { id:58, slug:'intuitive_customizable_user_interface', topic_label:'Intuitive and customizable user interface', primary_category:'tech_software', need_count:1167, sentiment:{positive:92,negative:839,neutral:236,mixed:58}, trend:[], description:'Needs for a user interface that is easy to use, customizable to personal preferences, and does not change unexpectedly, including controls, profiles, and screen layout.', top_features:[], top_brands:["Tesla Model Y", "Tesla Model 3", "Zeekr 7X"], importance_avg:'medium', satisfaction:{dissatisfied:72,neutral:20,satisfied:8} },
+  { id:59, slug:'desired_new_features_content', topic_label:'Desired new features and content', primary_category:'tech_software', need_count:1359, sentiment:{positive:173,negative:763,neutral:423,mixed:47}, trend:[], description:'Needs for adding new software features, apps, or content (e.g., Prime Video, Waze-like alerts, CarPlay, dog mode, adaptive high beams) that enhance the vehicle\'s capabilities and entertainment options.', top_features:[], top_brands:["Tesla Model Y", "Tesla Model 3", "Zeekr 7X"], importance_avg:'medium', satisfaction:{dissatisfied:56,neutral:31,satisfied:13} },
+];
+
+const TOPIC_CLUSTERS_TH = [
+  { id: 101, topic_label: 'Ventilated Seats in Tropical Climate', primary_category: 'ride_comfort', need_count: 89, sentiment: {positive:30,negative:42,neutral:12,mixed:5}, trend: [10,12,15,18,16,20], description: 'In Thailand\'s year-round heat and humidity, ventilated seats are a genuine necessity, not a luxury.', top_features: ['ventilated_seats'], top_brands: ['BYD_Atto_3','MG4'], importance_avg: 'critical', satisfaction: {dissatisfied:40,neutral:35,satisfied:25} },
+  { id: 102, topic_label: 'HUD as Standard Expectation', primary_category: 'tech_software', need_count: 76, sentiment: {positive:15,negative:48,neutral:10,mixed:3}, trend: [8,10,12,14,15,16], description: 'Every Chinese EV customer asks about HUD. "No HUD, no sale" is dealer-reported common behavior.', top_features: ['hud'], top_brands: ['BYD_Atto_3','MG4','Neta_V'], importance_avg: 'critical', satisfaction: {dissatisfied:52,neutral:30,satisfied:18} },
+  { id: 103, topic_label: 'Flood Wading & Ground Clearance', primary_category: 'th_conditions', need_count: 68, sentiment: {positive:18,negative:35,neutral:12,mixed:3}, trend: [6,8,12,18,14,10], description: 'Monsoon season makes ground clearance and battery sealing critical. Many Chinese EVs sit too low for Bangkok.', top_features: ['ground_clearance','flood_wading'], top_brands: ['BYD_Atto_3','MG4'], importance_avg: 'critical', satisfaction: {dissatisfied:45,neutral:35,satisfied:20} },
+  { id: 104, topic_label: 'EV Insurance Cost', primary_category: 'price_value', need_count: 62, sentiment: {positive:8,negative:42,neutral:10,mixed:2}, trend: [8,9,10,12,11,13], description: 'EV insurance premiums are sky-high in Thailand. BYD and MG differ by almost 2x in insurance costs.', top_features: ['insurance'], top_brands: ['BYD_Atto_3','MG4','Neta_V'], importance_avg: 'high', satisfaction: {dissatisfied:55,neutral:28,satisfied:17} },
+  { id: 105, topic_label: 'Urban ADAS for Bangkok Traffic', primary_category: 'tech_software', need_count: 58, sentiment: {positive:22,negative:24,neutral:10,mixed:2}, trend: [6,7,9,10,11,12], description: 'Stop-and-go ADAS performance and low-speed refinement define the daily Bangkok ownership experience.', top_features: ['adaptive_cruise_control','lane_keep_assist'], top_brands: ['BYD_Atto_3','MG4','Hyundai_IONIQ_5'], importance_avg: 'high', satisfaction: {dissatisfied:30,neutral:38,satisfied:32} },
+  { id: 106, topic_label: 'EV3.5 Incentive & Pricing', primary_category: 'th_policy', need_count: 52, sentiment: {positive:28,negative:12,neutral:10,mixed:2}, trend: [10,9,8,7,6,5], description: 'EV3.5 tax package significantly reduces prices. Users waiting for BOI local assembly approval for further price drops.', top_features: ['ev_incentive'], top_brands: ['BYD_Dolphin','BYD_Atto_3'], importance_avg: 'high', satisfaction: {dissatisfied:18,neutral:32,satisfied:50} },
+  { id: 107, topic_label: 'After-Sales & Service Network', primary_category: 'after_sales', need_count: 48, sentiment: {positive:15,negative:25,neutral:6,mixed:2}, trend: [5,6,7,8,9,10], description: 'Users worried about service center coverage for Chinese brands, spare parts wait times, and warranty claim experiences.', top_features: ['after_sales'], top_brands: ['BYD_Atto_3','MG4','Neta_V'], importance_avg: 'medium', satisfaction: {dissatisfied:42,neutral:38,satisfied:20} },
+  { id: 108, topic_label: 'Charging Network Coverage', primary_category: 'range_charging', need_count: 45, sentiment: {positive:18,negative:20,neutral:5,mixed:2}, trend: [6,7,8,8,9,9], description: 'Charging station availability in provincial areas is limited. Most users charge at home but need highway coverage.', top_features: ['charging_network'], top_brands: ['BYD_Atto_3','MG4'], importance_avg: 'high', satisfaction: {dissatisfied:35,neutral:40,satisfied:25} },
+  { id: 109, topic_label: 'Panoramic Roof in Tropical Sun', primary_category: 'practicality', need_count: 42, sentiment: {positive:10,negative:26,neutral:4,mixed:2}, trend: [4,5,6,7,8,9], description: 'Panoramic roof without proper UV/heat shielding makes cabin unbearable in direct tropical sun.', top_features: ['panoramic_roof','power_sunshade'], top_brands: ['BYD_Atto_3'], importance_avg: 'high', satisfaction: {dissatisfied:48,neutral:32,satisfied:20} },
+  { id: 110, topic_label: 'Ride Comfort on Thai Roads', primary_category: 'ride_comfort', need_count: 38, sentiment: {positive:20,negative:12,neutral:4,mixed:2}, trend: [4,5,6,6,7,8], description: 'MG4 suspension well-tuned for Thai roads — more engaging than Atto 3. Users value local-market suspension tuning.', top_features: ['adaptive_suspension','suspension'], top_brands: ['MG4','BYD_Atto_3'], importance_avg: 'medium', satisfaction: {dissatisfied:20,neutral:35,satisfied:45} }
+];
+
+// -- Tag-level sentiment (secondary, for reference) --
+const TAG_SENTIMENT_AU = [
+  {tag:'price_value',positive:5410,negative:4287,neutral:12167,mixed:1480},
+  {tag:'fbt_lease',positive:419,negative:175,neutral:1137,mixed:131},
+  {tag:'range_charging',positive:1691,negative:1258,neutral:3880,mixed:407},
+  {tag:'driving_dynamics',positive:2298,negative:1418,neutral:3205,mixed:670},
+  {tag:'ride_comfort',positive:1921,negative:919,neutral:2742,mixed:756},
+  {tag:'fuel_efficiency',positive:1279,negative:500,neutral:1875,mixed:318},
+  {tag:'interior_build',positive:3856,negative:2449,neutral:7532,mixed:1167},
+  {tag:'tech_software',positive:7507,negative:7354,neutral:19294,mixed:2394},
+  {tag:'practicality',positive:2173,negative:1358,neutral:3681,mixed:537},
+  {tag:'reliability_safety',positive:2156,negative:3340,neutral:4312,mixed:1038},
+  {tag:'after_sales',positive:3197,negative:3284,neutral:9308,mixed:1182},
+  {tag:'brand_perception',positive:3419,negative:3774,neutral:6769,mixed:997},
+  {tag:'competition',positive:4131,negative:2448,neutral:12516,mixed:1529},
+  {tag:'buying_process',positive:5768,negative:4219,neutral:18608,mixed:1691},
+  {tag:'purchase_motivation',positive:4424,negative:1874,neutral:2597,mixed:1280},
+  {tag:'au_conditions',positive:377,negative:739,neutral:1267,mixed:111},
+  {tag:'au_policy',positive:569,negative:746,neutral:2452,mixed:185},
+  {tag:'delivery_tracking',positive:2489,negative:1925,neutral:9072,mixed:884},
+  {tag:'off_topic',positive:422,negative:730,neutral:10449,mixed:8},
+];
+
+// -- Top brands --
+const TOP_BRANDS_AU = [
+  {model:'Tesla_Model_Y',cnt:14880},{model:'Tesla_Model_3',cnt:6554},
+  {model:'Zeekr_7X',cnt:3522},{model:'Hyundai_IONIQ_5',cnt:3335},
+  {model:'BYD_Sealion_7',cnt:2357},{model:'Toyota_RAV4',cnt:2011},
+  {model:'Mercedes_GLC',cnt:1989},{model:'XPENG_G6',cnt:1221}
+];
+const TOP_BRANDS_TH = [
+  {model:'BYD_Atto_3',cnt:1890},{model:'Tesla_Model_Y',cnt:1450},
+  {model:'MG4',cnt:1320},{model:'BYD_Dolphin',cnt:1180},
+  {model:'Neta_V',cnt:980},{model:'Hyundai_IONIQ_5',cnt:720},
+  {model:'Zeekr_7X',cnt:560},{model:'Isuzu_D_Max',cnt:480}
+];
+
+// -- Models tracked --
+const MODELS_TRACKED = { au: 70, th: 28 };
+const PLATFORMS = { au: ['Whirlpool','Reddit','ProductReview'], th: ['LINE','YouTube','Pantip','Facebook'] };
+
+const MOCK = {
+  au: {
+    total_posts: 95057,
+    models_tracked: 70,
+    platforms: ['Whirlpool','Reddit','ProductReview'],
+    topic_clusters: TOPIC_CLUSTERS_AU,
+    topic_sentiment: TAG_SENTIMENT_AU,
+    top_brands: TOP_BRANDS_AU
+  },
+  th: {
+    total_posts: 12450,
+    models_tracked: 28,
+    platforms: ['LINE','YouTube','Pantip','Facebook'],
+    topic_clusters: TOPIC_CLUSTERS_TH,
+    topic_sentiment: [
+      {tag:'ride_comfort',positive:310,negative:220,neutral:390,mixed:60},
+      {tag:'tech_software',positive:380,negative:290,neutral:560,mixed:90},
+      {tag:'price_value',positive:430,negative:510,neutral:690,mixed:140},
+      {tag:'range_charging',positive:560,negative:320,neutral:780,mixed:120},
+      {tag:'th_conditions',positive:180,negative:340,neutral:410,mixed:50},
+      {tag:'th_policy',positive:250,negative:180,neutral:320,mixed:40},
+      {tag:'after_sales',positive:210,negative:380,neutral:420,mixed:60},
+      {tag:'brand_perception',positive:340,negative:420,neutral:610,mixed:110},
+      {tag:'practicality',positive:290,negative:180,neutral:410,mixed:70},
+      {tag:'buying_process',positive:280,negative:390,neutral:450,mixed:80}
+    ],
+    top_brands: TOP_BRANDS_TH
+  }
+};
+
+// ============================================================
+// PAIN SCORE computation (from cluster data)
+// ============================================================
+ function computePainPoints(clusters) {
+  return clusters.map(c => {
+    const totalSent = c.sentiment.positive + c.sentiment.negative + c.sentiment.neutral + c.sentiment.mixed;
+    const negPct = Math.round(c.sentiment.negative / totalSent * 100);
+    const impWeight = c.importance_avg === 'critical' ? 1.0 : c.importance_avg === 'high' ? 0.7 : 0.4;
+    const pain = Math.round(c.need_count * (negPct / 100) * impWeight);
+    return { cluster_id: c.id, topic_label: c.topic_label, need_count: c.need_count, negPct, pain, importance_avg: c.importance_avg, top_features: c.top_features, top_brands: c.top_brands };
+  }).sort((a,b) => b.pain - a.pain);
+}
+
+// ============================================================
+// DATA ADAPTER (Repository Pattern — wraps all data access)
+// C-7: Real API backend (/api/v2/*). Set USE_MOCK=true to fall back.
+// ============================================================
+const USE_MOCK = false;
+
+const DataAdapter = {
+  async getOverview(market) {
+    if (USE_MOCK) {
+      const dt = market==='au' ? MOCK.au : MOCK.th;
+      return { total_posts: dt.total_posts, models_tracked: dt.models_tracked, platforms: dt.platforms, clusters: dt.topic_clusters, tags: dt.topic_sentiment, top_brands: dt.top_brands };
+    }
+    const r = await fetch('/api/v2/overview?market=' + encodeURIComponent(market));
+    const d = await r.json();
+    return {
+      total_posts: d.total_posts, models_tracked: d.models_tracked,
+      platforms: d.platforms,
+      clusters: d.clusters || [],   // API returns cluster count; renderOverview uses this for KPI
+      tags: d.tags || [],           // API "tags" = mock "topic_sentiment" (tag×sentiment array)
+      top_brands: d.top_brands || []
+    };
+  },
+
+  async getClusters(market) {
+    if (USE_MOCK) return (market==='au' ? MOCK.au : MOCK.th).topic_clusters || [];
+    const r = await fetch('/api/v2/clusters?market=' + encodeURIComponent(market));
+    const d = await r.json();
+    // Convert trend from API format [{month,count}] to mock format [number×6] for chart
+    // Also save trend_months for x-axis labels as month names (not numbers)
+    var MONTH_ABBR = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return (d.clusters || []).map(function(c) {
+      if (c.trend && c.trend.length && typeof c.trend[0] === 'object') {
+        var last6 = c.trend.slice(-6);
+        c.trend_months = last6.map(function(t) { var m = parseInt(t.month.substring(5)); return MONTH_ABBR[m-1]; });
+        c.trend = last6.map(function(t) { return t.count; });
+      }
+      return c;
+    });
+  },
+
+  async getClusterDetail(clusterIdOrSlug, market) {
+    if (USE_MOCK) {
+      const cls = (market==='au' ? MOCK.au : MOCK.th).topic_clusters || [];
+      return cls.find(function(c) { return c.id == clusterIdOrSlug || c.slug === clusterIdOrSlug; }) || null;
+    }
+    // API uses slug; if numeric id passed, resolve via cluster list
+    var slug = clusterIdOrSlug;
+    if (typeof slug === 'number' || /^\d+$/.test(String(slug))) {
+      var cls = await this.getClusters(market);
+      var match = cls.find(function(c) { return c.id == slug; });
+      slug = match ? match.slug : slug;
+    }
+    try {
+      var r = await fetch('/api/v2/clusters/' + encodeURIComponent(slug) + '?market=' + encodeURIComponent(market));
+      if (!r.ok) return null;
+      return await r.json();
+    } catch(e) { return null; }
+  },
+
+  async getQuotes(filters) {
+    if (USE_MOCK) {
+      let qs = QUOTES.filter(function(q) { return q.market === filters.market; });
+      if (filters.clusterIds && filters.clusterIds.length) qs = qs.filter(function(q) { return (q.cluster_ids||[]).some(function(id) { return filters.clusterIds.includes(id); }); });
+      if (filters.tag) qs = qs.filter(function(q) { return (q.tags||[]).includes(filters.tag); });
+      if (filters.brand) qs = qs.filter(function(q) { return q.brand === filters.brand; });
+      if (filters.sentiment) qs = qs.filter(function(q) { return q.sentiment === filters.sentiment; });
+      if (filters.source) qs = qs.filter(function(q) { return q.source_platform === filters.source; });
+      if (filters.search) { const s = filters.search.toLowerCase(); qs = qs.filter(function(q) { return q.text.toLowerCase().includes(s); }); }
+      return qs;
+    }
+    var params = new URLSearchParams();
+    params.set('market', filters.market || 'au');
+    params.set('size', '5000');
+    if (filters.clusterIds && filters.clusterIds.length) {
+      var cls = await this.getClusters(filters.market || 'au');
+      var byId = {};
+      cls.forEach(function(c) { byId[c.id] = c.slug; });
+      var slugs = filters.clusterIds.map(function(id) { return byId[id]; }).filter(Boolean);
+      if (slugs.length) params.set('cluster_slugs', slugs.join(','));
+    }
+    if (filters.tag) params.set('tag', filters.tag);
+    if (filters.brand) params.set('brand', filters.brand);
+    if (filters.sentiment) params.set('sentiment', filters.sentiment);
+    if (filters.source) params.set('platform', filters.source);
+    var r = await fetch('/api/v2/quotes?' + params.toString());
+    var d = await r.json();
+    // Convert cluster_ids from slugs back to numeric ids for render functions
+    var cls2 = await this.getClusters(filters.market || 'au');
+    var bySlug = {};
+    cls2.forEach(function(c) { bySlug[c.slug] = c.id; });
+    return (d.items || []).map(function(q) {
+      q.cluster_ids = (q.cluster_ids || []).map(function(s) { return bySlug[s] || s; });
+      return q;
+    });
+  },
+
+  async getVehicles(market) {
+    if (USE_MOCK) return market==='au' ? VEHICLES_AU : VEHICLES_TH;
+    var r = await fetch('/api/v2/vehicles?market=' + encodeURIComponent(market));
+    var d = await r.json();
+    return d.vehicles || [];
+  },
+
+  async getBrandProfile(brandKey, market) {
+    if (USE_MOCK) return (typeof BRAND_PROFILES !== 'undefined' && BRAND_PROFILES[brandKey]) || null;
+    try {
+      var r = await fetch('/api/v2/brands/' + encodeURIComponent(brandKey) + '/profile?market=' + encodeURIComponent(market));
+      if (!r.ok) return null;
+      return await r.json();
+    } catch(e) { return null; }
+  },
+
+  async getPainPoints(market) {
+    if (USE_MOCK) {
+      var cls = (market==='au' ? MOCK.au : MOCK.th).topic_clusters || [];
+      return computePainPoints(cls);
+    }
+    var r = await fetch('/api/v2/painpoints?market=' + encodeURIComponent(market));
+    var d = await r.json();
+    // Normalize: API returns {slug, neg_pct}; render expects {cluster_id, negPct}
+    var cls2 = await this.getClusters(market);
+    var slugToId = {};
+    cls2.forEach(function(c) { slugToId[c.slug] = c.id; });
+    return (d.items || []).map(function(item) {
+      return {
+        cluster_id: slugToId[item.slug] || item.slug,
+        slug: item.slug,
+        topic_label: item.topic_label,
+        need_count: item.need_count,
+        negPct: item.neg_pct != null ? item.neg_pct : (item.negPct || 0),
+        pain: item.pain,
+        importance_avg: item.importance_avg,
+        top_features: item.top_features || [],
+        top_brands: item.top_brands || []
+      };
+    });
+  },
+
+  async getTrend(market) {
+    if (USE_MOCK) return (market==='au' ? MOCK.au : MOCK.th).topic_clusters || [];
+    // Reuse clusters which include trend data
+    return await this.getClusters(market);
+  },
+
+  async searchQuotes(query, filters) {
+    if (USE_MOCK) return this.getQuotes({...filters, search: query});
+    var params = new URLSearchParams();
+    params.set('market', filters.market || 'au');
+    params.set('q', query);
+    params.set('size', '5000');
+    if (filters.tag) params.set('tag', filters.tag);
+    if (filters.brand) params.set('brand', filters.brand);
+    if (filters.sentiment) params.set('sentiment', filters.sentiment);
+    if (filters.source) params.set('platform', filters.source);
+    var r = await fetch('/api/v2/quotes?' + params.toString());
+    var d = await r.json();
+    var cls = await this.getClusters(filters.market || 'au');
+    var bySlug = {};
+    cls.forEach(function(c) { bySlug[c.slug] = c.id; });
+    return (d.items || []).map(function(q) {
+      q.cluster_ids = (q.cluster_ids || []).map(function(s) { return bySlug[s] || s; });
+      return q;
+    });
+  }
+};
+
+// ============================================================
+// BRAND PROFILES (for Brand Drawer — based on PR+WP data)
+// ============================================================
+const BRAND_PROFILES = {
+  Tesla_Model_Y: {
+    liked: [
+      { aspect_en:'Supercharger Network', aspect_zh:'Supercharger 充电网络', category:'range_charging', neg_pct:18, quote:'The supercharger network alone is worth it.' },
+      { aspect_en:'OTA Continuous Updates', aspect_zh:'OTA 持续升级', category:'tech_software', neg_pct:12, quote:'Car gets better every month with OTA.' },
+      { aspect_en:'Frunk Storage', aspect_zh:'前备箱储物', category:'practicality', neg_pct:8, quote:'The frunk is genuinely useful for groceries.' },
+      { aspect_en:'Acceleration Performance', aspect_zh:'加速性能', category:'driving_dynamics', neg_pct:5, quote:'Instant torque is addictive.' },
+      { aspect_en:'FBT Tax Benefit', aspect_zh:'FBT 税务优惠', category:'fbt_lease', neg_pct:10, quote:'Novated lease saves me thousands.' }
+    ],
+    disliked: [
+      { aspect_en:'No HUD at $65K Price', aspect_zh:'无 HUD（$65K 价位）', category:'tech_software', neg_pct:89, quote:'No HUD in a $65K car is a joke.' },
+      { aspect_en:'Glass Roof Without Shade', aspect_zh:'玻璃车顶无遮阳帘', category:'practicality', neg_pct:85, quote:'Glass roof without shade unbearable in 40°C.' },
+      { aspect_en:'No 360° Camera', aspect_zh:'无 360° 全景影像', category:'tech_software', neg_pct:78, quote:'Every $45K Mazda has 360 camera. Tesla at $65K doesn\'t.' },
+      { aspect_en:'Build Quality Consistency', aspect_zh:'做工一致性', category:'interior_build', neg_pct:65, quote:'Panel gaps vary wildly between deliveries.' },
+      { aspect_en:'Service Wait Times', aspect_zh:'售后服务等待时间', category:'after_sales', neg_pct:72, quote:'Waited 3 weeks for a simple bumper replacement.' }
+    ],
+    source_note_en:'Based on ProductReview reviews and Whirlpool model-specific threads',
+    source_note_zh:'基于 ProductReview 评价和 Whirlpool 车型专属讨论'
+  },
+  Zeekr_7X: {
+    liked: [
+      { aspect_en:'Value for Money', aspect_zh:'性价比', category:'price_value', neg_pct:15, quote:'360 camera, ventilated seats, sunshade — all for less than Model Y.' },
+      { aspect_en:'360° Camera Standard', aspect_zh:'360° 全景影像标配', category:'tech_software', neg_pct:10, quote:'The 360 camera is crystal clear, makes parking effortless.' },
+      { aspect_en:'Power Sunshade', aspect_zh:'电动遮阳帘', category:'practicality', neg_pct:8, quote:'Powered sunshade is standard. Tesla charges extra and still doesn\'t have it.' },
+      { aspect_en:'Build Quality', aspect_zh:'做工品质', category:'interior_build', neg_pct:20, quote:'Fit and finish is genuinely good, rivals the Germans.' },
+      { aspect_en:'Ventilated Seats', aspect_zh:'通风座椅', category:'ride_comfort', neg_pct:12, quote:'Ventilated seats standard even on the base model.' }
+    ],
+    disliked: [
+      { aspect_en:'Brand Trust (New Chinese Brand)', aspect_zh:'品牌信任（新中国品牌）', category:'brand_perception', neg_pct:75, quote:'I want to like it but what about parts in 5 years?' },
+      { aspect_en:'No HUD', aspect_zh:'无 HUD', category:'tech_software', neg_pct:82, quote:'Still no HUD even on the top spec. Strange omission.' },
+      { aspect_en:'Dealer Network Sparse', aspect_zh:'经销商网络稀疏', category:'after_sales', neg_pct:68, quote:'Closest dealer is 45 minutes away.' },
+      { aspect_en:'No Premium Audio Option', aspect_zh:'无高级音响选项', category:'tech_software', neg_pct:55, quote:'Sound system is mediocre for the price.' },
+      { aspect_en:'Resale Value Uncertainty', aspect_zh:'残值不确定性', category:'price_value', neg_pct:70, quote:'No idea what this will be worth in 3 years.' }
+    ],
+    source_note_en:'Based on ProductReview reviews and Whirlpool model-specific threads',
+    source_note_zh:'基于 ProductReview 评价和 Whirlpool 车型专属讨论'
+  },
+  Hyundai_IONIQ_5_2026: {
+    liked: [
+      { aspect_en:'Wireless CarPlay/Android Auto', aspect_zh:'无线 CarPlay/Android Auto', category:'tech_software', neg_pct:8, quote:'Wireless CarPlay just works. No cable needed.' },
+      { aspect_en:'800V Charging Architecture', aspect_zh:'800V 充电架构', category:'range_charging', neg_pct:15, quote:'10-80% in 18 minutes on a 350kW charger. Game changer.' },
+      { aspect_en:'Ride Comfort', aspect_zh:'乘坐舒适性', category:'ride_comfort', neg_pct:18, quote:'Suspension is well-tuned for Australian roads.' },
+      { aspect_en:'Interior Space', aspect_zh:'内部空间', category:'practicality', neg_pct:10, quote:'Flat floor and huge rear legroom thanks to E-GMP.' },
+      { aspect_en:'V2L Capability', aspect_zh:'V2L 外放电', category:'practicality', neg_pct:12, quote:'Powered our campsite for the entire weekend.' }
+    ],
+    disliked: [
+      { aspect_en:'Price Creep (2026 facelift)', aspect_zh:'价格上涨（2026 改款）', category:'price_value', neg_pct:62, quote:'$76K for the base model now. Was $62K two years ago.' },
+      { aspect_en:'No Ventilated Seats (lower trims)', aspect_zh:'低配无通风座椅', category:'ride_comfort', neg_pct:58, quote:'You need the $91K N Line for ventilated seats.' },
+      { aspect_en:'No Rear Wiper', aspect_zh:'无后雨刷', category:'practicality', neg_pct:72, quote:'How does a family SUV not have a rear wiper?' },
+      { aspect_en:'Range Below Claims', aspect_zh:'续航低于标称', category:'range_charging', neg_pct:45, quote:'Real-world range is 80% of WLTP. Not great.' },
+      { aspect_en:'Infotainment Lag', aspect_zh:'车机卡顿', category:'tech_software', neg_pct:38, quote:'Screen lags when you have maps and music running.' }
+    ],
+    source_note_en:'Based on ProductReview reviews and Whirlpool model-specific threads',
+    source_note_zh:'基于 ProductReview 评价和 Whirlpool 车型专属讨论'
+  },
+  BYD_Sealion_7: {
+    liked: [
+      { aspect_en:'Price Point', aspect_zh:'价格', category:'price_value', neg_pct:10, quote:'$49K for a mid-size SUV with this much tech is incredible.' },
+      { aspect_en:'360° Camera Quality', aspect_zh:'360° 全景影像质量', category:'tech_software', neg_pct:12, quote:'Best 360 camera I\'ve used, better than some luxury brands.' },
+      { aspect_en:'Standard Features Richness', aspect_zh:'标准配置丰富', category:'price_value', neg_pct:8, quote:'Everything is standard. No packages, no upsells.' },
+      { aspect_en:'Ventilated Seats (Premium)', aspect_zh:'通风座椅（Premium版）', category:'ride_comfort', neg_pct:15, quote:'Ventilated seats on a $55K car. Try finding that elsewhere.' },
+      { aspect_en:'Quiet Cabin', aspect_zh:'静谧座舱', category:'ride_comfort', neg_pct:18, quote:'Remarkably quiet even at highway speeds.' }
+    ],
+    disliked: [
+      { aspect_en:'No HUD', aspect_zh:'无 HUD', category:'tech_software', neg_pct:85, quote:'Still missing HUD. BYD seems to think it\'s not important.' },
+      { aspect_en:'Brand Perception', aspect_zh:'品牌认知', category:'brand_perception', neg_pct:70, quote:'My mates still ask "is that the cheap Chinese one?"' },
+      { aspect_en:'Service Network', aspect_zh:'服务网络', category:'after_sales', neg_pct:65, quote:'Only one service center in my entire state.' },
+      { aspect_en:'Software Glitches', aspect_zh:'软件 Bug', category:'tech_software', neg_pct:55, quote:'Screen froze twice in the first month.' },
+      { aspect_en:'No Adaptive Suspension', aspect_zh:'无自适应悬挂', category:'driving_dynamics', neg_pct:48, quote:'Ride is firm on coarse chip roads.' }
+    ],
+    source_note_en:'Based on ProductReview reviews and Whirlpool model-specific threads',
+    source_note_zh:'基于 ProductReview 评价和 Whirlpool 车型专属讨论'
+  },
+  BMW_X3: {
+    liked: [
+      { aspect_en:'Driving Dynamics', aspect_zh:'驾驶动态', category:'driving_dynamics', neg_pct:8, quote:'Steering feel is in another league compared to the EVs.' },
+      { aspect_en:'HUD Standard', aspect_zh:'HUD 标配', category:'tech_software', neg_pct:5, quote:'Finally, a proper HUD as standard. How it should be.' },
+      { aspect_en:'Build Quality', aspect_zh:'做工品质', category:'interior_build', neg_pct:10, quote:'Everything feels solid. German engineering still matters.' },
+      { aspect_en:'Brand Heritage', aspect_zh:'品牌传承', category:'brand_perception', neg_pct:12, quote:'BMW badge still opens doors. Resale is predictable.' },
+      { aspect_en:'Wireless CarPlay + Android Auto', aspect_zh:'无线 CarPlay + Android Auto', category:'tech_software', neg_pct:8, quote:'Both wireless. No compromises.' }
+    ],
+    disliked: [
+      { aspect_en:'Price Premium', aspect_zh:'价格溢价', category:'price_value', neg_pct:78, quote:'$82K for the base model and you still need to option everything.' },
+      { aspect_en:'No Ventilated Seats (base)', aspect_zh:'低配无通风座椅', category:'ride_comfort', neg_pct:68, quote:'$82K and no ventilated seats. Only on the $96K model.' },
+      { aspect_en:'No Heat Pump', aspect_zh:'无热泵空调', category:'range_charging', neg_pct:72, quote:'ICE doesn\'t need a heat pump but it shows their EV transition is slow.' },
+      { aspect_en:'Fuel Consumption', aspect_zh:'油耗', category:'fuel_efficiency', neg_pct:55, quote:'10.5L/100km combined is thirsty for 2025.' },
+      { aspect_en:'Panoramic Roof (only top spec)', aspect_zh:'全景天窗（仅顶配）', category:'practicality', neg_pct:60, quote:'Panoramic roof locked behind the $96K variant.' }
+    ],
+    source_note_en:'Based on ProductReview reviews and Whirlpool model-specific threads',
+    source_note_zh:'基于 ProductReview 评价和 Whirlpool 车型专属讨论'
+  }
+};
+
+// ============================================================
+// HELP TOOLTIPS (i18n)
+// ============================================================
+const HELP_TOOLTIPS = {
+  en: {
+    heatmap: { how:'Each row is a user need cluster. Color intensity = discussion volume. Click a cell to see quotes.', why:'Clusters are LLM-induced from real user needs, more business-meaningful than abstract tags.' },
+    brandMatrix: { how:'Cross-tab of brand vs. user need cluster. Color = net sentiment. Gray cells = insufficient data.', why:'Shows which brands are associated with which needs and whether sentiment is positive or negative.' },
+    pain: { how:'Clusters ranked by pain score = need_count × negativity_rate × importance_weight. Click for details.', why:'Derived from need_statements. Tells R&D which user needs are most urgent.' },
+    battlecard: { how:'Each row = a feature. 🟠 = opportunity (all miss), 🟢 = baseline (all have), ⚪ = differentiator.', why:'Feature comparison enriched with user need intensity.' },
+    quoteBank: { how:'Filter by cluster, tag, brand, sentiment, source. Search for keywords.', why:'Primary evidence layer. Every insight should trace back to a real user quote.' },
+    marketInsights: { how:'Click a condition card to see related clusters and quotes.', why:'Market-specific conditions create unique needs that generic analysis misses.' },
+    trend: { how:'Top 5 clusters by discussion volume over 6 months. Solid lines = real monthly data; dotted = estimated from need_count.', why:'Surfaces emerging topics (rising) vs. declining concerns. Helps R&D prioritize what is becoming more urgent.' }
+  },
+  zh: {
+    heatmap: { how:'每行是一个用户需求聚类。颜色深浅 = 讨论量。点击单元格查看引用。', why:'聚类由 LLM 从真实用户需求归纳，比抽象标签更有业务意义。' },
+    brandMatrix: { how:'品牌 vs 需求聚类交叉表。颜色 = 净情感（绿=正面，红=负面）。灰色 = 数据不足。', why:'展示哪些品牌与哪些需求关联，以及情感方向。' },
+    pain: { how:'按痛点分数排名 = 需求数 × 负面率 × 重要度权重。点击查看详情。', why:'来自需求语句，告诉研发团队哪些用户痛点最紧急。' },
+    battlecard: { how:'每行 = 配置项。🟠 = 机会（全缺），🟢 = 基线（全有），⚪ = 差异化。', why:'配置对比叠加用户需求强度。' },
+    quoteBank: { how:'按聚类、标签、品牌、情感、来源筛选。搜索关键词。', why:'核心证据层。每个洞察都应追溯到真实用户引用。' },
+    marketInsights: { how:'点击条件卡片查看关联聚类和引用。', why:'市场特有条件催生独特需求，通用分析会遗漏。' },
+    trend: { how:'Top 5 需求聚类 6 个月讨论量趋势。实线=真实月度数据；虚线=由需求总数估算。', why:'发现上升话题 vs 下降话题，帮助研发团队判断哪些痛点正在变得更加紧急。' }
+  }
+};
+function helpText(key) {
+  var t = HELP_TOOLTIPS[STATE.lang] && HELP_TOOLTIPS[STATE.lang][key];
+  if (!t) t = HELP_TOOLTIPS.en[key] || {how:'',why:''};
+  return '<strong>'+(STATE.lang==='zh'?'如何阅读':'How to read')+':</strong> '+t.how+'<br><br><strong>'+(STATE.lang==='zh'?'设计理由':'Rationale')+':</strong> '+t.why;
+}
+
+// ============================================================
+// THREE-STATE COMPONENTS (loading / error / empty)
+// ============================================================
+function renderSkeleton(containerId, rowCount) {
+  rowCount = rowCount || 3;
+  const el = $(containerId); if (!el) return;
+  var html = '';
+  for (var i = 0; i < rowCount; i++) {
+    var w = 60 + Math.round(Math.random()*30);
+    html += '<div class="skeleton-row"><div class="skel-block" style="width:'+w+'%"></div></div>';
+  }
+  el.innerHTML = html;
+}
+
+function renderError(containerId, message, retryFn) {
+  const el = $(containerId); if (!el) return;
+  el.innerHTML = '<div style="text-align:center;padding:24px;"><p style="color:var(--clay);margin-bottom:12px;">' + message + '</p><button class="btn btn-secondary" onclick="' + retryFn + '">' + (STATE.lang==='zh'?'重试':'Retry') + '</button></div>';
+}
+
+function renderEmpty(containerId, message) {
+  const el = $(containerId); if (!el) return;
+  el.innerHTML = '<div style="text-align:center;padding:24px;color:var(--stone);font-style:italic;">' + message + '</div>';
+}
+
+// ============================================================
+// CONDITION → CLUSTER ID MAP (replaces string-matching)
+// ============================================================
+// V2.2: 条件/服务 -> cluster 映射按 SLUG (稳定键), 不用易变数字 id。
+// 镜像服务端 market_lens_config.json — C-7 对接时改为 GET /api/v2/market-lens 返回。
+// 重聚类/新市场只需改 config，前端逻辑不动。
+const CONDITION_CLUSTER = {
+  au: {
+    extreme_heat: { slugs: ['vehicle_suitability_australian_conditions','fast_reliable_dc_charging','overall_vehicle_reliability_durability'], label_en: 'Extreme Heat', label_zh: '极端高温', icon: '☀' },
+    coarse_chip_roads: { slugs: ['smooth_comfortable_ride_quality','vehicle_suitability_australian_conditions'], label_en: 'Coarse-Chip Roads', label_zh: '粗碎石路面', icon: '⌑' },
+    towing: { slugs: ['sufficient_realworld_range_daily','performance_driving_enjoyment','high_fuel_efficiency_low'], label_en: 'Towing', label_zh: '拖拽需求', icon: '🚛' },
+    long_distance_touring: { slugs: ['sufficient_realworld_range_daily','fast_reliable_dc_charging','reliable_charging_home_work'], label_en: 'Long-Distance Touring', label_zh: '长途旅行', icon: '🛣' }
+  },
+  th: {
+    heat_humidity: { slugs: [], label_en: 'Heat & Humidity', label_zh: '高温高湿', icon: '🌧' },
+    monsoon_flooding: { slugs: [], label_en: 'Monsoon Flooding', label_zh: '季风洪水', icon: '🌊' },
+    urban_congestion: { slugs: [], label_en: 'Urban Congestion', label_zh: '城市拥堵', icon: '🚗' },
+    mountain_driving: { slugs: [], label_en: 'Mountain Driving', label_zh: '山区驾驶', icon: '⛰' }
+  }
+};
+
+const SERVICE_CONDITIONS = {
+  au: {
+    buying: { slugs: ['transparent_fair_purchase_process','timely_effective_vehicle_delivery','accurate_delivery_tracking_communication','smooth_novated_lease_fbt','vehicle_comparison_decision_support'], label_en: 'Buying Channel & Process', label_zh: '购车渠道与流程', icon: '🏪', desc_en: 'Test drives, online ordering, dealer interactions, FBT/novated lease decisions, delivery tracking.', desc_zh: '试驾体验、线上订购、经销商互动、FBT/租赁决策、交付追踪。' },
+    service: { slugs: ['reliable_aftersales_service_parts','accountable_trustworthy_brand_support'], label_en: 'After-Sales Service', label_zh: '售后服务评价', icon: '🔧', desc_en: 'Warranty claims, service costs, parts availability, dealer network coverage.', desc_zh: '保修理赔、保养成本、配件供应、经销商网络覆盖。' }
+  },
+  th: {
+    buying: { slugs: [], label_en: 'Buying Channel & Incentives', label_zh: '购车渠道与补贴', icon: '🏪', desc_en: 'EV3.5 incentives, dealer experience, insurance decisions.', desc_zh: 'EV3.5 补贴政策、经销商体验、保险决策。' },
+    service: { slugs: [], label_en: 'After-Sales Service', label_zh: '售后服务', icon: '🔧', desc_en: 'Service center coverage for Chinese brands, spare parts wait times.', desc_zh: '中国品牌服务中心覆盖、配件等待时间。' }
+  }
+};
+
+// 按 slug 解析出真实 cluster 对象 (cluster id 易变, slug 稳定)
+function clustersBySlugs(slugs, cls) {
+  var list = cls || clusters();
+  if (!slugs || !slugs.length) return [];
+  return list.filter(function(x) { return slugs.indexOf(x.slug) >= 0; });
+}
+
+// ============================================================
+// VEHICLE DATA (unchanged from v5, for Battlecard)
+// ============================================================
+const VEHICLES_AU = [
+  { canonical:'Tesla_Model_Y',brand:'Tesla',display:'Tesla Model Y',variants:[
+    {name:'Premium RWD',price:58900,drivetrain:'RWD',range:466,battery:60,has:['heat_pump','panoramic_roof','large_center_screen','premium_audio','matrix_headlights','heated_seats','powered_tailgate','keyless_entry','wireless_phone_charger','frunk','isofix','adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','ventilated_seats'],miss:['hud','surround_view_camera','wireless_apple_carplay','wireless_android_auto','tow_bar','power_sunshade','massage_seats','adaptive_suspension']},
+    {name:'Long Range AWD',price:68900,drivetrain:'AWD',range:600,battery:79,has:['heat_pump','panoramic_roof','large_center_screen','premium_audio','matrix_headlights','heated_seats','powered_tailgate','keyless_entry','wireless_phone_charger','frunk','isofix','adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','ventilated_seats','acoustic_glass'],miss:['hud','surround_view_camera','wireless_apple_carplay','wireless_android_auto','tow_bar','power_sunshade','massage_seats','adaptive_suspension']},
+    {name:'L Premium AWD',price:74900,drivetrain:'AWD',range:0,battery:79,has:['heat_pump','panoramic_roof','large_center_screen','premium_audio','matrix_headlights','heated_seats','powered_tailgate','keyless_entry','wireless_phone_charger','frunk','isofix','adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','ventilated_seats','memory_seats','lumbar_support','heated_rear_seats','rear_ac_vents','kick_sensor_tailgate','adaptive_suspension'],miss:['hud','surround_view_camera','wireless_apple_carplay','wireless_android_auto','tow_bar','power_sunshade','massage_seats']},
+    {name:'Performance AWD',price:89400,drivetrain:'AWD',range:580,battery:79,has:['heat_pump','panoramic_roof','large_center_screen','premium_audio','matrix_headlights','heated_seats','powered_tailgate','keyless_entry','wireless_phone_charger','frunk','isofix','adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','ventilated_seats','memory_seats','lumbar_support','adaptive_suspension','sport_suspension'],miss:['hud','surround_view_camera','wireless_apple_carplay','wireless_android_auto','tow_bar','power_sunshade','massage_seats','rear_ac_vents']}
+  ]},
+  { canonical:'Zeekr_7X',brand:'Zeekr',display:'Zeekr 7X',variants:[
+    {name:'RWD',price:57900,drivetrain:'RWD',range:480,battery:75,has:['surround_view_camera','panoramic_roof','power_sunshade','powered_tailgate','heat_pump','keyless_entry','wireless_phone_charger','heated_seats','power_seats','memory_seats','multi_zone_climate','rear_ac_vents','frunk','isofix','ambient_lighting','adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','auto_park'],miss:['hud','ventilated_seats','massage_seats','premium_audio','matrix_headlights','adaptive_suspension']},
+    {name:'Long Range RWD',price:63900,drivetrain:'RWD',range:615,battery:100,has:['surround_view_camera','panoramic_roof','power_sunshade','powered_tailgate','heat_pump','keyless_entry','wireless_phone_charger','heated_seats','ventilated_seats','massage_seats','power_seats','memory_seats','multi_zone_climate','rear_ac_vents','frunk','isofix','ambient_lighting','privacy_glass','adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','auto_park'],miss:['hud','premium_audio','matrix_headlights','adaptive_suspension']},
+    {name:'Performance AWD',price:72900,drivetrain:'AWD',range:543,battery:100,has:['surround_view_camera','panoramic_roof','power_sunshade','powered_tailgate','heat_pump','keyless_entry','wireless_phone_charger','heated_seats','ventilated_seats','massage_seats','power_seats','memory_seats','multi_zone_climate','rear_ac_vents','frunk','isofix','ambient_lighting','privacy_glass','adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','auto_park','adaptive_suspension','adjustable_ride_height'],miss:['hud','premium_audio','matrix_headlights']}
+  ]},
+  { canonical:'Hyundai_IONIQ_5_2026',brand:'Hyundai',display:'IONIQ 5 2026',variants:[
+    {name:'Standard',price:76200,drivetrain:'RWD',range:570,battery:84,has:['keyless_entry','wireless_phone_charger','wireless_apple_carplay','wireless_android_auto','large_center_screen','adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','heat_pump','panoramic_roof','heated_seats','multi_zone_climate','rear_ac_vents','frunk','privacy_glass','isofix'],miss:['hud','ventilated_seats','surround_view_camera','premium_audio','matrix_headlights','powered_tailgate']},
+    {name:'Elite',price:81200,drivetrain:'RWD',range:530,battery:84,has:['keyless_entry','wireless_phone_charger','wireless_apple_carplay','wireless_android_auto','large_center_screen','adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','heat_pump','panoramic_roof','heated_seats','multi_zone_climate','rear_ac_vents','frunk','privacy_glass','isofix','hud','premium_audio','powered_tailgate'],miss:['ventilated_seats','surround_view_camera','matrix_headlights']},
+    {name:'N Line',price:91700,drivetrain:'AWD',range:495,battery:84,has:['keyless_entry','wireless_phone_charger','wireless_apple_carplay','wireless_android_auto','large_center_screen','adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','heat_pump','panoramic_roof','heated_seats','ventilated_seats','heated_rear_seats','multi_zone_climate','rear_ac_vents','frunk','privacy_glass','isofix','hud','premium_audio','powered_tailgate','memory_seats','matrix_headlights'],miss:['surround_view_camera','adaptive_suspension']},
+    {name:'N Performance',price:115000,drivetrain:'AWD',range:448,battery:84,has:['keyless_entry','wireless_phone_charger','wireless_apple_carplay','wireless_android_auto','large_center_screen','adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','heat_pump','panoramic_roof','heated_seats','ventilated_seats','heated_rear_seats','multi_zone_climate','rear_ac_vents','frunk','privacy_glass','isofix','hud','premium_audio','powered_tailgate','memory_seats','matrix_headlights','adaptive_suspension','sport_suspension','adjustable_ride_height'],miss:['surround_view_camera']}
+  ]},
+  { canonical:'BYD_Sealion_7',brand:'BYD',display:'BYD Sealion 7',variants:[
+    {name:'Dynamic',price:48990,drivetrain:'RWD',range:414,battery:72,has:['adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','surround_view_camera','heat_pump','keyless_entry','powered_tailgate','isofix','large_center_screen','wireless_phone_charger'],miss:['hud','ventilated_seats','premium_audio','matrix_headlights','adaptive_suspension']},
+    {name:'Premium',price:54990,drivetrain:'RWD',range:530,battery:83,has:['adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','surround_view_camera','heat_pump','keyless_entry','powered_tailgate','isofix','large_center_screen','wireless_phone_charger','ventilated_seats','panoramic_roof','premium_audio'],miss:['hud','matrix_headlights','adaptive_suspension','massage_seats']},
+    {name:'Performance',price:63990,drivetrain:'AWD',range:490,battery:83,has:['adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','surround_view_camera','heat_pump','keyless_entry','powered_tailgate','isofix','large_center_screen','wireless_phone_charger','ventilated_seats','panoramic_roof','premium_audio','matrix_headlights','adaptive_suspension'],miss:['hud','massage_seats']}
+  ]},
+  { canonical:'BMW_X3',brand:'BMW',display:'BMW X3',variants:[
+    {name:'xDrive20i',price:82500,drivetrain:'AWD',range:0,battery:0,has:['adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','surround_view_camera','hud','keyless_entry','powered_tailgate','isofix','large_center_screen','wireless_apple_carplay','wireless_android_auto','heated_seats','multi_zone_climate','privacy_glass','premium_audio','memory_seats','power_seats','ambient_lighting','matrix_headlights'],miss:['ventilated_seats','heat_pump','panoramic_roof','adaptive_suspension']},
+    {name:'xDrive30i',price:95800,drivetrain:'AWD',range:0,battery:0,has:['adaptive_cruise_control','lane_keep_assist','blind_spot_monitor','surround_view_camera','hud','keyless_entry','powered_tailgate','isofix','large_center_screen','wireless_apple_carplay','wireless_android_auto','heated_seats','ventilated_seats','multi_zone_climate','privacy_glass','premium_audio','memory_seats','power_seats','ambient_lighting','matrix_headlights','panoramic_roof','adaptive_suspension'],miss:['heat_pump']}
+  ]}
+];
+
+const VEHICLES_TH = [
+  { canonical:'BYD_Atto_3',brand:'BYD',display:'BYD Atto 3',variants:[
+    {name:'Standard',price:1099900,drivetrain:'RWD',range:410,battery:50,has:['adaptive_cruise_control','lane_keep_assist','heat_pump','keyless_entry','isofix','large_center_screen','wireless_apple_carplay','heated_seats'],miss:['hud','ventilated_seats','surround_view_camera','premium_audio','panoramic_roof','powered_tailgate']},
+    {name:'Extended',price:1199900,drivetrain:'RWD',range:480,battery:60,has:['adaptive_cruise_control','lane_keep_assist','heat_pump','keyless_entry','isofix','large_center_screen','wireless_apple_carplay','heated_seats','panoramic_roof','powered_tailgate'],miss:['hud','ventilated_seats','surround_view_camera','premium_audio']}
+  ]},
+  { canonical:'MG4',brand:'MG',display:'MG4 Electric',variants:[
+    {name:'V',price:869900,drivetrain:'RWD',range:350,battery:51,has:['keyless_entry','isofix','large_center_screen','heat_pump'],miss:['hud','ventilated_seats','surround_view_camera','premium_audio','panoramic_roof','adaptive_cruise_control','wireless_apple_carplay']},
+    {name:'X',price:1019900,drivetrain:'RWD',range:450,battery:64,has:['keyless_entry','isofix','large_center_screen','heat_pump','adaptive_cruise_control','lane_keep_assist','wireless_apple_carplay'],miss:['hud','ventilated_seats','surround_view_camera','premium_audio']}
+  ]}
+];
+
+// ============================================================
+// FEATURE NAMES
+// ============================================================
+const FEATURE_NAMES_EN = {
+  hud:'Head-Up Display',surround_view_camera:'360° Camera',ventilated_seats:'Ventilated Seats',
+  massage_seats:'Massage Seats',premium_audio:'Premium Audio',matrix_headlights:'Matrix Headlights',
+  panoramic_roof:'Panoramic Roof',power_sunshade:'Powered Sunshade',adaptive_suspension:'Adaptive Suspension',
+  sport_suspension:'Sport Suspension',heated_seats:'Heated Seats',wireless_apple_carplay:'Wireless CarPlay',
+  wireless_android_auto:'Wireless Android Auto',heat_pump:'Heat Pump',powered_tailgate:'Powered Tailgate',
+  memory_seats:'Memory Seats',privacy_glass:'Privacy Glass',tow_bar:'Tow Bar',
+  frunk:'Frunk',acoustic_glass:'Acoustic Glass',rear_ac_vents:'Rear AC Vents',
+  keyless_entry:'Keyless Entry',isofix:'ISOFIX',heated_rear_seats:'Heated Rear Seats',
+  large_center_screen:'Large Center Screen',wireless_phone_charger:'Wireless Charger',
+  adaptive_cruise_control:'Adaptive Cruise',lane_keep_assist:'Lane Keep',blind_spot_monitor:'Blind Spot',
+  auto_park:'Auto Park',multi_zone_climate:'Multi-Zone Climate',
+  ambient_lighting:'Ambient Lighting',kick_sensor_tailgate:'Kick Sensor',adjustable_ride_height:'Adjustable Height',
+  lumbar_support:'Lumbar Support',power_seats:'Power Seats',seat_comfort:'Seat Comfort',
+  charging_network:'Charging Network',ac_power:'AC Power',flood_wading:'Flood Wading',
+  ground_clearance:'Ground Clearance',insurance:'Insurance',ev_incentive:'EV Incentive',suspension:'Suspension'
+};
+const FEATURE_NAMES_ZH = {
+  hud:'HUD抬头显示',surround_view_camera:'360°全景影像',ventilated_seats:'通风座椅',
+  massage_seats:'座椅按摩',premium_audio:'高级音响',matrix_headlights:'矩阵大灯',
+  panoramic_roof:'全景天窗',power_sunshade:'电动遮阳帘',adaptive_suspension:'自适应悬挂',
+  sport_suspension:'运动悬挂',heated_seats:'座椅加热',wireless_apple_carplay:'无线CarPlay',
+  wireless_android_auto:'无线Android Auto',heat_pump:'热泵空调',powered_tailgate:'电动尾门',
+  memory_seats:'座椅记忆',privacy_glass:'隐私玻璃',tow_bar:'拖车钩',
+  frunk:'前备箱',acoustic_glass:'双层隔音玻璃',rear_ac_vents:'后排出风口',
+  keyless_entry:'无钥匙进入',isofix:'ISOFIX接口',heated_rear_seats:'后排加热',
+  large_center_screen:'中控大屏',wireless_phone_charger:'无线充电',
+  adaptive_cruise_control:'自适应巡航',lane_keep_assist:'车道保持',blind_spot_monitor:'盲区监测',
+  auto_park:'自动泊车',multi_zone_climate:'多区空调',
+  ambient_lighting:'氛围灯',kick_sensor_tailgate:'一脚踢尾门',adjustable_ride_height:'可调车高',
+  lumbar_support:'腰部支撑',power_seats:'电动座椅',seat_comfort:'座椅舒适度',
+  charging_network:'充电网络',ac_power:'空调功率',flood_wading:'涉水能力',
+  ground_clearance:'离地间隙',insurance:'保险费用',ev_incentive:'EV补贴',suspension:'悬挂调校'
+};
+function featName(feat) { return STATE.lang==='zh' ? (FEATURE_NAMES_ZH[feat]||feat) : (FEATURE_NAMES_EN[feat]||feat); }
+
+const TAG_LABELS_EN = {
+  ride_comfort:'Ride & Comfort',tech_software:'Tech & Software',price_value:'Price & Value',
+  range_charging:'Range & Charging',interior_build:'Interior & Build',practicality:'Practicality',
+  brand_perception:'Brand Perception',competition:'Competition',after_sales:'After Sales',
+  buying_process:'Buying Process',purchase_motivation:'Purchase Motivation',
+  reliability_safety:'Reliability & Safety',driving_dynamics:'Driving Dynamics',
+  fuel_efficiency:'Fuel Efficiency',fbt_lease:'FBT & Lease',
+  au_conditions:'AU Conditions',au_policy:'AU Policy',th_conditions:'TH Conditions',
+  th_policy:'TH Policy',delivery_tracking:'Delivery',off_topic:'Off Topic'
+};
+const TAG_LABELS_ZH = {
+  ride_comfort:'驾乘舒适',tech_software:'科技软件',price_value:'价格价值',
+  range_charging:'续航充电',interior_build:'内饰做工',practicality:'空间实用性',
+  brand_perception:'品牌认知',competition:'竞品对比',after_sales:'售后服务',
+  buying_process:'购买流程',purchase_motivation:'购买动机',
+  reliability_safety:'可靠安全',driving_dynamics:'驾驶动态',
+  fuel_efficiency:'能耗经济',fbt_lease:'FBT租赁',
+  au_conditions:'澳洲路况',au_policy:'澳洲政策',th_conditions:'泰国路况',
+  th_policy:'泰国政策',delivery_tracking:'交车追踪',off_topic:'其他'
+};
+function tagLabel(tag) { return STATE.lang==='zh' ? (TAG_LABELS_ZH[tag]||tag) : (TAG_LABELS_EN[tag]||tag); }
+
+const ALL_FEATURES = ['hud','surround_view_camera','ventilated_seats','massage_seats','premium_audio','matrix_headlights','panoramic_roof','power_sunshade','adaptive_suspension','tow_bar','wireless_apple_carplay','wireless_android_auto','heat_pump','powered_tailgate','memory_seats','privacy_glass','acoustic_glass','large_center_screen','frunk','keyless_entry','isofix'];
+
+// ============================================================
+// QUOTES (associated with clusters)
+// ============================================================
+const QUOTES = [
+  { id:1, text:"No HUD in a $65K car is a joke. Every Mazda CX-5 has it at $45K.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-03-12',signal_score:0.89,brand:'Tesla_Model_Y',cluster_ids:[59],tags:['tech_software','price_value'],sentiment:'negative',feature:'hud',market:'au'},
+  { id:2, text:"The ventilated seats are non-negotiable in Queensland summer. Model Y was instantly ruled out for this reason alone.",source_platform:'Reddit',source_type:'forum_post',date:'2025-01-15',signal_score:0.76,brand:'Tesla_Model_Y',cluster_ids:[48],tags:['ride_comfort','au_conditions'],sentiment:'negative',feature:'ventilated_seats',market:'au'},
+  { id:3, text:"Test drove the Model Y and 7X back to back. Went with the Zeekr — 360 camera, ventilated seats, and a sunshade for less money.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-02-20',signal_score:0.82,brand:'Zeekr_7X',cluster_ids:[28,48,34],tags:['competition','price_value'],sentiment:'positive',feature:'surround_view_camera',market:'au'},
+  { id:4, text:"That glass roof without a shade is unbearable in 40°C. The kids complain every single trip.",source_platform:'Reddit',source_type:'forum_post',date:'2025-01-28',signal_score:0.71,brand:'Tesla_Model_Y',cluster_ids:[34],tags:['practicality','au_conditions'],sentiment:'negative',feature:'power_sunshade',market:'au'},
+  { id:5, text:"IONIQ 5 nails it with wireless CarPlay. I don't care how good Tesla's UI is — I want my Waze without a cable.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-04-05',signal_score:0.65,brand:'Hyundai_IONIQ_5_2026',cluster_ids:[57],tags:['tech_software','competition'],sentiment:'positive',feature:'wireless_apple_carplay',market:'au'},
+  { id:6, text:"Towing was my number one filter. EV6 handles 1,800kg braked which is enough for our small caravan.",source_platform:'Reddit',source_type:'forum_post',date:'2025-02-14',signal_score:0.58,brand:'Kia_EV6',cluster_ids:[33],tags:['practicality'],sentiment:'positive',feature:'tow_bar',market:'au'},
+  { id:7, text:"Ride is harsh on coarse-chip back roads. Had to drop tyres to 36psi just to make it bearable.",source_platform:'ProductReview',source_type:'forum_post',date:'2024-12-10',signal_score:0.68,brand:'Tesla_Model_Y',cluster_ids:[42],tags:['ride_comfort','au_conditions'],sentiment:'negative',feature:'adaptive_suspension',market:'au'},
+  { id:8, text:"The supercharger network alone is worth it. But build quality on these newer German-built ones is genuinely good now.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-05-01',signal_score:0.72,brand:'Tesla_Model_Y',cluster_ids:[32,43],tags:['range_charging','interior_build'],sentiment:'mixed',feature:'charging_network',market:'au'},
+  { id:9, text:"Getting a novated lease on the EV saves me $8K a year in tax. Without it I'd be buying ICE.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-06-02',signal_score:0.78,brand:'Tesla_Model_Y',cluster_ids:[50],tags:['fbt_lease','price_value'],sentiment:'positive',feature:'fbt_lease',market:'au'},
+  { id:10, text:"ANCAP rating is important. I'm not putting my family in a car that hasn't been independently tested.",source_platform:'Reddit',source_type:'forum_post',date:'2025-04-18',signal_score:0.55,brand:'Zeekr_7X',cluster_ids:[27],tags:['reliability_safety'],sentiment:'positive',feature:'ancap',market:'au'},
+  { id:11, text:"ลูกค้าทุกรายที่เข้ามาดูรถ EV จีนถามหา HUD — ถ้าไม่มีคือไม่ซื้อ",source_platform:'LINE',source_type:'dealer_feedback',date:'2025-06-01',signal_score:0.91,brand:'BYD_Atto_3',cluster_ids:[102],tags:['tech_software','buying_process'],sentiment:'negative',feature:'hud',market:'th'},
+  { id:12, text:"Atto 3 ราคาดีมาก แต่ไม่มี panoramic roof เลยทำให้รู้สึกอึดอัด",source_platform:'Pantip',source_type:'forum_post',date:'2025-05-18',signal_score:0.54,brand:'BYD_Atto_3',cluster_ids:[109],tags:['practicality','interior_build'],sentiment:'negative',feature:'panoramic_roof',market:'th'},
+  { id:13, text:"ช่วงน้ำท่วมต้องดู ground clearance ด้วย — รถ EV จีนหลายรุ่นต่ำเกินไปสำหรับกรุงเทพ",source_platform:'LINE',source_type:'chat_message',date:'2025-06-15',signal_score:0.38,brand:'BYD_Atto_3',cluster_ids:[103],tags:['th_conditions','practicality'],sentiment:'negative',feature:'ground_clearance',market:'th'},
+  { id:14, text:"ค่าเบี้ยประกัน EV แพงมาก — BYD กับ MG ต่างกันเกือบ 2 เท่า",source_platform:'Pantip',source_type:'forum_post',date:'2025-05-30',signal_score:0.56,brand:'BYD_Atto_3',cluster_ids:[104],tags:['price_value','after_sales'],sentiment:'negative',feature:'insurance',market:'th'},
+  { id:15, text:"เบาะระบายอากาศคือ game changer สำหรับอากาศเมืองไทย",source_platform:'YouTube',source_type:'youtube_comment',date:'2025-03-08',signal_score:0.61,brand:'Hyundai_IONIQ_5_2026',cluster_ids:[101],tags:['ride_comfort','th_conditions'],sentiment:'positive',feature:'ventilated_seats',market:'th'},
+  // AU additional quotes (Phase 4)
+  { id:16, text:"The adaptive suspension on the IONIQ 5 N Line transforms the car. Sport mode is genuinely fun on twisty roads.",source_platform:'ProductReview',source_type:'forum_post',date:'2025-03-22',signal_score:0.72,brand:'Hyundai_IONIQ_5_2026',cluster_ids:[41],tags:['driving_dynamics'],sentiment:'positive',feature:'adaptive_suspension',market:'au'},
+  { id:17, text:"Build quality on my 2025 Model Y is noticeably better than the 2023. German factory made a difference.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-04-10',signal_score:0.65,brand:'Tesla_Model_Y',cluster_ids:[43],tags:['interior_build'],sentiment:'positive',feature:'interior_build',market:'au'},
+  { id:18, text:"Wireless CarPlay keeps disconnecting on the IONIQ 5. Dealer says they're working on a software fix.",source_platform:'Reddit',source_type:'forum_post',date:'2025-02-08',signal_score:0.58,brand:'Hyundai_IONIQ_5_2026',cluster_ids:[57],tags:['tech_software'],sentiment:'negative',feature:'wireless_apple_carplay',market:'au'},
+  { id:19, text:"$49K for the Sealion 7 with all this kit? BYD is making the competition look greedy.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-05-15',signal_score:0.81,brand:'BYD_Sealion_7',cluster_ids:[31],tags:['price_value','competition'],sentiment:'positive',feature:'price_value',market:'au'},
+  { id:20, text:"Took the EV6 towing the caravan to Fraser Island. 1600kg braked and it handled it without drama.",source_platform:'Reddit',source_type:'forum_post',date:'2025-01-20',signal_score:0.63,brand:'Kia_EV6',cluster_ids:[33],tags:['practicality'],sentiment:'positive',feature:'tow_bar',market:'au'},
+  { id:21, text:"After-sales is my biggest worry with Zeekr. Only one service centre in Melbourne and it's always booked.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-03-05',signal_score:0.77,brand:'Zeekr_7X',cluster_ids:[36],tags:['after_sales'],sentiment:'negative',feature:'after_sales',market:'au'},
+  { id:22, text:"The glass roof is gorgeous but in January the cabin turns into an oven. Tint helps but isn't enough.",source_platform:'ProductReview',source_type:'forum_post',date:'2025-01-30',signal_score:0.69,brand:'Tesla_Model_Y',cluster_ids:[34],tags:['practicality','au_conditions'],sentiment:'negative',feature:'panoramic_roof',market:'au'},
+  { id:23, text:"Chinese brands will dominate in 5 years. The value proposition is just too good to ignore.",source_platform:'Reddit',source_type:'forum_post',date:'2025-04-22',signal_score:0.52,brand:'BYD_Sealion_7',cluster_ids:[47],tags:['brand_perception'],sentiment:'positive',feature:'brand_perception',market:'au'},
+  { id:24, text:"The blind spot monitor on the EV6 is the best I've tried. Covers a huge area and rarely gives false alerts.",source_platform:'ProductReview',source_type:'forum_post',date:'2025-02-18',signal_score:0.61,brand:'Kia_EV6',cluster_ids:[27],tags:['reliability_safety'],sentiment:'positive',feature:'blind_spot_monitor',market:'au'},
+  { id:25, text:"My BMW X3 does 9.8L/100km on the highway. Not bad for a 2-tonne SUV but EVs are cheaper to run.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-05-08',signal_score:0.48,brand:'BMW_X3',cluster_ids:[45],tags:['fuel_efficiency'],sentiment:'mixed',feature:'fuel_efficiency',market:'au'},
+  { id:26, text:"Test drove the BMW X3 after the Model Y. Night and day in steering feel. BMW wins on driving alone.",source_platform:'Reddit',source_type:'forum_post',date:'2025-03-15',signal_score:0.74,brand:'BMW_X3',cluster_ids:[41],tags:['driving_dynamics','competition'],sentiment:'positive',feature:'adaptive_suspension',market:'au'},
+  { id:27, text:"Phantom braking on Autopilot scared me twice on the M1. Disabling it until Tesla fixes this.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-04-28',signal_score:0.83,brand:'Tesla_Model_Y',cluster_ids:[27],tags:['reliability_safety'],sentiment:'negative',feature:'adaptive_cruise_control',market:'au'},
+  { id:28, text:"The Zeekr 7X has better build quality than my friend's Tesla. The door close sound alone tells you.",source_platform:'ProductReview',source_type:'forum_post',date:'2025-02-25',signal_score:0.67,brand:'Zeekr_7X',cluster_ids:[43],tags:['interior_build','competition'],sentiment:'positive',feature:'interior_build',market:'au'},
+  { id:29, text:"800V charging on the IONIQ 5 is the real deal. 10-80% in under 20 minutes at a 350kW station.",source_platform:'Reddit',source_type:'forum_post',date:'2025-05-20',signal_score:0.79,brand:'Hyundai_IONIQ_5_2026',cluster_ids:[32],tags:['range_charging'],sentiment:'positive',feature:'charging_network',market:'au'},
+  { id:30, text:"The powered sunshade on the 7X is a $50K car telling $70K cars how it's done.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-04-15',signal_score:0.71,brand:'Zeekr_7X',cluster_ids:[34],tags:['practicality','price_value'],sentiment:'positive',feature:'power_sunshade',market:'au'},
+  { id:31, text:"Insurance for my BYD Sealion 7 was $1,800/year. Same cover for the Model Y was $2,400.",source_platform:'Reddit',source_type:'forum_post',date:'2025-03-28',signal_score:0.56,brand:'BYD_Sealion_7',cluster_ids:[31],tags:['price_value'],sentiment:'positive',feature:'insurance',market:'au'},
+  { id:32, text:"The delivery experience was terrible. Waited 4 months past the promised date with zero communication.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-01-12',signal_score:0.85,brand:'Tesla_Model_Y',cluster_ids:[52],tags:['delivery_tracking','buying_process'],sentiment:'negative',feature:'delivery_tracking',market:'au'},
+  { id:33, text:"FBT exemption on EVs under the luxury car tax threshold makes the novated lease numbers stack up beautifully.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-05-25',signal_score:0.73,brand:'Tesla_Model_Y',cluster_ids:[50],tags:['fbt_lease','au_policy'],sentiment:'positive',feature:'fbt_lease',market:'au'},
+  // Buying process, FBT lease, delivery tracking quotes (Bug #5 fix)
+  { id:46, text:"Test drove the 7X on Saturday. The salesman knew more about the car than the BYD dealer I visited. Ordering online was actually smoother than going through the dealer.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-05-10',signal_score:0.66,brand:'Zeekr_7X',cluster_ids:[30],tags:['buying_process'],sentiment:'positive',feature:'test_drive',market:'au'},
+  { id:47, text:"The Tesla online ordering process is a nightmare. No one tells you the real delivery date until the ship is already in port.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-03-18',signal_score:0.79,brand:'Tesla_Model_Y',cluster_ids:[30,52],tags:['buying_process','delivery_tracking'],sentiment:'negative',feature:'online_ordering',market:'au'},
+  { id:48, text:"My novated lease calculator shows $620/week for the Sealion 7 vs $780/week for the Model Y LR. FBT exemption is doing heavy lifting.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-04-20',signal_score:0.71,brand:'BYD_Sealion_7',cluster_ids:[50],tags:['fbt_lease','price_value'],sentiment:'positive',feature:'novated_lease',market:'au'},
+  { id:49, text:"Finally got my VIN! Ship tracker shows it left Shanghai on the 12th. EDD says July but everyone knows it'll be August.",source_platform:'Whirlpool',source_type:'forum_post',date:'2025-06-18',signal_score:0.58,brand:'Tesla_Model_Y',cluster_ids:[52],tags:['delivery_tracking'],sentiment:'mixed',feature:'vin',market:'au'},
+  { id:50, text:"Three test drives later — Model Y, IONIQ 5, and Sealion 7 — I still can't decide. They're all good in different ways.",source_platform:'Reddit',source_type:'forum_post',date:'2025-02-28',signal_score:0.62,brand:'Tesla_Model_Y',cluster_ids:[30],tags:['buying_process','competition'],sentiment:'mixed',feature:'test_drive',market:'au'},
+  // TH additional quotes (Phase 4)
+  { id:34, text:"MG4 ช่วงล่างดีกว่า Atto 3 มาก ขับสนุกกว่าแต่เบาะหลังแคบกว่า",source_platform:'Pantip',source_type:'forum_post',date:'2025-04-08',signal_score:0.62,brand:'MG4',cluster_ids:[110],tags:['ride_comfort','driving_dynamics'],sentiment:'positive',feature:'suspension',market:'th'},
+  { id:35, text:"ค่าประกัน EV MG4 แพงกว่า Atto 3 เกือบเท่าตัว ทั้งที่ราคาถูกกว่า",source_platform:'YouTube',source_type:'youtube_comment',date:'2025-03-18',signal_score:0.54,brand:'MG4',cluster_ids:[104],tags:['price_value'],sentiment:'negative',feature:'insurance',market:'th'},
+  { id:36, text:"สถานีชาร์จในต่างจังหวัดยังน้อยมาก เดินทางไกลต้องวางแผนอย่างดี",source_platform:'Pantip',source_type:'forum_post',date:'2025-05-12',signal_score:0.48,brand:'BYD_Atto_3',cluster_ids:[108],tags:['range_charging'],sentiment:'negative',feature:'charging_network',market:'th'},
+  { id:37, text:"EV3.5 ทำให้ Atto 3 ราคาถูกลงมาก คุ้มค่าที่สุดในเซกเมนต์ตอนนี้",source_platform:'LINE',source_type:'dealer_feedback',date:'2025-06-05',signal_score:0.88,brand:'BYD_Atto_3',cluster_ids:[106],tags:['th_policy','price_value'],sentiment:'positive',feature:'ev_incentive',market:'th'},
+  { id:38, text:"ศูนย์บริการ BYD ในเชียงใหม่รอนานมาก ต้องจองล่วงหน้า 2 อาทิตย์",source_platform:'Pantip',source_type:'forum_post',date:'2025-04-25',signal_score:0.59,brand:'BYD_Atto_3',cluster_ids:[107],tags:['after_sales'],sentiment:'negative',feature:'after_sales',market:'th'},
+  { id:39, text:"Atto 3 ไม่มีหลังคา panoramic ทำให้รู้สึกอึดอัดโดยเฉพาะเวลาขับทางไกล",source_platform:'YouTube',source_type:'youtube_comment',date:'2025-02-28',signal_score:0.45,brand:'BYD_Atto_3',cluster_ids:[109],tags:['practicality'],sentiment:'negative',feature:'panoramic_roof',market:'th'},
+  { id:40, text:"ADAS ของ IONIQ 5 ในรถติดกรุงเทพทำงานได้ดีมาก ไม่กระชากเหมือนบางรุ่น",source_platform:'Pantip',source_type:'forum_post',date:'2025-05-22',signal_score:0.71,brand:'Hyundai_IONIQ_5_2026',cluster_ids:[105],tags:['tech_software'],sentiment:'positive',feature:'adaptive_cruise_control',market:'th'},
+  { id:41, text:"น้ำท่วมกรุงเทพ 30cm — รถ EV ส่วนใหญ่ลุยได้สบายถ้า ground clearance เพียงพอ",source_platform:'LINE',source_type:'chat_message',date:'2025-06-10',signal_score:0.42,brand:'BYD_Atto_3',cluster_ids:[103],tags:['th_conditions'],sentiment:'mixed',feature:'ground_clearance',market:'th'},
+  { id:42, text:"Neta V ราคาถูกมากแต่ไม่มีอะไรเลย — ไม่มี adaptive cruise, ไม่มี 360 camera",source_platform:'Pantip',source_type:'forum_post',date:'2025-03-05',signal_score:0.55,brand:'Neta_V',cluster_ids:[102,105],tags:['tech_software','price_value'],sentiment:'negative',feature:'hud',market:'th'},
+  { id:43, text:"เบาะระบายอากาศใน Atto 3 ไม่มีเลย ทั้งที่เมืองไทยร้อนมาก นี่คือการตัดสินใจที่ไม่เข้าใจ",source_platform:'YouTube',source_type:'youtube_comment',date:'2025-04-12',signal_score:0.64,brand:'BYD_Atto_3',cluster_ids:[101],tags:['ride_comfort','th_conditions'],sentiment:'negative',feature:'ventilated_seats',market:'th'},
+  { id:44, text:"MG4 X รุ่นท็อปคุ้มค่ามาก ได้ adaptive cruise + lane keep ในราคาไม่ถึงล้าน",source_platform:'Pantip',source_type:'forum_post',date:'2025-05-08',signal_score:0.67,brand:'MG4',cluster_ids:[105],tags:['price_value','tech_software'],sentiment:'positive',feature:'adaptive_cruise_control',market:'th'},
+  { id:45, text:"Tesla Model Y ในไทยราคาสูงเกินไปเมื่อเทียบกับ Atto 3 ที่ทำได้เกือบทุกอย่างในราคาครึ่งเดียว",source_platform:'Pantip',source_type:'forum_post',date:'2025-04-30',signal_score:0.73,brand:'Tesla_Model_Y',cluster_ids:[104],tags:['price_value','competition'],sentiment:'negative',feature:'price_value',market:'th'}
+];
+
+// ============================================================
+// HELPERS
+// ============================================================
+function d() { return STATE.market==='au' ? MOCK.au : MOCK.th; }
+function clusters() { return STATE._allClusters || d().topic_clusters || []; }
+function vlist() { return STATE.market==='au' ? VEHICLES_AU : VEHICLES_TH; }
+
+// Async helper: load quotes into a drawer container
+async function loadDrawerQuotes(containerId, filters, limit) {
+  limit = limit || 3;
+  var signalLbl = STATE.lang==='zh'?'信号':'Signal';
+  var loadingMsg = STATE.lang==='zh'?'加载中...':'Loading...';
+  var emptyMsg = STATE.lang==='zh'?'暂无相关引用':'No related quotes yet.';
+  $(containerId).innerHTML = '<p style="color:var(--stone);font-style:italic;">'+loadingMsg+'</p>';
+  try {
+    var qs = await DataAdapter.getQuotes(filters);
+    $(containerId).innerHTML = qs.length > 0
+      ? qs.slice(0, limit).map(function(q) {
+          var sigDisp = (q.signal_score||0) <= 1 ? Math.round((q.signal_score||0)*100)+'%' : q.signal_score;
+          return '<div class="quote-card" style="margin:0 0 12px 0;"><div class="quote-text" style="font-size:12px;">'+(q.text||'')+'</div><div class="quote-meta">'+(q.source_platform||'')+' &middot; '+(q.date||'')+' &middot; '+signalLbl+' '+sigDisp+'</div></div>';
+        }).join('')
+      : '<p style="color:var(--stone);font-style:italic;">'+emptyMsg+'</p>';
+    return qs;
+  } catch(e) {
+    $(containerId).innerHTML = '<p style="color:var(--clay);font-style:italic;">'+(STATE.lang==='zh'?'加载失败':'Failed to load quotes.')+'</p>';
+    return [];
+  }
+}
+function fmtK(n) { return n>=1000 ? (n/1000).toFixed(1)+'k' : String(n); }
+function fmtPrice(n) { return STATE.market==='au' ? '$'+n.toLocaleString() : '฿'+(n/10000).toFixed(1)+'万'; }
+function $(id) { return document.getElementById(id); }
+
+function safePlot(id, data, layout) {
+  const el = $(id); if (!el) return;
+  el.style.overflow = 'hidden';
+  el.style.background = '#fff';
+  // Base anti-misuse: DOM-level only (not layout dragmode:false — breaks click)
+  const noGrid = { fixedrange: true, showgrid: false, zeroline: false, showline: false, ticks: '' };
+  const defLayout = {
+    font: { family: 'Poppins', size: 11 }, paper_bgcolor: '#fff',
+    plot_bgcolor: '#fff', margin: { l: 60, r: 20, t: 20, b: 40 },
+    autosize: false,
+    xaxis: Object.assign({}, noGrid), yaxis: Object.assign({}, noGrid)
+  };
+  // Deep merge: preserve noGrid defaults when caller passes xaxis/yaxis
+  const merged = Object.assign({}, defLayout, layout);
+  if (layout && layout.xaxis) merged.xaxis = Object.assign({}, noGrid, layout.xaxis);
+  if (layout && layout.yaxis) merged.yaxis = Object.assign({}, noGrid, layout.yaxis);
+  if (layout && layout.margin) merged.margin = Object.assign({}, defLayout.margin, layout.margin);
+  merged.autosize = false;
+
+  Plotly.newPlot(el, data, merged, {
+    displayModeBar: false, scrollZoom: false, responsive: false
+  });
+
+  // Clean up any extra SVGs Plotly creates after the main chart SVG
+  var pc = el.querySelector('.plot-container');
+  if (pc) {
+    var svgs = pc.querySelectorAll('svg');
+    for (var i = 1; i < svgs.length; i++) svgs[i].style.display = 'none';
+  }
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+async function navigate(page, filters) {
+  STATE.page = page;
+  if (filters) STATE.pendingQuoteFilters = filters;
+  STATE._renderToken++;
+  var token = STATE._renderToken;
+
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  var activePage = $('page-'+page);
+  activePage.classList.add('active');
+  // TH global "data not ingested" banner (D2): DB has zero TH data — flag everything as sample.
+  var oldBanner = document.getElementById('thBanner'); if (oldBanner) oldBanner.remove();
+  if (STATE.market === 'th') {
+    var bn = document.createElement('div');
+    bn.id = 'thBanner'; bn.className = 'mock-banner'; bn.textContent = t('thBanner');
+    activePage.insertBefore(bn, activePage.firstChild);
+  }
+  document.querySelectorAll('nav button').forEach(function(a) { a.classList.remove('active'); });
+  var navLink = document.querySelector('nav button[data-page="'+page+'"]');
+  if (navLink) navLink.classList.add('active');
+
+  if (page==='home') await renderHome(token);
+  else if (page==='battlecard') await renderBattlecard(token);
+  else if (page==='marketlens') await renderMarketLens(token);
+  else if (page==='quotebank') await renderQuoteBank(token);
+}
+
+function switchMarket(mkt) {
+  // savedQuotes keys are market-tagged (idx|market), so they survive market switches (output-mode evidence not lost)
+  STATE.market = mkt; STATE.selectedCondition = null;
+  STATE.pendingQuoteFilters = null;
+  document.querySelectorAll('.market-switch button').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelector('.market-switch button[data-market="'+mkt+'"]').classList.add('active');
+  navigate(STATE.page);
+}
+
+function toggleLang() {
+  STATE.lang = STATE.lang==='zh'?'en':'zh';
+  STATE.pendingQuoteFilters = null;
+  $('langBtn').textContent = STATE.lang==='zh'?'English':'中文';
+  renderAiSidebar();
+  navigate(STATE.page);
+}
+
+function toggleSidebar() {
+  STATE.sidebarOpen = !STATE.sidebarOpen;
+  var sb = $('aiSidebar');
+  if (STATE.sidebarOpen) sb.classList.add('expanded');
+  else sb.classList.remove('expanded');
+}
+
+// ============================================================
+// PAGE 1: OVERVIEW (Cluster-centric)
+// ============================================================
+async function renderHome(token) {
+  // Skeleton loading
+  renderSkeleton('homeKpi', 1);
+  renderSkeleton('chartClusterHeat', 5);
+  renderSkeleton('chartBrandMatrix', 5);
+  renderSkeleton('painList', 5);
+  renderSkeleton('chartTrend', 3);
+
+  var dt = await DataAdapter.getOverview(STATE.market);
+  if (token !== STATE._renderToken) return;
+  var cls = await DataAdapter.getClusters(STATE.market);
+  if (token !== STATE._renderToken) return;
+  STATE._allClusters = cls;  // Cache for drawer functions
+  var pains = await DataAdapter.getPainPoints(STATE.market);
+  if (token !== STATE._renderToken) return;
+  // Prefetch vehicles for vehicle_list drawer
+  if (!STATE._vehicles) {
+    DataAdapter.getVehicles(STATE.market).then(function(v) { STATE._vehicles = v; });
+  }
+  if (token !== STATE._renderToken) return;
+  var clusterCount = Array.isArray(dt.clusters) ? dt.clusters.length : (dt.clusters || cls.length);
+  var brandCount = (dt.top_brands || []).length || 8;
+
+  // KPI cards — precompute safe values
+  var topPain = (pains||[])[0] || {};
+  var topPainId = topPain.cluster_id || 0;
+  var topPainLabel = topPain.topic_label || '';
+  var topBrands = dt.top_brands || [];
+  var topBrandModel = (topBrands[0]||{}).model || '';
+  var topBrandsList = topBrands.slice(0,3).map(function(b){return (b.model||b).replace(/_/g,' ');}).join(', ');
+  $('homeKpi').innerHTML =
+    '<div class="kpi-card info" onclick="openDrawer(\'market_overview\')" tabindex="0" role="button"><div class="kpi-num">'+fmtK(dt.total_posts)+'</div><div class="kpi-label">'+t('totalPosts')+'</div><div class="kpi-sub">'+dt.platforms.join(' / ')+'</div></div>' +
+    '<div class="kpi-card danger" onclick="openDrawer(\'cluster\','+topPainId+')" tabindex="0" role="button"><div class="kpi-num">'+clusterCount+'</div><div class="kpi-label">'+t('clusterCount')+'</div><div class="kpi-sub">'+topPainLabel+' (top pain)</div></div>' +
+    '<div class="kpi-card" onclick="openDrawer(\'brand\',\''+topBrandModel+'\')" tabindex="0" role="button"><div class="kpi-num">'+brandCount+'</div><div class="kpi-label">'+t('brandCount')+'</div><div class="kpi-sub">'+topBrandsList+'</div></div>' +
+    '<div class="kpi-card success" onclick="openDrawer(\'vehicle_list\')" tabindex="0" role="button"><div class="kpi-num">'+dt.models_tracked+'</div><div class="kpi-label">'+t('vehiclesTracked')+'</div><div class="kpi-sub">'+(STATE.market==='au'?'28 variants in Configdata':'4 variants')+'</div></div>';
+
+  // Cluster x Sentiment Heatmap (top 12 clusters) — use [...cls] to avoid mutating source array
+  var topClusters = [...cls].sort(function(a,b) { return b.need_count - a.need_count; }).slice(0,12);
+  var sents = ['negative','positive','neutral','mixed'];
+  var sentsEN = {negative:'Negative',positive:'Positive',neutral:'Neutral',mixed:'Mixed'};
+  var sentsZH = {negative:'负面',positive:'正面',neutral:'中性',mixed:'混合'};
+  var slabels = STATE.lang==='zh' ? sentsZH : sentsEN;
+  var z = topClusters.map(function(c) { return sents.map(function(s) { return c.sentiment[s]; }); });
+  var yLabels = topClusters.map(function(c) { return c.topic_label.length > 30 ? c.topic_label.substring(0,28)+'...' : c.topic_label; });
+  var maxLabelLen = Math.max.apply(null, yLabels.map(function(l){return l.length;}));
+  var leftMargin = Math.max(180, maxLabelLen * 6);
+
+  safePlot('chartClusterHeat', [{
+    type: 'heatmap', z: z, x: sents.map(function(s) { return slabels[s]; }),
+    y: yLabels,
+    colorscale: [[0,'#faf9f5'],[0.2,'#f2e3db'],[0.5,'#e8c4b4'],[0.8,'#d97757'],[1,'#c1553d']],
+    hovertemplate: '%{y} — %{x}: %{z} needs<extra></extra>'
+  }], { xaxis: { side: 'top' }, margin: { l: leftMargin, r: 20, t: 30, b: 10 } });
+
+  var eh = $('chartClusterHeat');
+  if (eh) eh.on('plotly_click', function(d) {
+    if (d.points && d.points[0]) {
+      var pt = d.points[0];
+      // Try pointIndex (heatmap [row,col]), fallback to y-label match
+      var yi = -1;
+      if (pt.pointIndex) {
+        yi = Array.isArray(pt.pointIndex) ? pt.pointIndex[0] : pt.pointIndex;
+      }
+      if (yi < 0 || yi >= topClusters.length) {
+        // Fallback: match by y label (may be truncated)
+        var yVal = pt.y;
+        yi = topClusters.findIndex(function(x) {
+          var lbl = x.topic_label.length > 30 ? x.topic_label.substring(0,28)+'...' : x.topic_label;
+          return lbl === yVal;
+        });
+      }
+      if (yi >= 0 && yi < topClusters.length) openDrawer('cluster', topClusters[yi].id);
+    }
+  });
+
+  // Brand x Cluster Matrix — full model names, adequate height/margin for readability
+  var brandsCanonical = (dt.top_brands||[]).slice(0,8);
+  var bClusters = topClusters.slice(0,8);
+  // brandKeyToDisplay: "Tesla_Model_Y" → "Tesla Model Y"
+  var brandKeyToDisplay = {};
+  brandsCanonical.forEach(function(b) { brandKeyToDisplay[b.model] = b.model.replace(/_/g,' '); });
+  var brandDisplayNames = brandsCanonical.map(function(b) { return brandKeyToDisplay[b.model]; });
+
+  var bz = bClusters.map(function(c) { return brandsCanonical.map(function(b) {
+    var displayName = brandKeyToDisplay[b.model];
+    var has = c.top_brands && c.top_brands.some(function(tb) { return tb === displayName; });
+    if (!has) return null;  // Plotly renders null as transparent, still fires plotly_click
+    var totalSent = c.sentiment.positive + c.sentiment.negative;
+    return totalSent > 0 ? Math.round(c.sentiment.positive / totalSent * 100) : 50;
+  }); });
+
+  // Build lookup: display name → canonical key for click navigation
+  var displayToCanonical = {};
+  brandsCanonical.forEach(function(b) { displayToCanonical[brandKeyToDisplay[b.model]] = b.model; });
+
+  try {
+    safePlot('chartBrandMatrix', [{
+      type: 'heatmap', z: bz, x: brandDisplayNames,
+      y: bClusters.map(function(c) { return c.topic_label; }),
+      colorscale: [[0,'#d97757'],[0.3,'#fae9e5'],[0.5,'#faf9f5'],[0.7,'#e6ece0'],[1,'#788c5d']],
+      hovertemplate: '%{x} × %{y}: %{z}% positive<extra></extra>',
+      zmin: 0, zmax: 100
+    }], { margin: { l: 220, r: 20, t: 10, b: 150 }, xaxis: { tickangle: -45, tickfont: { size: 10 } } });
+
+    // Attach click handler after safePlot (Plotly DOM is rendered synchronously)
+    var ebm = $('chartBrandMatrix');
+    if (ebm) {
+      ebm.on('plotly_click', function(d) {
+        try {
+          var pt = d.points && d.points[0]; if (!pt) return;
+          var canonical = displayToCanonical[pt.x];
+          if (canonical) {
+            console.log('Brand Matrix click:', pt.x, '→', canonical);
+            openDrawer('brand', canonical);
+          } else {
+            console.log('Brand Matrix click: no canonical for', pt.x);
+          }
+        } catch(e) { console.error('Brand matrix click error:', e); }
+      });
+      console.log('Brand Matrix click handler attached, brands:', brandDisplayNames.join(', '));
+    } else {
+      console.error('Brand Matrix element not found!');
+    }
+  } catch(e) {
+    console.error('Brand Matrix setup error:', e);
+  }
+
+  // Pain list (cluster-based)
+  var pains10 = pains.slice(0,10);
+  $('painList').innerHTML = pains10.map(function(p,i) {
+    var featuresStr = (p.top_features||[]).map(function(f) { return featName(f)||f; }).join(', ');
+    return '<li onclick="openDrawer(\'cluster\','+p.cluster_id+')" title="Click for cluster details" tabindex="0" role="button" onkeydown="if(event.key===\'Enter\')this.click()">' +
+      '<span class="pain-rank'+(i<3?' top':'')+'">'+String(i+1).padStart(2,'0')+'</span>' +
+      '<div class="pain-body">' +
+        '<span class="pain-name">'+p.topic_label+'</span>' +
+        '<span class="pain-detail">'+p.need_count+' needs &middot; '+p.negPct+'% negative &middot; '+featuresStr+'</span>' +
+      '</div>' +
+      '<span class="pain-value">'+p.pain+'</span>' +
+    '</li>';
+  }).join('');
+
+  // Trend (top 5 clusters) — uses real monthly data from API
+  var trendClusters = topClusters.slice(0,5);
+  // Distinct colors for 5 lines (colorblind-friendly)
+  var trendColors = ['#d9563e','#4a7ba8','#5a6e42','#c06a4d','#8b7355'];
+  var trendNames = trendClusters.map(function(c, i) {
+    return (c.topic_label||'').substring(0,30);
+  });
+  var trendIsReal = trendClusters.some(function(c) { return c.trend && c.trend.length > 0; });
+  var hasRealMonths = trendClusters[0] && trendClusters[0].trend_months && trendClusters[0].trend_months.length === 6;
+  var mths = hasRealMonths ? trendClusters[0].trend_months : ['Nov','Dec','Jan','Feb','Mar','Apr'];
+
+  var trendHasData = false;
+  safePlot('chartTrend', trendClusters.map(function(c, i) {
+    var hasReal = c.trend && c.trend.length === mths.length;
+    var yvals;
+    if (hasReal) {
+      trendHasData = true;
+      yvals = c.trend;
+    } else {
+      var base = Math.max(5, Math.round(c.need_count/20));
+      yvals = mths.map(function(m,j){ return base + (j-2)*Math.round(base*0.08); });
+    }
+    return {
+      type: 'scatter', mode: 'lines+markers',
+      name: trendNames[i] || ('Cluster ' + c.id),
+      line: { width: 2.5, dash: hasReal ? 'solid' : 'dot', color: trendColors[i] },
+      marker: { size: 5, color: trendColors[i] },
+      x: mths, y: yvals
+    };
+  }), {
+    xaxis: { type: 'category', showline: true, ticks: 'outside', showticklabels: true, linecolor: '#b0aea5' },
+    yaxis: { showline: true, ticks: 'outside', showticklabels: true, linecolor: '#b0aea5' },
+    margin: { l: 50, r: 20, t: 20, b: 85 },
+    legend: { orientation: 'h', y: -0.25, x: 0.5, xanchor: 'center', font: { family: 'Poppins', size: 9 } }
+  });
+
+  // Trend annotation: explain each colored line and data status
+  var trendAnnoParts = [];
+  for (var ti = 0; ti < trendClusters.length; ti++) {
+    var c = trendClusters[ti];
+    var realLabel = c.trend && c.trend.length === mths.length ? '' : (STATE.lang==='zh'?' [估算]':' [est.]');
+    trendAnnoParts.push('<span style="color:'+trendColors[ti]+';font-weight:600;">● '+(c.topic_label||'').substring(0,28)+realLabel+'</span>');
+  }
+  var trendStatusLine = trendIsReal
+    ? (STATE.lang==='zh' ? '✓ 以下数据来自真实发帖日期聚合（最近6个月）' : '✓ Data aggregated from real post dates (last 6 months)')
+    : (STATE.lang==='zh' ? '⚠ 无真实趋势数据，以下曲线由需求总数估算' : '⚠ No real trend data — lines estimated from total need count');
+  var trendAnnoFull = trendAnnoParts.join(' &nbsp;|&nbsp; ') + '<br>' + trendStatusLine;
+  if ($('trendAnnotation')) $('trendAnnotation').innerHTML = trendAnnoFull;
+
+  // Update labels
+  $('heatmapTitle').textContent = STATE.lang==='zh' ? '用户需求主题 x 情感' : 'User Needs by Theme';
+  $('brandMatrixTitle').innerHTML = (STATE.lang==='zh' ? '车型 x 需求主题矩阵' : 'Model x Need Matrix') + ' <span class="mock-badge" title="'+t('brandMatrixTip')+'">'+t('sampleBadge')+'</span>';
+  $('painTitle').textContent = STATE.lang==='zh' ? '用户痛点 Top 10' : 'Top User Pain Points';
+  // Trend title: remove mock badge, data is real
+  $('trendTitle').textContent = STATE.lang==='zh' ? '需求趋势 (6个月)' : 'Need Trend (6 months)';
+
+  // Update help tooltips
+  if ($('tipHeatmap')) $('tipHeatmap').innerHTML = helpText('heatmap');
+  if ($('tipBrand')) $('tipBrand').innerHTML = helpText('brandMatrix');
+  if ($('tipPain')) $('tipPain').innerHTML = helpText('pain');
+  if ($('tipTrend')) $('tipTrend').innerHTML = helpText('trend');
+
+  // Tag Panoramic Bar
+  renderTagBar(token);
+}
+
+// ============================================================
+// TAG PANORAMIC BAR (Phase 3.1)
+// ============================================================
+async function renderTagBar(token) {
+  var overview = await DataAdapter.getOverview(STATE.market);
+  if (token !== STATE._renderToken) return;
+  var tags = (overview && overview.tags) ? overview.tags : [];
+  var container = document.getElementById('tagPanorama');
+  if (!container) return;
+  var totalAll = tags.reduce(function(s,t){ return s+t.positive+t.negative+t.neutral+t.mixed; }, 0) || 1;
+  var html = '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;">';
+  tags.forEach(function(tg) {
+    var total = tg.positive+tg.negative+tg.neutral+tg.mixed;
+    var negPct = Math.round(tg.negative/total*100);
+    var widthPct = Math.max(8, Math.round(total/totalAll*100*3));
+    var color = negPct > 50 ? 'var(--clay)' : negPct > 30 ? '#c89060' : 'var(--moss)';
+    var label = tagLabel(tg.tag);
+    html += '<div class="tag-bar-item" style="background:'+color+'15;color:var(--ink);min-width:'+widthPct+'px;" title="'+label+': '+total+' posts, '+negPct+'% negative" onclick="navigate(\'quotebank\',{tag:\''+tg.tag+'\'})">';
+    html += '<span style="font-weight:600;">'+label+'</span><span style="opacity:.7;margin-left:4px;">'+fmtK(total)+'</span>';
+    html += '</div>';
+  });
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+// ============================================================
+// PAGE 2: BATTLECARD
+// ============================================================
+async function renderBattlecard(token) {
+  renderSkeleton('battleTable', 5);
+  renderSkeleton('chartConfigValue', 3);
+  renderSkeleton('opportunityList', 3);
+  var vl = await DataAdapter.getVehicles(STATE.market);
+  STATE._vehicles = vl;
+  if (token !== STATE._renderToken) return;
+  const segs = STATE.market==='au'
+    ? [{label:'$40–50K',min:40000,max:50000},{label:'$50–60K',min:50000,max:60000},{label:'$60–70K',min:60000,max:70000},{label:'$70–80K',min:70000,max:80000},{label:'$80K+',min:80000,max:999999}]
+    : [{label:'฿0.8–1.0M',min:800000,max:1000000},{label:'฿1.0–1.2M',min:1000000,max:1200000},{label:'฿1.2M+',min:1200000,max:9999999}];
+
+  if (STATE.priceSegs.length===0) STATE.priceSegs=[2];
+  if (STATE._brandsInit !== true && STATE.selectedBrands.length===0) { STATE.selectedBrands = vl.slice(0,5).map(v => v.canonical); STATE._brandsInit = true; }
+
+  $('priceSegs').innerHTML = segs.map((s,i) =>
+    `<button style="font-family:var(--sans);font-size:11px;padding:5px 12px;border:1px solid var(--stone);border-radius:3px;cursor:pointer;background:${STATE.priceSegs.includes(i)?'var(--ink)':'#fff'};color:${STATE.priceSegs.includes(i)?'var(--paper)':'var(--ink)'}" onclick="togglePriceSeg(${i})">${s.label}</button>`
+  ).join('');
+
+  var allSelected = vl.every(v => STATE.selectedBrands.includes(v.canonical));
+  var btnStyle = 'font-family:var(--sans);font-size:10px;padding:3px 8px;border:1px solid var(--stone);border-radius:3px;cursor:pointer;background:#fff;color:var(--ink);margin-right:4px;';
+  $('brandChecks').innerHTML =
+    `<button style="${btnStyle}" onclick="selectAllBrands()">${STATE.lang==='zh'?'全选':'All'}</button>` +
+    `<button style="${btnStyle}" onclick="clearAllBrands()">${STATE.lang==='zh'?'清空':'Clear'}</button>` +
+    vl.map(v =>
+      `<label style="font-family:var(--sans);font-size:11px;cursor:pointer;white-space:nowrap;"><input type="checkbox" style="margin-right:3px;" ${STATE.selectedBrands.includes(v.canonical)?'checked':''} onchange="toggleBrand('${v.canonical}')">${v.display}</label>`
+    ).join('');
+  $('brandsLabel').textContent = STATE.lang==='zh'?'车型:':'Brands:';
+
+  const selSegs = STATE.priceSegs.map(i => segs[i]);
+  const selVariants = [];
+  for (const v of vl) {
+    if (!STATE.selectedBrands.includes(v.canonical)) continue;
+    for (const vr of v.variants) {
+      for (const seg of selSegs) { if (vr.price>=seg.min&&vr.price<seg.max) { selVariants.push({...vr,brand:v.brand,canonical:v.canonical,display:v.display}); break; } }
+    }
+  }
+
+  // Feature rows are driven by the REAL vehicle specs (has/miss), NOT by cluster pain.
+  // (affected_feature only 1.7% maps to standard feature keys, so feature-level pain is degraded to C-9.)
+  const featSet = {};
+  selVariants.forEach(sv => {
+    (sv.has||[]).forEach(f => { featSet[f] = featSet[f] || {miss:0}; });
+    (sv.miss||[]).forEach(f => { featSet[f] = featSet[f] || {miss:0}; featSet[f].miss++; });
+  });
+  // Show features that are at least one variant's miss first (opportunities/differentiators), capped.
+  const topFeatures = Object.keys(featSet).sort((a,b) => featSet[b].miss - featSet[a].miss).slice(0,16);
+
+  if (selVariants.length === 0) {
+    $('battleTable').innerHTML = `<p style="color:var(--stone);font-style:italic;padding:24px;text-align:center;">${STATE.lang==='zh'?'请至少选择一个车型或价位段。':'Please select at least one brand and price segment.'}</p>`;
+    $('battleInsight').innerHTML = '';
+    return;
+  }
+
+  let html = '<table class="config-table"><thead><tr><th></th>';
+  for (const sv of selVariants) html += `<th>${sv.display}<br><span style="font-weight:400;font-size:10px;color:var(--stone);">${sv.name} &middot; ${fmtPrice(sv.price)}</span></th>`;
+  html += '</tr></thead><tbody>';
+
+  for (const feat of topFeatures) {
+    const allHave = selVariants.every(sv => sv.has.includes(feat));
+    const allMiss = selVariants.every(sv => sv.miss.includes(feat));
+    const rowClass = allMiss ? 'row-opp' : allHave ? 'row-base' : 'row-diff';
+    html += `<tr class="${rowClass}"><td onclick="openDrawer('feature','${feat}')">${featName(feat)||feat}</td>`;
+    for (const sv of selVariants) {
+      const has = sv.has.includes(feat); const mis = sv.miss.includes(feat);
+      html += `<td class="${has?'has':mis?'no':'opt'}">${has?'✓':mis?'✗':'○'}</td>`;
+    }
+    html += '</tr>';
+  }
+  html += '</tbody></table>';
+  html += `<div style="display:flex;gap:16px;margin-top:8px;font-size:10px;color:var(--stone-text);font-family:var(--sans);">
+    <span><span style="display:inline-block;width:10px;height:10px;border-left:3px solid var(--clay);vertical-align:middle;margin-right:4px;"></span>${STATE.lang==='zh'?'机会窗口 (全品牌缺失)':'Opportunity (all miss)'}</span>
+    <span><span style="display:inline-block;width:10px;height:10px;border-left:3px solid var(--moss);vertical-align:middle;margin-right:4px;"></span>${STATE.lang==='zh'?'入场门槛 (全品牌标配)':'Baseline (all have)'}</span>
+    <span><span style="display:inline-block;width:10px;height:10px;border-left:3px solid var(--warm-stone);vertical-align:middle;margin-right:4px;"></span>${STATE.lang==='zh'?'差异化点 (部分有)':'Differentiator (partial)'}</span>
+    <span style="margin-left:8px;">${STATE.lang==='zh'?'数字 = 用户痛点分数 (来自需求聚类)':'Number = user pain score (from need clusters)'}</span>
+  </div>`;
+  $('battleTable').innerHTML = html;
+
+  // Highlight
+  if (STATE.highlightFeature) {
+    const hf = STATE.highlightFeature; STATE.highlightFeature = null;
+    setTimeout(() => {
+      const rows = $('battleTable').querySelectorAll('tr');
+      rows.forEach(r => {
+        const td = r.querySelector('td:first-child');
+        if (td && td.textContent.includes(featName(hf)||hf)) {
+          r.classList.add('hl-flash');
+          setTimeout(() => r.classList.remove('hl-flash'), 3000);
+        }
+      });
+    }, 200);
+  }
+
+  // Insight
+  const oppFeatures = topFeatures.filter(f => selVariants.every(sv => sv.miss.includes(f)));
+  if (oppFeatures.length > 0) {
+    $('battleInsight').innerHTML = (STATE.lang==='zh'
+      ? `<strong>机会窗口：</strong>${oppFeatures.map(f=>featName(f)||f).join('、')} — 所选 ${selVariants.length} 个版本全部缺失。差异化竞争潜力大。`
+      : `<strong>Opportunity:</strong> ${oppFeatures.map(f=>featName(f)||f).join(', ')} — all ${selVariants.length} variants miss these. Strong differentiation potential.`);
+  } else {
+    $('battleInsight').innerHTML = STATE.lang==='zh' ? '当前价位段未发现明显机会窗口。' : 'No clear opportunity window in this price range.';
+  }
+
+  // Config value scatter
+  const scatters = [];
+  const cols = { Tesla:'#141413', Zeekr:'#d97757', Hyundai:'#6a9bcc', BYD:'#788c5d', Kia:'#b0aea5', BMW:'#6a9bcc' };
+  const uniqBrands = [...new Set(selVariants.map(v => v.brand))];
+  for (const b of uniqBrands) {
+    const pts = selVariants.filter(v => v.brand===b);
+    scatters.push({
+      type: 'scatter', mode: 'markers+text', name: b,
+      x: pts.map(p => p.price), y: pts.map(p => topFeatures.filter(f => p.has.includes(f)).length),
+      text: pts.map(p => p.name), textposition: 'top center',
+      textfont: { size: 9, family: 'Poppins' },
+      marker: { size: 13, color: cols[b]||'#b0aea5', line: { width: 1, color: '#faf9f5' } }
+    });
+  }
+  safePlot('chartConfigValue', scatters, {
+    xaxis: { title: STATE.market==='au'?'Price (AUD)':'Price (THB)', tickprefix: STATE.market==='au'?'$':'' },
+    yaxis: { title: STATE.lang==='zh'?'高关注配置覆盖数':'Key Features' },
+    legend: { orientation: 'h', y: 1.15 }
+  });
+
+  // Opportunity list (from real pain points)
+  var realPains = await DataAdapter.getPainPoints(STATE.market);
+  if (token !== STATE._renderToken) return;
+  const opps = (realPains || []).filter(function(p) { return p.pain > 30; }).slice(0,5);
+  $('opportunityList').innerHTML = opps.map((p,i) =>
+    `<li onclick="STATE.highlightFeature='${(p.top_features||[])[0]||''}';renderBattlecard()" title="Click to highlight" tabindex="0" role="button" onkeydown="if(event.key==='Enter')this.click()">
+      <span class="pain-rank top">${String(i+1).padStart(2,'0')}</span>
+      <div class="pain-body">
+        <span class="pain-name">${p.topic_label}</span>
+        <span class="pain-detail">Pain ${p.pain} &middot; ${(p.top_features||[]).map(f=>featName(f)||f).join(', ')}</span>
+      </div>
+    </li>`
+  ).join('');
+
+  // Update help tooltip
+  if ($('tipBattle')) $('tipBattle').innerHTML = helpText('battlecard');
+  // Rename Config Value Map -> "Feature Richness vs List Price" (was名实不符 with 价格-功能置换 #E)
+  if ($('configValueTitle')) $('configValueTitle').innerHTML = t('valueMapTitle') + ' <span class="mock-badge" title="'+t('valueMapTip')+'">'+t('sampleBadge')+'</span>';
+  // Battlecard title carries a theme-level pain note (feature-level pain degraded to C-9)
+  if ($('battleTitle')) $('battleTitle').innerHTML = (STATE.lang==='zh'?'竞品对战台':'Competitive Battlecard') + ' <span class="mock-badge" title="'+t('themeLevelTip')+'">'+t('themeLevel')+'</span>';
+}
+
+function togglePriceSeg(i) { const idx=STATE.priceSegs.indexOf(i); if(idx>=0)STATE.priceSegs.splice(idx,1); else STATE.priceSegs.push(i); navigate(STATE.page); }
+function toggleBrand(c) { const idx=STATE.selectedBrands.indexOf(c); if(idx>=0)STATE.selectedBrands.splice(idx,1); else STATE.selectedBrands.push(c); navigate(STATE.page); }
+function selectAllBrands() { STATE.selectedBrands = (STATE._vehicles||vlist()).map(v=>v.canonical); navigate(STATE.page); }
+function clearAllBrands() { STATE.selectedBrands = []; navigate(STATE.page); }
+
+// ============================================================
+// PAGE 3: MARKET LENS
+// ============================================================
+async function renderMarketLens(token) {
+  renderSkeleton('conditionGrid', 2);
+  renderSkeleton('serviceGrid', 1);
+  var cls = await DataAdapter.getClusters(STATE.market);
+  if (token !== STATE._renderToken) return;
+  STATE._marketClusters = cls;  // Store for drawer functions
+
+  var mkt = STATE.market;
+  $('lensTitle').textContent = mkt==='au'
+    ? (STATE.lang==='zh'?'澳洲市场洞察':'Australian Market Insights')
+    : (STATE.lang==='zh'?'泰国市场洞察':'Thai Market Insights');
+  $('lensSubtitle').textContent = STATE.lang==='zh'
+    ? '独特条件催生独特用户需求。点击卡片深入探索。'
+    : 'Unique conditions create unique user needs. Click to explore.';
+  $('lensAreaATitle').textContent = STATE.lang==='zh'?'驾驶条件':'DRIVING CONDITIONS';
+  $('lensAreaBTitle').textContent = STATE.lang==='zh'?'购车与售后':'PURCHASE & SERVICE';
+  if ($('tipMarket')) $('tipMarket').innerHTML = helpText('marketInsights');
+
+  // Area A: Driving Conditions (from CONDITION_CLUSTER map)
+  var condMap = CONDITION_CLUSTER[mkt] || {};
+  var condKeys = Object.keys(condMap);
+  $('conditionGrid').innerHTML = condKeys.map(function(key) {
+    var c = condMap[key];
+    var relatedCls = clustersBySlugs(c.slugs, cls);
+    var totalCount = relatedCls.reduce(function(sum,x) { return sum + x.need_count; }, 0);
+    return '<div class="cond-card'+(STATE.selectedCondition===key?' active':'')+'" onclick="selectCondition(\''+key+'\')">' +
+      '<div class="cond-icon">'+c.icon+'</div>' +
+      '<div class="cond-name">'+(STATE.lang==='zh'?c.label_zh:c.label_en)+'</div>' +
+      '<div class="cond-count">'+fmtK(totalCount)+' '+(STATE.lang==='zh'?'帖':'posts')+'</div>' +
+    '</div>';
+  }).join('');
+
+  if (STATE.selectedCondition) showConditionDetail(STATE.selectedCondition);
+  else $('conditionDetail').style.display = 'none';
+
+  // Area B: Purchase & Service
+  renderServiceGrid(cls, mkt);
+}
+
+function renderServiceGrid(cls, mkt) {
+  var svcMap = SERVICE_CONDITIONS[mkt] || {};
+  var svcKeys = Object.keys(svcMap);
+  $('serviceGrid').innerHTML = svcKeys.map(function(key) {
+    var s = svcMap[key];
+    var relatedCls = clustersBySlugs(s.slugs, cls);
+    var totalCount = relatedCls.reduce(function(sum,x) { return sum + x.need_count; }, 0);
+    return '<div class="cond-card" onclick="showServiceDetail(\''+key+'\')">' +
+      '<div class="cond-icon">'+s.icon+'</div>' +
+      '<div class="cond-name">'+(STATE.lang==='zh'?s.label_zh:s.label_en)+'</div>' +
+      '<div class="cond-count">'+fmtK(totalCount)+' '+(STATE.lang==='zh'?'帖':'posts')+'</div>' +
+    '</div>';
+  }).join('');
+}
+
+function showServiceDetail(svcId) {
+  $('serviceDetail').style.display = 'block';
+  var mkt = STATE.market;
+  var svcMap = SERVICE_CONDITIONS[mkt] || {};
+  var svc = svcMap[svcId];
+  if (!svc) return;
+
+  var cls = STATE._marketClusters || [];
+  var relatedClusters = clustersBySlugs(svc.slugs, cls);
+
+  $('serviceDetailTitle').textContent = STATE.lang==='zh'?svc.label_zh:svc.label_en;
+  var desc = STATE.lang==='zh'?svc.desc_zh:svc.desc_en;
+
+  var html = '<p style="font-size:13px;color:var(--stone-text);margin-bottom:16px;line-height:1.6;">'+desc+'</p>';
+  if (relatedClusters.length > 0) {
+    html += '<h5 class="section-title">'+(STATE.lang==='zh'?'相关需求主题':'Related Need Clusters')+'</h5>';
+    relatedClusters.forEach(function(c) {
+      var totalSent = c.sentiment.positive + c.sentiment.negative + c.sentiment.neutral + c.sentiment.mixed;
+      var negPct = Math.round(c.sentiment.negative/totalSent*100);
+      html += '<div class="cluster-card" onclick="openDrawer(\'cluster\','+c.id+')" style="border-left-color:'+(negPct>50?'var(--clay)':'var(--moss)')+'">' +
+        '<div class="cluster-name">'+c.topic_label+'</div>' +
+        '<div class="cluster-meta"><span>'+c.need_count+' '+(STATE.lang==='zh'?'需求':'needs')+'</span><span>'+negPct+'% '+(STATE.lang==='zh'?'负面':'negative')+'</span></div>' +
+      '</div>';
+    });
+  } else {
+    html += '<p style="color:var(--stone);font-style:italic;">'+(STATE.lang==='zh'?'数据收集中...':'Data pending...')+'</p>';
+  }
+  $('serviceContent').innerHTML = html;
+}
+
+function selectCondition(id) {
+  STATE.selectedCondition = STATE.selectedCondition===id ? null : id;
+  navigate(STATE.page);
+}
+
+function showConditionDetail(condId) {
+  $('conditionDetail').style.display = 'block';
+  var mkt = STATE.market;
+  var condMap = CONDITION_CLUSTER[mkt] || {};
+  var cond = condMap[condId];
+  if (!cond) return;
+
+  // Find related clusters by stable slug (cluster id is volatile across re-clustering)
+  var relatedClusters = clustersBySlugs(cond.slugs, STATE._marketClusters);
+
+  if (relatedClusters.length > 0) {
+    var sorted = [...relatedClusters].sort(function(a,b) { return b.need_count - a.need_count; });
+    var maxCount = sorted[0].need_count;
+    var barColors = ['var(--clay)','var(--sky)','var(--moss)','var(--stone)'];
+    var needsLbl = STATE.lang==='zh' ? '需求' : 'needs';
+    var html = '<div class="cond-bar-list">';
+    sorted.forEach(function(c, i) {
+      var pct = Math.round(c.need_count / maxCount * 100);
+      var color = barColors[i % barColors.length];
+      var label = c.topic_label.length > 55 ? c.topic_label.substring(0,53)+'...' : c.topic_label;
+      html += '<div class="cond-bar-row">' +
+        '<span class="cond-bar-label">' + label + '</span>' +
+        '<div class="cond-bar-track"><div class="cond-bar-fill" style="width:' + pct + '%;background:' + color + ';"></div></div>' +
+        '<span class="cond-bar-value">' + c.need_count + ' ' + needsLbl + '</span>' +
+      '</div>';
+    });
+    html += '</div>';
+    $('chartCondFeatures').innerHTML = html;
+  }
+
+  // Related quotes (async load from API)
+  if (relatedClusters.length > 0) {
+    var clusterIds = relatedClusters.map(function(c) { return c.id; });
+    loadDrawerQuotes('condQuotes', { market: mkt, clusterIds: clusterIds }, 3);
+  } else {
+    $('condQuotes').innerHTML = '<p style="color:var(--stone);font-style:italic;">'+(STATE.lang==='zh'?'暂无相关引用':'No related quotes yet.')+'</p>';
+  }
+
+  // Add "view more quotes" button if there are related clusters
+  var viewMoreBtn = '';
+  if (relatedClusters.length > 0) {
+    var clusterId = relatedClusters[0].id;
+    var btnLabel = STATE.lang==='zh' ? '查看更多相关引用 →' : 'View more quotes →';
+    viewMoreBtn = '<button class="btn btn-secondary" style="margin-top:12px;font-size:11px;padding:6px 14px;" onclick="closeDrawer();navigate(\'quotebank\',{cluster:\''+clusterId+'\'})">'+btnLabel+'</button>';
+  }
+  $('condQuotes').innerHTML += viewMoreBtn;
+
+  $('condQuotesTitle').textContent = STATE.lang==='zh'?'相关引用':'Related Quotes';
+  $('condInsight').innerHTML = '<strong>'+(STATE.lang==='zh'?'产品建议':'Product Recommendation')+':</strong> ' + (relatedClusters.length > 0 ? relatedClusters[0].description : (STATE.lang==='zh'?'数据收集中...':'Data pending...'));
+}
+
+// ============================================================
+// PAGE 4: QUOTE BANK (Cluster filter primary)
+// ============================================================
+async function renderQuoteBank(token) {
+  renderSkeleton('quoteList', 5);
+  var cl = await DataAdapter.getClusters(STATE.market);
+  if (token !== STATE._renderToken) return;
+  STATE._allClusters = cl;  // Cache for label lookups
+
+  // Populate cluster filter (counts from cluster need_count)
+  $('qbCluster').innerHTML = '<option value="">'+(STATE.lang==='zh'?'全部聚类':'All Clusters')+'</option>' + cl.map(function(c) {
+    return '<option value="'+c.id+'">'+c.topic_label+' ('+c.need_count+')</option>';
+  }).join('');
+
+  // Populate tag filter — use overview tag totals for counts
+  var ov = await DataAdapter.getOverview(STATE.market);
+  if (token !== STATE._renderToken) return;
+  var allTags = (ov && ov.tags) ? ov.tags.map(function(tg) { return tg.tag; }) : [];
+  $('qbTag').innerHTML = '<option value="">'+(STATE.lang==='zh'?'全部标签':'All Tags')+'</option>' + allTags.map(function(tg) {
+    var tgo = (ov.tags||[]).find(function(t){return t.tag===tg;}) || {};
+    var cnt = (tgo.positive||0)+(tgo.negative||0)+(tgo.neutral||0)+(tgo.mixed||0);
+    return '<option value="'+tg+'">'+(tagLabel(tg)||tg)+' ('+cnt+')</option>';
+  }).join('');
+
+  // Populate brand filter — from overview top_brands
+  var brands = (ov && ov.top_brands) ? ov.top_brands.map(function(b){return b.model;}) : [];
+  $('qbBrand').innerHTML = '<option value="">'+(STATE.lang==='zh'?'全部品牌':'All Brands')+'</option>' + brands.map(function(b) {
+    return '<option value="'+b+'">'+b.replace(/_/g,' ');
+  }).join('');
+
+  // Sentiment dropdown
+  var sentOpts = STATE.lang==='zh'
+    ? '<option value="">全部</option><option value="positive">正面</option><option value="negative">负面</option><option value="mixed">混合</option>'
+    : '<option value="">All</option><option value="positive">Positive</option><option value="negative">Negative</option><option value="mixed">Mixed</option>';
+  $('qbSentiment').innerHTML = sentOpts;
+
+  // Source filter
+  var platOpts = (STATE.market==='au')
+    ? '<option value="">'+(STATE.lang==='zh'?'全部来源':'All Sources')+'</option><option value="Whirlpool">Whirlpool</option><option value="Reddit">Reddit</option><option value="ProductReview">ProductReview</option>'
+    : '<option value="">'+(STATE.lang==='zh'?'全部来源':'All Sources')+'</option><option value="LINE">LINE</option><option value="Pantip">Pantip</option><option value="YouTube">YouTube</option><option value="Facebook">Facebook</option>';
+  $('qbSource').innerHTML = platOpts;
+
+  // Apply pending filters from navigate()
+  if (STATE.pendingQuoteFilters) {
+    var pf = STATE.pendingQuoteFilters;
+    if (pf.cluster) $('qbCluster').value = pf.cluster;
+    if (pf.tag) $('qbTag').value = pf.tag;
+    if (pf.brand) $('qbBrand').value = pf.brand;
+    if (pf.sentiment) $('qbSentiment').value = pf.sentiment;
+    if (pf.source) $('qbSource').value = pf.source;
+    STATE.pendingQuoteFilters = null;
+  }
+
+  // Update page title + report labels
+  $('qbTitle').textContent = STATE.lang==='zh'?'引用库':'Quote Bank';
+  if ($('tipQuote')) $('tipQuote').innerHTML = helpText('quoteBank');
+
+  var labels = STATE.lang==='zh'
+    ? ['1. 用户说','2. 这意味着','3. 竞品怎么做','4. 建议配置']
+    : ['1. What Users Say','2. What This Means','3. What Competitors Do','4. Recommendation'];
+  var placeholders = STATE.lang==='zh'
+    ? ['收集的引用将显示在这里...','你的分析...','竞品基准...','研发建议...']
+    : ['Collected quotes appear here...','Your analysis...','Competitive benchmark...','R&D input...'];
+  if ($('fwLabel1')) $('fwLabel1').textContent = labels[0];
+  if ($('fwLabel2')) $('fwLabel2').textContent = labels[1];
+  if ($('fwLabel3')) $('fwLabel3').textContent = labels[2];
+  if ($('fwLabel4')) $('fwLabel4').textContent = labels[3];
+  if ($('fwUsersay')) $('fwUsersay').placeholder = placeholders[0];
+  if ($('fwMeaning')) $('fwMeaning').placeholder = placeholders[1];
+  if ($('fwCompetitor')) $('fwCompetitor').placeholder = placeholders[2];
+  if ($('fwReco')) $('fwReco').placeholder = placeholders[3];
+
+  await renderQuotes();
+  renderSavedQuotes();
+}
+
+async function renderQuotes() {
+  // Show loading
+  $('quoteList').innerHTML = '<p style="color:var(--stone);font-style:italic;padding:24px;text-align:center;">'+(STATE.lang==='zh'?'加载中...':'Loading...')+'</p>';
+
+  var clusterVal = $('qbCluster').value, tagVal = $('qbTag').value,
+      brandVal = $('qbBrand').value, sentVal = $('qbSentiment').value,
+      srcVal = $('qbSource').value, searchVal = ($('qbSearch').value||'').toLowerCase();
+
+  // Build filters for DataAdapter
+  var filters = { market: STATE.market };
+  if (clusterVal) filters.clusterIds = [parseInt(clusterVal)];
+  if (tagVal) filters.tag = tagVal;
+  if (brandVal) filters.brand = brandVal;
+  if (sentVal) filters.sentiment = sentVal;
+  if (srcVal) filters.source = srcVal;
+  if (searchVal) filters.search = searchVal;
+
+  var qs = await DataAdapter.getQuotes(filters);
+  STATE._currentQuotes = {};
+  qs.forEach(function(q) { STATE._currentQuotes[q.id] = q; });
+
+  var cl = STATE._allClusters || [];
+  var signalLabel = STATE.lang==='zh'?'信号':'Signal';
+
+  // Client-side search filter (API doesn't support FTS for quotes in all filter combos)
+  if (searchVal) {
+    qs = qs.filter(function(q) { return (q.text||'').toLowerCase().indexOf(searchVal) >= 0; });
+  }
+
+  $('quoteList').innerHTML = qs.length > 0 ? qs.map(function(q) {
+    var saved = STATE.savedQuotes.some(function(s) { return s.id === q.id; });
+    var clusterLabels = (q.cluster_ids||[]).map(function(cid) {
+      var c = cl.find(function(x) { return x.id === cid; });
+      return c ? '<span style="font-size:10px;padding:2px 5px;background:var(--clay-light);border-radius:2px;">'+c.topic_label.substring(0,25)+'</span>' : '';
+    }).join(' ');
+    // Search highlight
+    var displayText = q.text || '';
+    if (searchVal) {
+      var re = new RegExp('('+searchVal.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
+      displayText = displayText.replace(re, '<mark>$1</mark>');
+    }
+    var signalDisplay = (q.signal_score||0) <= 1 ? Math.round((q.signal_score||0)*100)+'%' : q.signal_score;
+    var platform = q.source_platform || '';
+    return '<div class="quote-card">' +
+      '<button class="save-btn'+(saved?' saved':'')+'" onclick="toggleSave('+q.id+')">'+(saved?(STATE.lang==='zh'?'★ 已收藏':'★ Saved'):(STATE.lang==='zh'?'☆ 收藏':'☆ Save'))+'</button>' +
+      '<div class="quote-text">'+displayText+'</div>' +
+      '<div class="quote-meta">' +
+        '<span class="source-tag forum">'+platform+'</span>' +
+        '<span>'+platform+'</span><span>'+(q.date||'')+'</span><span>'+signalLabel+' '+signalDisplay+'</span>' +
+        '<span style="color:var(--clay);">'+(q.sentiment||'neutral')+'</span>' +
+        '<span>'+((q.tags||[]).map(function(t){return tagLabel(t)||t;}).join(' · '))+'</span>' +
+      '</div>' +
+      '<div style="margin-top:6px;">'+clusterLabels+'</div>' +
+    '</div>';
+  }).join('') : '<p style="color:var(--stone);font-style:italic;padding:24px;text-align:center;">'+(STATE.lang==='zh'?'没有匹配的引用，请调整筛选条件。':'No quotes match. Adjust filters.')+'</p>';
+}
+
+function toggleSave(qid) {
+  var q = STATE._currentQuotes && STATE._currentQuotes[qid];
+  if (!q) return;
+  var existingIdx = STATE.savedQuotes.findIndex(function(s) { return s.id === qid; });
+  if (existingIdx >= 0) {
+    STATE.savedQuotes.splice(existingIdx, 1);
+    // Remove from textarea
+    var line = '"'+q.text+'" — '+(q.source_platform||'')+', '+(q.date||'');
+    $('fwUsersay').value = $('fwUsersay').value.replace(line, '').replace(/^\n+/,'').replace(/\n\n+/g,'\n');
+  } else {
+    STATE.savedQuotes.push({ id: q.id, text: q.text, source_platform: q.source_platform, date: q.date, market: STATE.market });
+    // Append to textarea
+    var line = '"'+q.text+'" — '+(q.source_platform||'')+', '+(q.date||'');
+    var cur = $('fwUsersay').value;
+    $('fwUsersay').value = cur + (cur ? '\n' : '') + line;
+  }
+  renderQuotes();
+  renderSavedQuotes();
+}
+
+function renderSavedQuotes() {
+  var items = STATE.savedQuotes || [];
+  if (items.length===0) { $('savedQuotes').innerHTML = STATE.lang==='zh'?'<span>点击 ☆ 收集引用到此处</span>':'<span>Click ☆ on quotes to collect them here</span>'; return; }
+  $('savedQuotes').innerHTML = items.map(function(q) {
+    return '<span title="'+(q.text||'').substring(0,80)+'..." onclick="copyToFramework(\''+(q.text||'').replace(/'/g,"\\'")+'\')">"'+(q.text||'').substring(0,60)+'..."</span>';
+  }).join('');
+  $('fwUsersay').value = items.map(function(q) { return '"'+q.text+'" — '+(q.source_platform||'')+', '+(q.date||''); }).join('\n');
+}
+
+function copyToFramework(t) { const c = $('fwUsersay').value; $('fwUsersay').value = c+(c?'\n':'')+'"'+t+'"'; }
+
+async function clearAllFilters() {
+  $('qbCluster').value = '';
+  $('qbTag').value = '';
+  $('qbBrand').value = '';
+  $('qbSentiment').value = '';
+  $('qbSource').value = '';
+  $('qbSearch').value = '';
+  await renderQuotes();
+}
+
+function generateReportMd() {
+  return '# Product Configuration Analysis\n\n## What Users Say\n'+($('fwUsersay').value||'(To be filled)')+'\n\n## What This Means\n'+($('fwMeaning').value||'(To be filled)')+'\n\n## What Competitors Do\n'+($('fwCompetitor').value||'(To be filled)')+'\n\n## Configuration Recommendation\n'+($('fwReco').value||'(To be filled)')+'\n';
+}
+
+function exportReport() {
+  var md = generateReportMd();
+  $('exportPreview').textContent = md;
+  $('exportModalTitle').textContent = STATE.lang==='zh' ? '导出预览' : 'Export Preview';
+  $('exportDownloadBtn').textContent = STATE.lang==='zh' ? '下载' : 'Download';
+  var allEmpty = ['fwUsersay','fwMeaning','fwCompetitor','fwReco'].every(function(id){return !document.getElementById(id).value.trim();});
+  $('exportDownloadBtn').disabled = allEmpty;
+  $('exportDownloadBtn').style.opacity = allEmpty ? '.4' : '1';
+  $('exportModal').classList.add('open');
+}
+
+function downloadReport() {
+  var md = generateReportMd();
+  var blob = new Blob([md],{type:'text/markdown'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'analysis_report.md'; a.click();
+  closeExportModal();
+}
+
+function closeExportModal() { $('exportModal').classList.remove('open'); }
+
+async function clearReport() {
+  ['fwUsersay','fwMeaning','fwCompetitor','fwReco'].forEach(function(id){ $(id).value=''; });
+  STATE.savedQuotes = [];
+  await renderQuotes();
+  renderSavedQuotes();
+}
+
+// ============================================================
+// DRAWERS
+// ============================================================
+function openDrawer(type, id) {
+  let html = ''; const cl = clusters();
+  var _drawerCluster = null;  // Function-scoped for async quote loading
+
+  if (type==='market_overview') {
+    const dt = d();
+    const topClusters = [...cl].sort((a,b)=>b.need_count-a.need_count).slice(0,3);
+    html += `<h3>${STATE.market==='au'?t('marketLensAU'):t('marketLensTH')}</h3>`;
+    html += `<div class="kpi-row" style="grid-template-columns:1fr 1fr 1fr;">`;
+    html += `<div class="kpi-card"><div class="kpi-num">${fmtK(dt.total_posts)}</div><div class="kpi-label">${t('totalPosts')}</div></div>`;
+    html += `<div class="kpi-card"><div class="kpi-num">${dt.platforms.length}</div><div class="kpi-label">${STATE.lang==='zh'?'数据平台':'Platforms'}</div></div>`;
+    html += `<div class="kpi-card"><div class="kpi-num">${dt.models_tracked}</div><div class="kpi-label">${t('vehiclesTracked')}</div></div>`;
+    html += `</div>`;
+    html += `<h5 class="section-title" style="margin-top:16px;">${STATE.lang==='zh'?'热门需求 Top 3':'Top 3 Needs'}</h5>`;
+    topClusters.forEach(c => {
+      html += `<div class="cluster-card" onclick="closeDrawer();openDrawer('cluster',${c.id})">
+        <div class="cluster-name">${c.topic_label}<span class="cluster-cat">${tagLabel(c.primary_category)||c.primary_category}</span></div>
+        <div class="cluster-meta"><span>${c.need_count} ${STATE.lang==='zh'?'需求':'needs'}</span></div>
+      </div>`;
+    });
+  }
+
+  else if (type==='cluster') {
+    _drawerCluster = cl.find(x => x.id == id);
+    const c = _drawerCluster;
+    if (!c) { html += '<p>Cluster not found.</p>'; }
+    else {
+      const totalSent = c.sentiment.positive + c.sentiment.negative + c.sentiment.neutral + c.sentiment.mixed;
+      const negPct = Math.round(c.sentiment.negative/totalSent*100);
+      const posPct = Math.round(c.sentiment.positive/totalSent*100);
+      const neuPct = Math.round(c.sentiment.neutral/totalSent*100);
+      html += `<h3>${c.topic_label}</h3>`;
+      html += `<span class="cluster-cat" style="margin-bottom:8px;display:inline-block;">${tagLabel(c.primary_category)||c.primary_category}</span>`;
+      html += `<p class="drawer-desc">${c.description}</p>`;
+
+      html += `<h5 class="section-title">${STATE.lang==='zh'?'情感分布 (帖子态度)':'Sentiment (Post Attitude)'}</h5>`;
+      html += `<div class="sentiment-bar"><div class="seg-neg" style="width:${negPct}%"></div><div class="seg-pos" style="width:${posPct}%"></div><div class="seg-neu" style="width:${neuPct}%"></div><div class="seg-mix" style="width:${100-negPct-posPct-neuPct}%"></div></div>`;
+      html += `<div style="display:flex;gap:16px;font-size:11px;margin-bottom:16px;"><span style="color:var(--clay);">■ ${STATE.lang==='zh'?'负面':'Neg'} ${negPct}%</span><span style="color:var(--moss);">■ ${STATE.lang==='zh'?'正面':'Pos'} ${posPct}%</span><span style="color:var(--stone);">■ ${STATE.lang==='zh'?'中性':'Neu'} ${neuPct}%</span></div>`;
+
+      html += `<p style="font-size:12px;color:var(--stone-text);">${c.importance_avg==='critical'?(STATE.lang==='zh'?'关键需求':'Critical need'):c.importance_avg==='high'?(STATE.lang==='zh'?'高重要度':'High importance'):(STATE.lang==='zh'?'中等重要度':'Medium importance')} &middot; ${c.need_count} ${STATE.lang==='zh'?'条需求':'needs'}</p>`;
+
+      // Satisfaction bar (secondary dimension)
+      if (c.satisfaction) {
+        html += '<h5 class="section-title">'+(STATE.lang==='zh'?'需求满足度':'Need Satisfaction')+'</h5>';
+        html += '<div class="sentiment-bar">';
+        html += '<div style="width:'+c.satisfaction.dissatisfied+'%;background:var(--clay);"></div>';
+        html += '<div style="width:'+c.satisfaction.neutral+'%;background:var(--stone);"></div>';
+        html += '<div style="width:'+c.satisfaction.satisfied+'%;background:var(--moss);"></div>';
+        html += '</div>';
+        html += '<div style="display:flex;gap:16px;font-size:11px;margin-bottom:12px;">';
+        html += '<span style="color:var(--clay);">■ '+(STATE.lang==='zh'?'不满意':'Dissat.')+' '+c.satisfaction.dissatisfied+'%</span>';
+        html += '<span style="color:var(--stone);">■ '+(STATE.lang==='zh'?'中性':'Neutral')+' '+c.satisfaction.neutral+'%</span>';
+        html += '<span style="color:var(--moss);">■ '+(STATE.lang==='zh'?'满意':'Satisfied')+' '+c.satisfaction.satisfied+'%</span>';
+        html += '</div>';
+      }
+
+      // Link to Battlecard for competitive comparison
+      html += `<a href="#" onclick="closeDrawer();navigate('battlecard',{highlightCluster:${c.id}});return false;" style="display:inline-block;margin:12px 0;font-size:12px;color:var(--clay);font-family:var(--sans);font-weight:500;text-decoration:none;border:1px solid var(--clay);padding:6px 14px;border-radius:4px;">→ ${STATE.lang==='zh'?'查看竞品对比':'View in Battlecard'}</a>`;
+
+      // Related quotes (loaded async from API)
+      html += '<h5 class="section-title" style="margin-top:16px;">'+(STATE.lang==='zh'?'相关引用':'Related Quotes')+'</h5>';
+      html += '<div id="drawerClusterQuotes"><p style="color:var(--stone);font-style:italic;">'+(STATE.lang==='zh'?'加载中...':'Loading...')+'</p></div>';
+      html += '<a href="#" onclick="closeDrawer();navigate(\'quotebank\',{cluster:'+c.id+'});return false;" style="font-size:12px;color:var(--clay);display:block;margin-top:8px;">→ '+(STATE.lang==='zh'?'查看全部引用':'View all quotes')+'</a>';
+
+      // Top brands for this cluster
+      if (c.top_brands && c.top_brands.length > 0) {
+        html += `<h5 class="section-title" style="margin-top:16px;">${STATE.lang==='zh'?'关联品牌':'Associated Brands'}</h5>`;
+        html += c.top_brands.map(b => `<span style="font-size:12px;padding:4px 8px;background:var(--warm-stone);border-radius:3px;margin-right:6px;cursor:pointer;" onclick="closeDrawer();openDrawer('brand','${b}')">${b.replace(/_/g,' ')}</span>`).join('');
+      }
+    }
+  }
+
+  else if (type==='brand') {
+    const dt = d();
+    const brand_underscored = id;
+    const brandName = brand_underscored.replace(/_/g,' ');
+    // Find clusters where this brand appears in top_brands
+    // top_brands from API are display names like "Tesla Model Y", not canonical like "Tesla_Model_Y"
+    const brandClusters = cl.filter(c => (c.top_brands||[]).some(function(b) {
+      return b === brandName || b === brand_underscored;
+    }));
+
+    html += `<h3>${brandName}</h3>`;
+    html += `<p class="drawer-desc">${brandClusters.length} ${STATE.lang==='zh'?'个关联需求主题':'associated need clusters'}</p>`;
+
+    if (brandClusters.length > 0) {
+      html += `<h5 class="section-title">${STATE.lang==='zh'?'讨论最多的需求主题':'Most Discussed Needs'}</h5>`;
+      brandClusters.sort((a,b)=>b.need_count-a.need_count).slice(0,8).forEach(c => {
+        const totalSent = c.sentiment.positive + c.sentiment.negative + c.sentiment.neutral + c.sentiment.mixed;
+        const negPct = Math.round(c.sentiment.negative/totalSent*100);
+        html += `<div class="cluster-card" onclick="closeDrawer();openDrawer('cluster',${c.id})" style="border-left-color:${negPct>50?'var(--clay)':'var(--moss)'}">
+          <div class="cluster-name">${c.topic_label}</div>
+          <div class="cluster-meta"><span>${c.need_count} ${STATE.lang==='zh'?'需求':'needs'}</span><span>${negPct}% ${STATE.lang==='zh'?'负面':'negative'}</span></div>
+        </div>`;
+      });
+    }
+
+    // Brand Profile: Strengths / Weaknesses
+    var profile = BRAND_PROFILES[brand_underscored];
+    if (profile) {
+      var likedLabel = STATE.lang==='zh' ? '用户喜欢' : 'Users Like';
+      var dislikedLabel = STATE.lang==='zh' ? '用户不满' : 'Users Dislike';
+      html += '<h5 class="section-title" style="margin-top:16px;">' + (STATE.lang==='zh'?'品牌优劣势':'Brand Strengths & Weaknesses') + ' <span class="mock-badge" title="'+t('presetTip')+'">'+t('presetBadge')+'</span></h5>';
+      html += '<div class="brand-profile-grid">';
+      var critLbl = STATE.lang==='zh' ? '争议' : 'crit';
+      html += '<div class="brand-liked"><h4 style="font-size:12px;margin-bottom:8px;">👍 '+likedLabel+'</h4>';
+      var likedSorted = [...profile.liked].sort(function(a,b) { return a.neg_pct - b.neg_pct; });
+      likedSorted.forEach(function(item) {
+        var aspect = STATE.lang==='zh' ? item.aspect_zh : item.aspect_en;
+        html += '<div class="brand-aspect" onclick="closeDrawer();navigate(\'quotebank\',{tag:\''+item.category+'\'})">'+aspect+'<span class="brand-pct" style="color:var(--stone);" title="'+(STATE.lang==='zh'?'该优点的争议/批评率':'criticism rate of this strength')+'">'+critLbl+' '+item.neg_pct+'%</span></div>';
+      });
+      html += '</div>';
+      html += '<div class="brand-disliked"><h4 style="font-size:12px;margin-bottom:8px;">👎 '+dislikedLabel+'</h4>';
+      var dislikedSorted = [...profile.disliked].sort(function(a,b) { return b.neg_pct - a.neg_pct; });
+      var negLbl = STATE.lang==='zh' ? '负面' : 'neg';
+      dislikedSorted.forEach(function(item) {
+        var aspect = STATE.lang==='zh' ? item.aspect_zh : item.aspect_en;
+        html += '<div class="brand-aspect" onclick="closeDrawer();navigate(\'quotebank\',{tag:\''+item.category+'\'})">'+aspect+'<span class="brand-pct" style="color:var(--clay);" title="'+(STATE.lang==='zh'?'负面/批评率':'negative rate')+'">'+negLbl+' '+item.neg_pct+'%</span></div>';
+      });
+      html += '</div></div>';
+      var note = STATE.lang==='zh' ? profile.source_note_zh : profile.source_note_en;
+      html += '<p style="font-size:10px;color:var(--stone);margin-top:8px;font-style:italic;">📝 '+note+'</p>';
+    }
+
+    // Featured quotes — loaded async after drawer opens
+    html += '<h5 class="section-title" style="margin-top:16px;">'+(STATE.lang==='zh'?'精选引用':'Featured Quotes')+'</h5>';
+    html += '<div id="drawerBrandQuotes"><p style="color:var(--stone);font-style:italic;">'+(STATE.lang==='zh'?'加载中...':'Loading...')+'</p></div>';
+
+    // Vehicle specs
+    const vl = vlist().find(v => v.canonical === brand_underscored);
+    if (vl) {
+      html += `<details style="margin-top:16px;"><summary style="font-family:var(--sans);font-size:12px;font-weight:600;cursor:pointer;">${STATE.lang==='zh'?'车型配置':'Vehicle Configurations'}</summary>`;
+      vl.variants.forEach(vr => {
+        html += `<div style="margin:8px 0;font-size:12px;"><strong>${vr.name}</strong> — ${fmtPrice(vr.price)} &middot; ${vr.drivetrain} &middot; ${vr.range}km</div>`;
+      });
+      html += `</details>`;
+    }
+  }
+
+  else if (type==='feature') {
+    const feature = id;
+    const relatedClusters = cl.filter(c => (c.top_features||[]).includes(feature));
+
+    html += `<h3>${featName(feature)||feature}</h3>`;
+    html += `<p class="drawer-desc">${relatedClusters.length} ${STATE.lang==='zh'?'个需求主题':'need clusters'}</p>`;
+
+    if (relatedClusters.length > 0) {
+      html += `<h5 class="section-title">${STATE.lang==='zh'?'关联需求主题':'Related Need Clusters'}</h5>`;
+      relatedClusters.forEach(c => {
+        html += `<div class="cluster-card" onclick="closeDrawer();openDrawer('cluster',${c.id})">
+          <div class="cluster-name">${c.topic_label}</div>
+          <div class="cluster-meta"><span>${c.need_count} ${STATE.lang==='zh'?'需求':'needs'}</span></div>
+        </div>`;
+      });
+    }
+
+    // Related quotes via FTS search for the feature name
+    html += '<h5 class="section-title" style="margin-top:16px;">'+(STATE.lang==='zh'?'相关引用':'Related Quotes')+'</h5>';
+    html += '<div id="drawerFeatureQuotes"><p style="color:var(--stone);font-style:italic;">'+(STATE.lang==='zh'?'加载中...':'Loading...')+'</p></div>';
+
+    // Competitive quick-lookup
+    var vl = vlist();
+    html += '<h5 class="section-title" style="margin-top:16px;">'+(STATE.lang==='zh'?'竞品速查':'Competitive Check')+'</h5>';
+    html += '<table style="width:100%;font-family:var(--sans);font-size:11px;border-collapse:collapse;">';
+    vl.forEach(function(v) {
+      v.variants.forEach(function(vr) {
+        var hasIt = vr.has.includes(feature);
+        var missIt = vr.miss.includes(feature);
+        var statusIcon = hasIt ? '✓' : missIt ? '✗' : '○';
+        var statusColor = hasIt ? 'var(--moss)' : missIt ? 'var(--clay)' : 'var(--stone)';
+        var bgColor = hasIt ? 'var(--moss-light)' : missIt ? 'var(--danger-light)' : 'transparent';
+        html += '<tr style="background:'+bgColor+';"><td style="padding:4px 8px;border-bottom:1px solid var(--warm-stone);">'+v.display+' '+vr.name+'</td><td style="padding:4px 8px;border-bottom:1px solid var(--warm-stone);text-align:center;color:'+statusColor+';font-weight:600;">'+statusIcon+'</td></tr>';
+      });
+    });
+    html += '</table>';
+  }
+
+  else if (type==='vehicle_list') {
+    var vl = STATE._vehicles && STATE._vehicles.length ? STATE._vehicles : vlist();  // Prefer real API data
+    html += `<h3>${STATE.lang==='zh'?'追踪车型':'Tracked Vehicles'} <span style="font-weight:400;font-size:13px;color:var(--stone-text);">(${vl.length} ${STATE.lang==='zh'?'款':'models'})</span></h3>`;
+    // Sort by mention_count desc (real data) or preserve order (static fallback)
+    var sorted = [...vl].sort(function(a,b) { return (b.mention_count||0) - (a.mention_count||0); });
+    sorted.forEach(v => {
+      var hasSpecs = v.has_specs !== false;  // true if has_specs is true or undefined (static data)
+      var mentionInfo = v.mention_count ? ' &middot; ' + v.mention_count + ' ' + (STATE.lang==='zh'?'次提及':'mentions') : '';
+      var variantInfo = '';
+      if (v.variants && v.variants.length > 0) {
+        variantInfo = v.variants.length + ' ' + (STATE.lang==='zh'?'版本':'variants') + ' &middot; ' + v.variants.map(function(vr){return fmtPrice(vr.price);}).join(' / ');
+      } else if (!hasSpecs) {
+        variantInfo = STATE.lang==='zh'?'暂无配置数据':'No spec data yet';
+      }
+      html += `<div style="margin:10px 0;padding:10px;background:#fff;border-radius:4px;">
+        <strong style="font-family:var(--sans);">${v.display}</strong>${mentionInfo}
+        <div style="font-size:11px;color:var(--stone-text);margin-top:4px;">${variantInfo}</div>
+      </div>`;
+    });
+  }
+
+  $('drawerContent').innerHTML = html;
+  $('drawerOverlay').classList.add('open');
+  $('drawer').classList.add('open');
+
+  // Async load real quotes into drawer placeholders
+  if (type === 'cluster' && _drawerCluster) {
+    loadDrawerQuotes('drawerClusterQuotes', { market: STATE.market, clusterIds: [_drawerCluster.id] }, 3);
+  }
+  if (type === 'brand' && id) {
+    loadDrawerQuotes('drawerBrandQuotes', { market: STATE.market, brand: id }, 3);
+  }
+  if (type === 'feature' && id) {
+    loadDrawerQuotes('drawerFeatureQuotes', { market: STATE.market, search: id }, 3);
+  }
+}
+
+function closeDrawer() {
+  $('drawerOverlay').classList.remove('open');
+  $('drawer').classList.remove('open');
+}
+
+// ============================================================
+// AI SIDEBAR
+// ============================================================
+function renderAiSidebar() {
+  $('aiHeader').textContent = t('aiHeader');
+  $('aiSubtitle').textContent = t('aiSubtitle');
+  $('chatInput').placeholder = t('aiPlaceholder');
+  $('sendBtn').textContent = t('send');
+  $('aiPrompts').innerHTML = ['aiPrompt1','aiPrompt2','aiPrompt3','aiPrompt4'].map(k =>
+    `<button onclick="$('chatInput').value='${t(k)}';sendChat()">${t(k)}</button>`
+  ).join('');
+}
+
+function sendChat() {
+  const input = $('chatInput');
+  const q = input.value.trim();
+  if (!q) return;
+  // Prototype: show thinking state, then mock response
+  input.disabled = true; $('sendBtn').textContent = '...';
+  setTimeout(() => {
+    input.disabled = false; $('sendBtn').textContent = t('send');
+    input.value = '';
+    // In real API: POST /api/chat → NL→SQL → chart/data. For now: navigate to relevant page
+    const qLower = q.toLowerCase();
+    if (qLower.includes('hud') || qLower.includes('抬头显示')) {
+      openDrawer('cluster', STATE.market==='au'?2:102);
+    } else if (qLower.includes('ventilat') || qLower.includes('通风')) {
+      openDrawer('cluster', STATE.market==='au'?4:101);
+    } else if (qLower.includes('pain') || qLower.includes('痛点') || qLower.includes('负面')) {
+      navigate('home');
+    } else if (qLower.includes('brand') || qLower.includes('品牌') || qLower.includes('compare')) {
+      navigate('battlecard');
+    } else {
+      navigate('quotebank');
+    }
+  }, 600);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('keydown', function(e) { if (e.key==='Escape') closeDrawer(); });
+renderAiSidebar();
+navigate('home');
+</script>
+</body>
+</html>

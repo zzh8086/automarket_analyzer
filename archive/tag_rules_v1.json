@@ -1,0 +1,112 @@
+{
+  "rules": {
+    "price_value": {
+      "keywords": ["price", "pricing", "AUD", "markup", "discount", "costs", "expensive", "cheap", "affordable", "overpriced", "resale", "depreciation", "insurance", "premium", "$"],
+      "patterns": ["\\$\\d{2,3}[kK]", "\\$\\d{1,3},\\d{3}", "worth the (money|price|extra)", "value for money", "total cost", "running costs"],
+      "match": "any",
+      "confidence": 0.85
+    },
+    "fbt_lease": {
+      "keywords": ["FBT", "novated lease", "novated", "salary sacrifice", "salary packaging", "fringe benefit", "FBT exemption", "FBT-free", "pre-tax", "pretax"],
+      "patterns": [],
+      "match": "any",
+      "confidence": 0.95
+    },
+    "range_charging": {
+      "keywords": ["range", "WLTP", "CLTC", "battery", "LFP", "NMC", "NCM", "kWh", "charging", "charger", "supercharger", "Chargefox", "Evie", "JOLT", "charging speed", "charging network", "800V", "400V", "kilowatt", "km range", "real-world range", "range anxiety", "efficiency", "Wh/km", "solar charging", "home charging", "wall charger", "wall connector", "mobile connector", "three-phase", "single phase", "off-peak"],
+      "patterns": [],
+      "match": "any",
+      "confidence": 0.90
+    },
+    "ride_comfort": {
+      "keywords": ["ride", "suspension", "handling", "comfort", "NVH", "noise", "quiet", "loud", "steering", "cornering", "body roll", "road noise", "wind noise", "coarse-chip", "coarse chip", "firm ride", "harsh ride", "smooth ride", "one pedal", "regen", "regenerative braking", "brake feel", "braking", "acceleration", "0-100"],
+      "patterns": [],
+      "match": "any",
+      "confidence": 0.85
+    },
+    "interior_build": {
+      "keywords": ["interior", "build quality", "fit and finish", "soft-touch", "soft touch", "piano black", "leather", "vegan leather", "material", "dashboard", "steering wheel", "physical button", "hard plastic", "cheap plastic", "premium feel", "luxury feel", "cabin", "design", "exterior", "looks", "ugly", "beautiful", "styling", "paint", "colour", "color", "wheel", "alloy", "panel gap"],
+      "patterns": [],
+      "match": "any",
+      "confidence": 0.85
+    },
+    "tech_software": {
+      "keywords": ["FSD", "autopilot", "self-driving", "self driving", "full self", "autonomous", "OTA", "software update", "firmware", "infotainment", "touchscreen", "touch screen", "screen", "display", "app", "Android Auto", "Apple CarPlay", "CarPlay", "navigation", "voice control", "lane keep", "adaptive cruise", "ACC", "blind spot", "parking sensor", "360 camera", "dashcam", "sentry mode", "V2L", "vehicle to load", "HUD", "head-up display", "head up display", "driver assistance"],
+      "patterns": [],
+      "match": "any",
+      "confidence": 0.90
+    },
+    "practicality": {
+      "keywords": ["boot", "frunk", "storage", "cargo", "towing", "tow bar", "towbar", "tow hitch", "braked towing", "roof rack", "bike rack", "child seat", "baby seat", "ISOFIX", "pram", "stroller", "legroom", "headroom", "rear seat", "back seat", "fold flat", "sunroof", "panoramic", "glass roof", "sunshade", "roof blind", "cup holder", "door pocket"],
+      "patterns": [],
+      "match": "any",
+      "confidence": 0.85
+    },
+    "after_sales": {
+      "keywords": ["warranty", "warranties", "service", "servicing", "maintenance", "repair", "dealer", "dealership", "service centre", "service center", "mobile service", "parts", "spare parts", "accessories", "recall", "roadside assist", "loan car", "courtesy car", "customer service", "wait time", "booking", "appointment"],
+      "patterns": [],
+      "match": "any",
+      "confidence": 0.85
+    },
+    "brand_perception": {
+      "keywords": ["Elon", "Musk", "brand", "brand image", "reputation", "toxic", "Chinese brand", "China", "Chinese", "BYD", "Geely", "legacy brand", "German brand", "Japanese brand", "badge", "badge snob", "brand trust", "proven", "track record", "history"],
+      "patterns": [],
+      "match": "any",
+      "confidence": 0.80
+    },
+    "competition": {
+      "keywords": ["vs", "versus", "compared", "comparison", "comparing", "between", "cross-shop", "cross shop", "alternative", "deciding", "decide between", "torn between", "considering", "options", "which one", "should I get", "which is better"],
+      "patterns": [],
+      "multi_model": true,
+      "match": "multi_model",
+      "confidence": 0.90
+    },
+    "buying_process": {
+      "keywords": ["order", "ordered", "deposit", "pre-order", "test drive", "test drove", "delivery", "delivered", "wait time", "lead time", "ETA", "pick up", "trade in", "trade-in", "traded", "finance", "loan", "interest rate", "repayment", "purchase", "bought", "buying", "dealership experience", "sales experience", "online order", "configuration", "spec"],
+      "patterns": [],
+      "match": "any",
+      "confidence": 0.85
+    },
+    "purchase_motivation": {
+      "keywords": ["best decision", "no regrets", "no regret", "no brainer", "glad I", "wish I", "should have", "would buy again", "recommend", "recommendation", "recommending", "highly recommend", "would not recommend", "avoid", "stay away", "don't buy", "not worth", "worth it", "worth every", "saving money", "saving on", "fuel savings", "love this car", "hate this car", "worst purchase", "regret buying", "regret not", "happy with", "satisfied", "dissatisfied"],
+      "patterns": [],
+      "match": "any",
+      "confidence": 0.80
+    },
+    "au_conditions": {
+      "keywords": ["coarse chip", "coarse-chip", "Australian roads", "Aussie roads", "outback", "bush", "dirt road", "gravel road", "unsealed", "Northern Territory", "WA outback", "country road", "NT roads"],
+      "patterns": [],
+      "match": "any",
+      "confidence": 0.85
+    },
+    "au_policy": {
+      "keywords": ["ADR", "Australian Design Rule", "LCT", "luxury car tax", "stamp duty", "rebate", "incentive", "subsidy", "government", "EV policy", "ZEV mandate", "NVES", "emissions standard", "import tariff", "import duty", "compliance", "homologation", "type approval", "regulation", "banned", "not allowed", "not available in Australia", "removed for Australia", "Australian spec", "Aussie spec"],
+      "patterns": [],
+      "match": "any",
+      "confidence": 0.90
+    },
+    "delivery_tracking": {
+      "keywords": ["VIN", "vessel", "ship", "shipping", "EDD", "estimated delivery", "delivery date", "Morning Clara", "Morning Crystal", "Paganella", "Viking Passama", "Port Kembla", "Port of Brisbane", "docked", "docking", "unloading", "onboard", "tracking", "Armacup"],
+      "patterns": [],
+      "match": "any",
+      "confidence": 0.95
+    },
+    "off_topic": {
+      "max_content_length": 50,
+      "noise_patterns": ["^I agree[.!]*\\s*$", "^\\+1[.!]*\\s*$", "^lol[.!]*\\s*$", "^haha[.!]*\\s*$", "^nice[.!]*\\s*$", "^(good luck|congrats|congratulations)[.!]*\\s*$", "^this\\.?\\s*$", "^thanks\\s*$", "^thank you\\s*$", "^cheers\\s*$", "^same here\\s*$", "^exactly\\s*$", "^indeed\\s*$", "^yep\\s*$"]
+    }
+  },
+  "noise_filter": {
+    "min_content_after_url_removal": 20,
+    "min_content_after_quote_removal": 30,
+    "min_content_length": 50
+  },
+  "vehicle_detection": {
+    "min_vehicles_for_competition": 2,
+    "competition_triggers": ["vs", "compared", "between", "cross-shop", "deciding", "alternative", "torn between", "which one", "which is better", "or"]
+  },
+  "sentiment_patterns": {
+    "positive": ["love", "best", "excellent", "great", "impressive", "impressed", "recommend", "highly recommend", "worth it", "no brainer", "no regrets", "happy with", "satisfied", "really like", "love this", "fantastic", "amazing", "brilliant", "perfect", "superb", "outstanding", "delighted"],
+    "negative": ["worst", "terrible", "hate", "disappointing", "disappointed", "annoying", "frustrating", "noisy", "harsh", "uncomfortable", "cheap plastic", "ugly", "regret", "avoid", "stay away", "not worth", "overpriced", "broken", "useless", "fail", "failure", "rubbish", "piece of junk", "lemon", "woeful", "dreadful", "horrible", "pathetic", "garbage", "crap"]
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "version": "2.0",
+  "description": "多市场新能源SUV论坛数据标签体系 (澳洲 + 泰国)",
+  "markets": ["au", "th"],
+  "topic_tags": {
+    "categories": {
+      "价格价值": [
+        {
+          "id": "price_value",
+          "name_zh": "价格与价值",
+          "name_en": "Price & Value",
+          "markets": ["au", "th"],
+          "description": "购车价格、性价比、总持有成本(TCO)、二手残值、保险费用",
+          "market_context": {
+            "au": "AUD价格区间、LCT豪华税影响、novated lease优惠、澳洲保险费用",
+            "th": "泰铢价格区间、EV进口关税、政府补贴(EV3.5)、泰国保险费用"
+          },
+          "sub_topics": ["purchase_price", "tco", "resale_value", "insurance", "tax_incentive"],
+          "examples": ["$78,000 driveaway", "cheaper than expected", "not worth the premium", "resale value will be terrible"]
+        },
+        {
+          "id": "fbt_lease",
+          "name_zh": "FBT与租赁",
+          "name_en": "FBT & Lease",
+          "markets": ["au"],
+          "description": "FBT豁免政策、Novated lease薪资牺牲租赁、税务优惠 (澳洲特有)",
+          "market_context": {
+            "au": "FBT exemption on EVs, novated lease salary packaging, pre-tax benefits"
+          },
+          "sub_topics": ["fbt_exemption", "novated_lease", "salary_packaging"],
+          "examples": ["FBT exemption makes it a no-brainer", "novated lease is the way to go", "salary sacrifice saves thousands"]
+        }
+      ],
+      "产品体验": [
+        {
+          "id": "range_charging",
+          "name_zh": "续航与充电",
+          "name_en": "Range & Charging",
+          "markets": ["au", "th"],
+          "description": "[EV专有] 续航里程、电池类型(LFP/NMC)、充电速度(400V/800V)、充电网络(超充/家充/公共桩)、充电成本。ICE油耗/加油见 fuel_efficiency",
+          "market_context": {
+            "au": "WLTP续航、超充网络(Tesla/Chargefox/Evie)、家充安装、长途公路旅行充电规划。ICE: 油耗L/100km见 fuel_efficiency",
+            "th": "城市充电桩密度、DC快充覆盖、高温对续航的影响、雨季充电安全、家充可行性(公寓vs独栋)"
+          },
+          "sub_topics": ["battery_range", "charging_speed", "charging_network", "charging_cost", "battery_degradation", "thermal_management"],
+          "examples": ["WLTP range 530km", "charges at 200kW", "Supercharger network is unbeatable", "home charging costs $0.08/kWh"]
+        },
+        {
+          "id": "driving_dynamics",
+          "name_zh": "驾驶动态",
+          "name_en": "Driving Dynamics",
+          "markets": ["au", "th"],
+          "description": "转向手感、过弯姿态、驾驶乐趣、油门/刹车踏板反馈。EV: 单踏板调校、regen强度。ICE: 变速箱平顺性、涡轮迟滞、发动机声浪",
+          "market_context": {
+            "au": "coarse-chip roads上的转向反馈、乡村弯道操控、EV单踏板在拥堵路况的体验",
+            "th": "城市走走停停的油门响应、雨季湿滑路面操控信心、山区驾驶动力表现"
+          },
+          "sub_topics": ["steering_feel", "cornering", "throttle_response", "driving_fun", "transmission", "one_pedal_driving", "regen_braking"],
+          "examples": ["steering is precise and weighty", "body roll is controlled", "one-pedal driving is intuitive", "gearbox is jerky at low speeds"]
+        },
+        {
+          "id": "fuel_efficiency",
+          "name_zh": "能耗经济性",
+          "name_en": "Fuel & Energy Efficiency",
+          "markets": ["au", "th"],
+          "description": "每公里能源成本。ICE: 油耗 L/100km、油品选择。EV: 能耗 Wh/km、家充vs超充成本。HEV/PHEV: 混动油耗",
+          "market_context": {
+            "au": "ICE油耗(91/95/98号油)、油价敏感度。EV家充vs超充成本差异、off-peak电价利用",
+            "th": "油价(E20/E85/柴油)、EV充电vs加油成本对比、政府能源补贴"
+          },
+          "sub_topics": ["fuel_consumption", "ev_efficiency", "energy_cost", "fuel_type", "hybrid_economy"],
+          "examples": ["averaging 11.4L/100km", "getting 160Wh/km on highway", "98 RON gives better range", "hybrid saves $50/week on fuel"]
+        },
+        {
+          "id": "ride_comfort",
+          "name_zh": "驾乘舒适性",
+          "name_en": "Ride & Comfort",
+          "markets": ["au", "th"],
+          "description": "悬挂滤震、NVH隔音(风噪/胎噪/电机声)、座椅舒适度。操控/转向手感见 driving_dynamics",
+          "market_context": {
+            "au": "粗粒路面(chip-seal)滤震能力、高速巡航风噪/胎噪、座椅长途舒适度",
+            "th": "坑洼路面滤震、雨季NVH表现、空调座椅舒适度(高温环境)"
+          },
+          "sub_topics": ["suspension", "nvh", "seat_comfort", "cabin_quietness"],
+          "examples": ["ride is firm on coarse-chip roads", "quiet at highway speeds", "seats are supportive", "wind noise is intrusive above 100km/h"]
+        },
+        {
+          "id": "interior_build",
+          "name_zh": "内饰与做工",
+          "name_en": "Interior & Build",
+          "markets": ["au", "th"],
+          "description": "内饰材质质感、装配工艺、外观设计、空间布局与实用性",
+          "market_context": {
+            "au": "premium feel vs 做工精细度、piano black 耐用性",
+            "th": "高温高湿对内饰材料的影响、座椅材质透气性"
+          },
+          "sub_topics": ["materials", "build_quality", "exterior_design", "cabin_design"],
+          "examples": ["build quality is impressive", "piano black scratches easily", "interior feels premium", "looks great in white"]
+        },
+        {
+          "id": "tech_software",
+          "name_zh": "科技与软件",
+          "name_en": "Tech & Software",
+          "markets": ["au", "th"],
+          "description": "车机系统、OTA更新、FSD/辅助驾驶、V2L外放电、App体验",
+          "market_context": {
+            "au": "FSD/autopilot 澳洲法规限制、CarPlay/Android Auto 需求、V2L camping场景",
+            "th": "本地化导航/语音、车机泰语支持、辅助驾驶在拥堵路况的表现"
+          },
+          "sub_topics": ["infotainment", "ota", "adas", "v2l", "mobile_app", "hud", "surround_camera"],
+          "examples": ["FSD is like a learner driver", "software updates improve the car", "V2L is handy for camping", "infotainment is responsive"]
+        },
+        {
+          "id": "practicality",
+          "name_zh": "空间实用性",
+          "name_en": "Practicality",
+          "markets": ["au", "th"],
+          "description": "后备箱容积、拖拽能力(towing)、天窗/玻璃顶、儿童座椅接口、储物格",
+          "market_context": {
+            "au": "towing (braked/unbraked)、roof rack/bike rack、Ute文化带来的空间期望",
+            "th": "城市停车便利性、第三排座椅需求(大家庭)、摩托出行替代场景"
+          },
+          "sub_topics": ["boot_space", "towing", "glass_roof", "child_seats", "storage", "third_row"],
+          "examples": ["huge boot with under-floor storage", "tows 1600kg braked", "glass roof makes cabin feel airy", "fits two child seats easily"]
+        }
+      ],
+      "售后服务": [
+        {
+          "id": "after_sales",
+          "name_zh": "售后与服务",
+          "name_en": "After Sales",
+          "markets": ["au", "th"],
+          "description": "维修体验、保养周期与成本、配件供应等待时间、保修条款、经销商网络覆盖",
+          "market_context": {
+            "au": "Tesla service centre 排队、地区经销商覆盖(Western Australia/Regional)、mobile service",
+            "th": "经销商网络密度(CHR/DTN/Urban)、维修等待时间、配件进口周期、保修条款差异"
+          },
+          "sub_topics": ["repair", "maintenance", "parts_availability", "warranty", "dealer_network", "customer_service"],
+          "examples": ["service centre is booked out for weeks", "no fixed service intervals", "parts took 3 months to arrive", "dealer network in WA is sparse"]
+        }
+      ],
+      "可靠与安全": [
+        {
+          "id": "reliability_safety",
+          "name_zh": "可靠性与安全",
+          "name_en": "Reliability & Safety",
+          "markets": ["au", "th"],
+          "description": "长期可靠性口碑、ANCAP/碰撞安全评级、主动安全配置信任度。EV: 电池衰减焦虑。ICE: 发动机/变速箱耐用性。Hybrid: 混动系统复杂度顾虑",
+          "market_context": {
+            "au": "ANCAP五星是中型SUV基本门槛。EV电池衰减对残值的影响是核心焦虑。ICE可靠性参考(TOYOTA/MAZDA口碑)",
+            "th": "ANCAP/ASEAN NCAP等效。中国品牌在泰国缺乏长期可靠性数据。高温高湿对电池/电子系统的耐久考验"
+          },
+          "sub_topics": ["ancap_safety", "active_safety", "battery_degradation", "engine_longevity", "build_durability", "recall_history"],
+          "examples": ["ANCAP 5-star is a must for family SUV", "battery will lose 10% in 5 years", "Toyota engines last forever", "too many electronic gremlins after 2 years"]
+        }
+      ],
+      "品牌市场": [
+        {
+          "id": "brand_perception",
+          "name_zh": "品牌认知",
+          "name_en": "Brand Perception",
+          "markets": ["au", "th"],
+          "description": "品牌信任度与历史、中国品牌接受度、Elon Musk对品牌的影响、品牌形象",
+          "market_context": {
+            "au": "中国品牌接受度(EV early adopter友好)、Elon因素、German vs Japanese legacy trust",
+            "th": "日本品牌忠诚度(丰田/本田/五十铃)、中国品牌认知(比亚迪/名爵/长城已建立口碑)、韩国品牌上升"
+          },
+          "sub_topics": ["chinese_brand_acceptance", "brand_trust", "brand_image", "elon_factor"],
+          "examples": ["toxic leader killing the brand", "Chinese brands have come a long way", "badge snobbery is real", "wouldn't touch a BYD with a barge pole"]
+        },
+        {
+          "id": "competition",
+          "name_zh": "竞品对比",
+          "name_en": "Competition",
+          "markets": ["au", "th"],
+          "description": "跨车型对比讨论、Cross-shopping行为、替代选择讨论",
+          "market_context": {
+            "au": "Model Y vs Zeekr 7X vs IONIQ 5 vs Sealion 7",
+            "th": "BYD Atto 3 vs MG4 vs Tesla Model 3 vs 比亚迪海豚 vs 哪吒"
+          },
+          "sub_topics": ["cross_shopping", "win_loss", "feature_comparison"],
+          "examples": ["Model Y vs Zeekr 7X comparison", "cross-shopping between these three", "alternatives to consider"]
+        }
+      ],
+      "购买决策": [
+        {
+          "id": "buying_process",
+          "name_zh": "购买流程",
+          "name_en": "Buying Process",
+          "markets": ["au", "th"],
+          "description": "下单体验、定金与合同、交车等待时间、试驾感受、融资方式、旧车置换",
+          "market_context": {
+            "au": "线上订购(Tesla) vs 经销商(传统品牌)、交车等待、试驾预约、financing options",
+            "th": "经销商体验、交车周期、贷款/融资方案(利率敏感)、以旧换新、政府补贴申请流程"
+          },
+          "sub_topics": ["ordering", "delivery_wait", "test_drive", "financing", "trade_in", "dealer_experience"],
+          "examples": ["ordered online in 5 minutes", "delivery delayed by 3 months", "test drive was impressive", "traded in my old RAV4"]
+        },
+        {
+          "id": "purchase_motivation",
+          "name_zh": "购买动机",
+          "name_en": "Purchase Motivation",
+          "markets": ["au", "th"],
+          "description": "为什么买/为什么不买、决策关键因素、推荐给他人、后悔/不后悔",
+          "market_context": {
+            "au": "fuel savings、environmental concerns、novated lease incentive、performance appeal",
+            "th": "fuel savings (油价敏感)、政府补贴吸引力、EV novelty、拥堵路况使用成本"
+          },
+          "sub_topics": ["buy_reason", "reject_reason", "nps", "regret"],
+          "examples": ["best decision I ever made", "only regret is not buying sooner", "would recommend to anyone", "saving $300/month on fuel"]
+        }
+      ],
+      "市场特有": [
+        {
+          "id": "au_conditions",
+          "name_zh": "澳洲路况与环境",
+          "name_en": "AU Conditions",
+          "markets": ["au"],
+          "description": "澳洲粗粒路面(chip-seal)、夏季高温40°C+、区域/乡村长途驾驶、公路旅行(road trip)、尘土环境",
+          "market_context": {
+            "au": "coarse-chip roads, summer heat 40°C+, outback travel, road trip culture, unsealed roads"
+          },
+          "sub_topics": ["coarse_chip_roads", "summer_heat", "outback_travel", "road_trip", "unsealed_roads"],
+          "examples": ["coarse-chip roads make the ride harsh", "cabin gets very hot in summer", "perfect for the Sydney to Melbourne run", "handles dirt roads well"]
+        },
+        {
+          "id": "au_policy",
+          "name_zh": "澳洲法规政策",
+          "name_en": "AU Policy",
+          "markets": ["au"],
+          "description": "ADR澳洲设计规则、LCT豪车税、各州EV补贴与激励政策、进口关税",
+          "market_context": {
+            "au": "ADR, LCT, state rebates, NVES, import tariffs on Chinese EVs"
+          },
+          "sub_topics": ["adr", "lct", "state_rebate", "nves", "import_tariff"],
+          "examples": ["LED projections banned under ADR", "LCT threshold makes it expensive", "NSW rebate has ended", "import tariffs on Chinese EVs"]
+        },
+        {
+          "id": "th_conditions",
+          "name_zh": "泰国路况与环境",
+          "name_en": "TH Conditions",
+          "markets": ["th"],
+          "description": "泰国高温高湿、雨季洪水/涉水、城市拥堵、乡村道路、山区驾驶",
+          "market_context": {
+            "th": "hot+humid climate, monsoon flooding, Bangkok traffic congestion, rural unpaved roads, mountain driving (Chiang Mai)"
+          },
+          "sub_topics": ["heat_humidity", "flooding", "traffic_congestion", "rural_roads", "mountain_driving"],
+          "examples": ["รถร้อนมากตอนจอดกลางแดด (车停太阳下超热)", "น้ำท่วมต้องลุยได้ (洪水要能涉水)", "รถติดกรุงเทพ (曼谷堵车)"]
+        },
+        {
+          "id": "th_policy",
+          "name_zh": "泰国法规政策",
+          "name_en": "TH Policy",
+          "markets": ["th"],
+          "description": "泰国EV激励政策(EV3.0/EV3.5)、进口关税与FTA、BOI投资优惠、充电基础设施政策、车辆注册与税费",
+          "market_context": {
+            "th": "EV3.5 package, FTA with China (0% import duty), BOI incentives for local production, excise tax, registration fees"
+          },
+          "sub_topics": ["ev_incentive", "import_tariff", "boi", "excise_tax", "charging_infra_policy"],
+          "examples": ["EV3.5 ลดภาษี (EV3.5减税)", "นำเข้าจากจีน 0% (中国进口0关税)", "เงินคืน 100,000 บาท (补贴10万铢)"]
+        }
+      ],
+      "其他": [
+        {
+          "id": "delivery_tracking",
+          "name_zh": "交车追踪",
+          "name_en": "Delivery Tracking",
+          "markets": ["au"],
+          "description": "Whirlpool特有话题：船只船期追踪、VIN分配进度、预计交付日期(EDD)讨论",
+          "market_context": {
+            "au": "ship tracking on Whirlpool, VIN assignment, EDD updates"
+          },
+          "sub_topics": ["ship_tracking", "vin_assignment", "edd"],
+          "examples": ["Morning Clara docking Friday", "VIN assigned today", "EDD updated to March 15", "which ship is my car on"]
+        },
+        {
+          "id": "off_topic",
+          "name_zh": "水帖/无意义",
+          "name_en": "Off Topic",
+          "markets": ["au", "th"],
+          "description": "纯附和、纯表情、纯链接、无实质内容的短帖",
+          "market_context": {
+            "au": "low-effort replies, meme-only, link-only posts",
+            "th": "low-effort replies, sticker-only, link-only"
+          },
+          "sub_topics": [],
+          "examples": ["I agree", "lol", "+1", "nice"]
+        }
+      ]
+    }
+  },
+  "sentiment_values": {
+    "positive": "总体正面/满意/推荐",
+    "negative": "总体负面/不满意/不推荐",
+    "neutral": "中立/客观陈述/信息分享",
+    "mixed": "既有正面也有负面评价"
+  },
+  "intent_values": {
+    "awareness": "刚知道品牌/车型",
+    "consideration": "比较/做功课/备选阶段",
+    "evaluation": "试驾/谈价格/深度评估",
+    "purchase": "刚下单/等交车/提车",
+    "early_ownership": "提车后3个月内 (蜜月期)",
+    "long_term_ownership": "一年以上的长期用车体验",
+    "repurchase": "回购/增购/换购讨论",
+    "complaint": "投诉/吐槽/抱怨",
+    "praise": "赞赏/推荐/安利",
+    "advice": "给他人建议/经验分享/答疑",
+    "info_sharing": "信息分享 (新闻、数据、政策更新)",
+    "speculation": "推测/猜测/传言"
+  },
+  "mention_relations": {
+    "favors": "看好/推荐此车型",
+    "dismisses": "不看好/不推荐此车型",
+    "cross_shopping": "正在考虑/备选此车型",
+    "compared_against": "中立方，作为对比参照",
+    "mentioned": "顺带提及，无语境偏向"
+  },
+  "tag_source_values": {
+    "subratings": "ProductReview用户分维度打分 (权威)",
+    "rule": "关键词规则匹配",
+    "ai": "DeepSeek AI判断",
+    "hybrid": "rule + ai 双重验证"
+  },
+  "severity_values": {
+    "description": "topic_metadata.severity 枚举, 用于 user pain point 排序",
+    "values": {
+      "safety": "安全隐患 (权重 1.0) — 刹车、灯光、辅助驾驶安全",
+      "usability": "使用障碍 (权重 0.7) — 缺关键配置、功能不好用",
+      "cosmetic": "观感/审美 (权重 0.4) — 设计偏好、材质喜好"
+    }
+  }
+}

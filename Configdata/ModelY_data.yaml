@@ -1,0 +1,335 @@
+vehicles:
+  - canonical_name: "Tesla_Model_Y"
+    display_name: "Tesla Model Y"
+    brand: "Tesla"
+    category: "EV"
+    segment: "mid_size_suv"
+    market_position: "主流高端电动SUV，澳洲最畅销的纯电中型SUV之一"
+    target_price_range_aud: [58900, 89400]
+
+    variants:
+      - name: "Premium RWD"
+        price_aud: 58900
+        price_note: "不含上路费(on-road costs)"
+        drivetrain: "RWD"
+        battery_kwh: 60.0
+        range_wltp_km: 466
+        acceleration_0_100: 5.9
+        top_speed_kmh: 201
+        dc_charge_kw: 175
+        seating: 5
+        tow_capacity_kg: 1588
+        ground_clearance_mm: 167
+        boot_space_l: 0
+        features_standard:
+          - matrix_headlights
+          - auto_high_beam
+          - large_center_screen
+          - rear_seat_screen
+          - heated_seats
+          - ventilated_seats
+          - power_seats
+          - foldable_rear_seats
+          - premium_upholstery
+          - panoramic_roof
+          - multi_zone_climate
+          - ambient_lighting
+          - wireless_phone_charger
+          - powered_tailgate
+          - keyless_entry
+          - remote_climate_control
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - auto_emergency_braking
+          - rear_cross_traffic_alert
+          - forward_collision_warning
+          - traffic_sign_recognition
+          - tyre_pressure_monitor
+          - isofix
+          - frunk
+          - heat_pump
+          - preconditioning
+          - premium_audio
+        features_optional:
+          - name: "Glacier Blue 车漆"
+            price_aud: 1500
+            includes: []
+          - name: "Stealth Grey 车漆"
+            price_aud: 1900
+            includes: []
+          - name: "Quicksilver 车漆"
+            price_aud: 2600
+            includes: []
+          - name: "Ultra Red 车漆"
+            price_aud: 2600
+            includes: []
+          - name: "Diamond Black 车漆"
+            price_aud: 1500
+            includes: []
+          - name: "20英寸 Helix 2.0 轮毂"
+            price_aud: 2400
+            includes: []
+          - name: "白/黑内饰"
+            price_aud: 1500
+            includes: []
+          - name: "Enhanced Autopilot"
+            price_aud: 5100
+            includes:
+              - auto_park
+          - name: "Full Self-Driving (Supervised)"
+            price_aud: 10100
+            includes: []
+        features_notable_missing:
+          - hud
+          - wireless_apple_carplay
+          - wireless_android_auto
+          - massage_seats
+          - adaptive_suspension
+          - tow_bar
+          - powered_sunshade
+          - rear_ac_vents
+        launch_date: "2025-03"
+        special_note: "2026年1月起升级16英寸中控屏（此前15.4英寸），中国产。电池容量60kWh为可用容量估算（特斯拉未官方公布）。"
+
+      - name: "Premium Long Range AWD"
+        price_aud: 68900
+        price_note: "不含上路费(on-road costs)"
+        drivetrain: "AWD"
+        battery_kwh: 79.0
+        range_wltp_km: 600
+        acceleration_0_100: 4.8
+        top_speed_kmh: 201
+        dc_charge_kw: 250
+        seating: 5
+        tow_capacity_kg: 1588
+        ground_clearance_mm: 167
+        boot_space_l: 0
+        features_standard:
+          - matrix_headlights
+          - auto_high_beam
+          - large_center_screen
+          - rear_seat_screen
+          - heated_seats
+          - ventilated_seats
+          - power_seats
+          - foldable_rear_seats
+          - premium_upholstery
+          - panoramic_roof
+          - multi_zone_climate
+          - ambient_lighting
+          - wireless_phone_charger
+          - powered_tailgate
+          - keyless_entry
+          - remote_climate_control
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - auto_emergency_braking
+          - rear_cross_traffic_alert
+          - forward_collision_warning
+          - traffic_sign_recognition
+          - tyre_pressure_monitor
+          - isofix
+          - frunk
+          - heat_pump
+          - preconditioning
+          - premium_audio
+        features_optional:
+          - name: "Glacier Blue 车漆"
+            price_aud: 1500
+            includes: []
+          - name: "Stealth Grey 车漆"
+            price_aud: 1900
+            includes: []
+          - name: "Quicksilver 车漆"
+            price_aud: 2600
+            includes: []
+          - name: "Ultra Red 车漆"
+            price_aud: 2600
+            includes: []
+          - name: "Diamond Black 车漆"
+            price_aud: 1500
+            includes: []
+          - name: "20英寸 Helix 2.0 轮毂"
+            price_aud: 2400
+            includes: []
+          - name: "白/黑内饰"
+            price_aud: 1500
+            includes: []
+          - name: "Enhanced Autopilot"
+            price_aud: 5100
+            includes:
+              - auto_park
+          - name: "Full Self-Driving (Supervised)"
+            price_aud: 10100
+            includes: []
+        features_notable_missing:
+          - hud
+          - wireless_apple_carplay
+          - wireless_android_auto
+          - massage_seats
+          - adaptive_suspension
+          - tow_bar
+          - powered_sunshade
+          - rear_ac_vents
+        launch_date: "2025-03"
+        special_note: "2026年1月起升级16英寸中控屏，NMC电池建议日常充至90%，中国产。电池容量79kWh为估算值。"
+
+      - name: "L Premium AWD (六座版)"
+        price_aud: 74900
+        price_note: "不含上路费(on-road costs)"
+        drivetrain: "AWD"
+        battery_kwh: 0.0
+        range_wltp_km: 0
+        acceleration_0_100: 5.0
+        top_speed_kmh: 201
+        dc_charge_kw: 0
+        seating: 6
+        tow_capacity_kg: 1588
+        ground_clearance_mm: 0
+        boot_space_l: 0
+        features_standard:
+          - matrix_headlights
+          - auto_high_beam
+          - large_center_screen
+          - rear_seat_screen
+          - heated_seats
+          - ventilated_seats
+          - power_seats
+          - memory_seats
+          - lumbar_support
+          - heated_rear_seats
+          - foldable_rear_seats
+          - premium_upholstery
+          - panoramic_roof
+          - multi_zone_climate
+          - rear_ac_vents
+          - ambient_lighting
+          - wireless_phone_charger
+          - powered_tailgate
+          - kick_sensor_tailgate
+          - keyless_entry
+          - remote_climate_control
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - auto_emergency_braking
+          - rear_cross_traffic_alert
+          - forward_collision_warning
+          - traffic_sign_recognition
+          - tyre_pressure_monitor
+          - isofix
+          - frunk
+          - heat_pump
+          - preconditioning
+          - premium_audio
+          - adaptive_suspension
+        features_optional:
+          - name: "Cosmic Silver 车漆"
+            price_aud: 0
+            includes: []
+          - name: "Zen Grey 内饰"
+            price_aud: 1700
+            includes: []
+          - name: "Enhanced Autopilot"
+            price_aud: 5100
+            includes:
+              - auto_park
+          - name: "Full Self-Driving (Supervised)"
+            price_aud: 10100
+            includes: []
+        features_notable_missing:
+          - hud
+          - wireless_apple_carplay
+          - wireless_android_auto
+          - massage_seats
+          - tow_bar
+          - powered_sunshade
+          - roof_rails
+        launch_date: "2026-04"
+        special_note: "澳洲首款三排特斯拉，加长177mm/轴距+150mm，第二排独立船长座椅，V2L对外放电(3.3kW)，连续可变阻尼悬挂。中国产。电池容量、WLTP续航、离地间隙、后备箱容积等参数官方未公布。"
+
+      - name: "Performance AWD"
+        price_aud: 89400
+        price_note: "不含上路费(on-road costs)，德国产需缴纳5%进口关税但仍免LCT"
+        drivetrain: "AWD"
+        battery_kwh: 79.0
+        range_wltp_km: 580
+        acceleration_0_100: 3.5
+        top_speed_kmh: 250
+        dc_charge_kw: 250
+        seating: 5
+        tow_capacity_kg: 1588
+        ground_clearance_mm: 151
+        boot_space_l: 0
+        features_standard:
+          - matrix_headlights
+          - auto_high_beam
+          - large_center_screen
+          - rear_seat_screen
+          - heated_seats
+          - ventilated_seats
+          - power_seats
+          - memory_seats
+          - lumbar_support
+          - foldable_rear_seats
+          - premium_upholstery
+          - panoramic_roof
+          - multi_zone_climate
+          - ambient_lighting
+          - wireless_phone_charger
+          - powered_tailgate
+          - keyless_entry
+          - remote_climate_control
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - auto_emergency_braking
+          - rear_cross_traffic_alert
+          - forward_collision_warning
+          - traffic_sign_recognition
+          - tyre_pressure_monitor
+          - isofix
+          - frunk
+          - heat_pump
+          - preconditioning
+          - premium_audio
+          - adaptive_suspension
+          - sport_suspension
+        features_optional:
+          - name: "Diamond Black 车漆"
+            price_aud: 0
+            includes: []
+          - name: "Stealth Grey 车漆"
+            price_aud: 0
+            includes: []
+          - name: "Quicksilver 车漆"
+            price_aud: 0
+            includes: []
+          - name: "Ultra Red 车漆"
+            price_aud: 0
+            includes: []
+          - name: "白/黑内饰"
+            price_aud: 1500
+            includes: []
+          - name: "Enhanced Autopilot"
+            price_aud: 5100
+            includes:
+              - auto_park
+          - name: "Full Self-Driving (Supervised)"
+            price_aud: 10100
+            includes: []
+        features_notable_missing:
+          - hud
+          - wireless_apple_carplay
+          - wireless_android_auto
+          - massage_seats
+          - tow_bar
+          - powered_sunshade
+          - rear_ac_vents
+          - roof_rails
+        launch_date: "2025-11"
+        special_note: "德国柏林工厂生产，21英寸Arachnid轮毂，运动座椅带腿托延伸，自适应悬挂(3种模式: Standard/Sport/Track)，红色卡钳，碳纤内饰。电池容量79kWh为估算值。"
+
+    notes: "全系价格均不含上路费。澳洲市场Model Y分为中国产(RWD/LR/L)和德国产(Performance)。2026年起RWD和LR升级16英寸中控屏。全系无Apple CarPlay/Android Auto。拖车钩为售后安装件，官网未公示价格。FSD一次性购买价格$10,100（2026年4月起转为订阅制$149/月，本表保留历史一次性价格）。360°环绕影像功能存在（通过多摄像头合成），但非传统全景影像，故未列入缺失。"

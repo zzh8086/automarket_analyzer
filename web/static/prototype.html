@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>澳洲EV市场分析助手 - 原型</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root {
+  --chat-width: 380px;
+  --brand: #2563eb;
+  --brand-light: #eff6ff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; height: 100vh; overflow: hidden; background: #f8fafc; }
+
+/* Top Bar */
+.topbar {
+  height: 52px; background: #fff; border-bottom: 1px solid #e2e8f0;
+  display: flex; align-items: center; padding: 0 20px; gap: 16px; z-index: 100;
+}
+.topbar .logo { font-weight: 700; font-size: 15px; color: #1e293b; white-space: nowrap; }
+.topbar .logo span { color: var(--brand); }
+.topbar .stats { display: flex; gap: 18px; font-size: 12px; color: #94a3b8; margin-left: auto; }
+.topbar .stats b { color: #475569; }
+.topbar .mode-toggle { display: flex; background: #f1f5f9; border-radius: 8px; padding: 3px; gap: 2px; }
+.topbar .mode-toggle button {
+  border: none; background: none; padding: 6px 16px; border-radius: 6px;
+  font-size: 13px; cursor: pointer; transition: all .15s; color: #64748b; font-weight: 500;
+}
+.topbar .mode-toggle button.active { background: #fff; color: #1e293b; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+
+/* Layout */
+.layout { display: flex; height: calc(100vh - 52px); }
+.chat-panel {
+  width: var(--chat-width); min-width: var(--chat-width); background: #fff;
+  border-right: 1px solid #e2e8f0; display: flex; flex-direction: column;
+}
+.main-area { flex: 1; overflow-y: auto; padding: 24px; }
+
+/* Chat Panel */
+.chat-header { padding: 14px 16px; border-bottom: 1px solid #f1f5f9; }
+.chat-header h3 { font-size: 14px; font-weight: 600; color: #334155; }
+.chat-header p { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+.chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.chat-msg { max-width: 92%; font-size: 13px; line-height: 1.55; animation: fadeIn .2s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.chat-msg.ai { align-self: flex-start; }
+.chat-msg.ai .bubble { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px 12px 12px 12px; padding: 12px 14px; color: #334155; }
+.chat-msg.user { align-self: flex-end; }
+.chat-msg.user .bubble { background: var(--brand); color: #fff; border-radius: 12px 4px 12px 12px; padding: 10px 14px; }
+.msg-label { font-size: 10px; color: #94a3b8; margin-bottom: 3px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+
+/* Suggestions */
+.suggestions { padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+.suggestions button {
+  font-size: 11px; border: 1px solid #e2e8f0; background: #fff; color: #475569;
+  padding: 5px 10px; border-radius: 14px; cursor: pointer; transition: all .15s;
+  white-space: nowrap;
+}
+.suggestions button:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-light); }
+
+/* Chat Input */
+.chat-input-wrap { padding: 12px 16px; border-top: 1px solid #f1f5f9; display: flex; gap: 8px; }
+.chat-input-wrap input { flex: 1; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 13px; outline: none; transition: border-color .15s; }
+.chat-input-wrap input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+.chat-input-wrap button {
+  background: var(--brand); color: #fff; border: none; border-radius: 10px;
+  padding: 10px 18px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .15s;
+}
+.chat-input-wrap button:hover { opacity: .9; }
+
+/* KPI Cards */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.kpi-card {
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px 20px;
+  cursor: pointer; transition: all .15s;
+}
+.kpi-card:hover { border-color: var(--brand); box-shadow: 0 2px 8px rgba(0,0,0,.06); transform: translateY(-1px); }
+.kpi-card .kpi-num { font-size: 28px; font-weight: 700; color: #1e293b; }
+.kpi-card .kpi-label { font-size: 12px; color: #64748b; margin-top: 2px; }
+.kpi-card .kpi-sub { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+
+/* Content Cards */
+.content-card {
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+  padding: 20px; margin-bottom: 16px;
+}
+.content-card h4 { font-size: 14px; font-weight: 600; color: #334155; margin-bottom: 12px; }
+.chart-container { width: 100%; }
+.chart-half { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* Drill-down breadcrumb */
+.breadcrumb { font-size: 12px; color: #64748b; margin-bottom: 16px; }
+.breadcrumb span { color: var(--brand); cursor: pointer; }
+.breadcrumb span:hover { text-decoration: underline; }
+
+/* Table */
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th { text-align: left; padding: 10px 12px; border-bottom: 2px solid #e2e8f0; color: #64748b; font-weight: 600; font-size: 11px; text-transform: uppercase; }
+.data-table td { padding: 9px 12px; border-bottom: 1px solid #f1f5f9; color: #334155; }
+.data-table tr { cursor: pointer; transition: background .1s; }
+.data-table tr:hover { background: #f8fafc; }
+.data-table .sentiment-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.sentiment-dot.pos { background: #22c55e; }
+.sentiment-dot.neg { background: #ef4444; }
+.sentiment-dot.neutral { background: #94a3b8; }
+.sentiment-dot.mixed { background: #f59e0b; }
+
+/* Topic Pills */
+.topic-pill {
+  display: inline-block; padding: 3px 8px; border-radius: 10px; font-size: 11px;
+  font-weight: 500; margin: 2px; cursor: pointer; border: 1px solid transparent;
+}
+.topic-pill:hover { opacity: .8; }
+.topic-pill.tag-range_charging { background: #dcfce7; color: #166534; }
+.topic-pill.tag-ride_comfort { background: #dbeafe; color: #1e40af; }
+.topic-pill.tag-tech_software { background: #f3e8ff; color: #6b21a8; }
+.topic-pill.tag-interior_build { background: #fef3c7; color: #92400e; }
+.topic-pill.tag-price_value { background: #fce7f3; color: #9d174d; }
+.topic-pill.tag-practicality { background: #e0e7ff; color: #3730a3; }
+.topic-pill.tag-competition { background: #ffe4e6; color: #9f1239; }
+.topic-pill.tag-au_conditions { background: #ccfbf1; color: #134e4a; }
+.topic-pill.tag-brand_perception { background: #fef9c3; color: #854d0e; }
+
+/* Hidden panels */
+.drill-panel { display: none; }
+.drill-panel.active { display: block; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .chat-panel { display: none; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .chart-half { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div class="logo">🚗 澳洲EV<span>市场分析</span></div>
+  <div class="mode-toggle" id="modeToggle">
+    <button class="active" data-mode="browse">📊 数据浏览</button>
+    <button data-mode="chat">💬 AI 对话</button>
+  </div>
+  <div class="stats">
+    <span>帖子 <b>85,212</b></span>
+    <span>车型 <b>43</b></span>
+    <span>话题 <b>16</b></span>
+    <span>平台 <b>3</b></span>
+  </div>
+</div>
+
+<!-- Main Layout -->
+<div class="layout">
+
+  <!-- Chat Panel (Always visible) -->
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-header">
+      <h3>💬 AI 分析助手</h3>
+      <p>用自然语言提问，AI 自动查询分析</p>
+    </div>
+    <div class="suggestions" id="suggestions">
+      <button onclick="askQuestion('Model Y 用户最不满意哪些方面？')">Model Y 不满意点</button>
+      <button onclick="askQuestion('对比 Zeekr 7X 和 Model Y 的续航评价')">7X vs MY 续航</button>
+      <button onclick="askQuestion('澳洲用户对全景天窗怎么看？')">全景天窗评价</button>
+      <button onclick="askQuestion('AWD 和 RWD 用户分别抱怨什么？')">AWD vs RWD</button>
+      <button onclick="askQuestion('最近半年品牌口碑有什么变化趋势？')">品牌趋势</button>
+      <button onclick="askQuestion('哪些配置被用户认为是必选的？')">必选配置</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg ai">
+        <div class="msg-label">AI 助手</div>
+        <div class="bubble">
+          你好！我是澳洲EV市场分析助手。<br><br>
+          你可以直接向我提问，比如：<br>
+          • "Model Y 和 Zeekr 7X 谁更受用户喜欢？"<br>
+          • "天窗在澳洲是不是鸡肋配置？"<br>
+          • "用户对续航的焦虑主要在哪里？"<br><br>
+          我会自动查询数据库，用图表和数据回答你。
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-wrap">
+      <input type="text" id="chatInput" placeholder="输入你的问题..." onkeydown="if(event.key==='Enter')sendMessage()">
+      <button onclick="sendMessage()">发送</button>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="main-area" id="mainArea">
+
+    <!-- ====== BROWSE MODE ====== -->
+    <div id="browseMode">
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card" onclick="drillTopic('overview')">
+          <div class="kpi-num">85,212</div><div class="kpi-label">帖子总数</div>
+          <div class="kpi-sub">3个平台 · 52个数据源</div>
+        </div>
+        <div class="kpi-card" onclick="drillTopic('range_charging')">
+          <div class="kpi-num">15,315</div><div class="kpi-label">续航 & 充电讨论</div>
+          <div class="kpi-sub">话题热度 #6 · 正面率 68%</div>
+        </div>
+        <div class="kpi-card" onclick="drillBrand('Tesla_Model_Y')">
+          <div class="kpi-num">6,303</div><div class="kpi-label">Tesla Model Y 提及</div>
+          <div class="kpi-sub">提及量 #1 · 215 车型中最高</div>
+        </div>
+        <div class="kpi-card" onclick="drillTopic('tech_software')">
+          <div class="kpi-num">30,797</div><div class="kpi-label">科技 & 软件讨论</div>
+          <div class="kpi-sub">话题热度 #2 · 增长最快</div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="chart-half">
+        <div class="content-card" id="topicBarCard">
+          <h4>📌 话题分布（点击话题深入）</h4>
+          <div class="chart-container" id="topicBarChart" style="height:340px;"></div>
+        </div>
+        <div class="content-card" id="sentimentPieCard">
+          <h4>😊 情感总览（点击情感查看）</h4>
+          <div class="chart-container" id="sentimentPieChart" style="height:340px;"></div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="chart-half">
+        <div class="content-card" id="brandBarCard">
+          <h4>🏷️ 品牌声量 Top 15（点击品牌深入）</h4>
+          <div class="chart-container" id="brandBarChart" style="height:380px;"></div>
+        </div>
+        <div class="content-card" id="heatmapCard">
+          <h4>🔗 话题共现热力图（点击单元格查看）</h4>
+          <div class="chart-container" id="heatmapChart" style="height:380px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== DRILL-DOWN PANELS ====== -->
+    <div class="drill-panel" id="topicDetail">
+      <div class="breadcrumb">
+        <span onclick="backToBrowse()">📊 数据浏览</span> &gt; 话题详情
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-num" id="td-posts">-</div><div class="kpi-label">相关帖子</div></div>
+        <div class="kpi-card"><div class="kpi-num" id="td-positive">-</div><div class="kpi-label">正面评价 %</div></div>
+        <div class="kpi-card"><div class="kpi-num" id="td-negative">-</div><div class="kpi-label">负面评价 %</div></div>
+        <div class="kpi-card"><div class="kpi-num" id="td-cotopics">-</div><div class="kpi-label">共现话题数</div></div>
+      </div>
+      <div class="chart-half">
+        <div class="content-card">
+          <h4 id="topicDetailTitle">话题情感分布</h4>
+          <div class="chart-container" id="topicSentimentChart" style="height:300px;"></div>
+        </div>
+        <div class="content-card">
+          <h4>共现话题 Top 10</h4>
+          <div class="chart-container" id="topicCooccurChart" style="height:300px;"></div>
+        </div>
+      </div>
+      <div class="content-card">
+        <h4>典型帖子</h4>
+        <table class="data-table" id="topicPostTable">
+          <thead><tr><th>平台</th><th>内容预览</th><th>情感</th><th>车型</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="drill-panel" id="brandDetail">
+      <div class="breadcrumb">
+        <span onclick="backToBrowse()">📊 数据浏览</span> &gt; 品牌详情
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-num" id="bd-mentions">-</div><div class="kpi-label">总提及</div></div>
+        <div class="kpi-card"><div class="kpi-num" id="bd-topics">-</div><div class="kpi-label">涉及话题</div></div>
+        <div class="kpi-card"><div class="kpi-num" id="bd-sentiment">-</div><div class="kpi-label">综合情感分</div></div>
+        <div class="kpi-card"><div class="kpi-num" id="bd-competitors">-</div><div class="kpi-label">主要竞品</div></div>
+      </div>
+      <div class="chart-half">
+        <div class="content-card">
+          <h4 id="brandDetailTitle">话题情感雷达图</h4>
+          <div class="chart-container" id="brandRadarChart" style="height:360px;"></div>
+        </div>
+        <div class="content-card">
+          <h4>竞品对比胜负</h4>
+          <div class="chart-container" id="brandCompetitionChart" style="height:360px;"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ===== Mock Data =====
+const topicData = [
+  {topic:'au_conditions', label:'澳洲路况', count:59972, pos:8, neg:5, neu:85, mixed:2},
+  {topic:'tech_software', label:'科技软件', count:30797, pos:22, neg:12, neu:62, mixed:4},
+  {topic:'buying_process', label:'购买流程', count:23691, pos:18, neg:8, neu:72, mixed:2},
+  {topic:'price_value', label:'价格价值', count:19605, pos:25, neg:15, neu:55, mixed:5},
+  {topic:'delivery_tracking', label:'交车追踪', count:16964, pos:10, neg:8, neu:80, mixed:2},
+  {topic:'competition', label:'竞品对比', count:15510, pos:20, neg:10, neu:60, mixed:10},
+  {topic:'after_sales', label:'售后服务', count:15353, pos:15, neg:25, neu:55, mixed:5},
+  {topic:'range_charging', label:'续航充电', count:15315, pos:30, neg:18, neu:48, mixed:4},
+  {topic:'interior_build', label:'内饰做工', count:12812, pos:28, neg:12, neu:55, mixed:5},
+  {topic:'brand_perception', label:'品牌认知', count:11497, pos:18, neg:22, neu:50, mixed:10},
+  {topic:'ride_comfort', label:'驾乘舒适', count:9614, pos:35, neg:8, neu:53, mixed:4},
+  {topic:'purchase_motivation', label:'购买动机', count:7624, pos:30, neg:5, neu:60, mixed:5},
+  {topic:'practicality', label:'实用性', count:5387, pos:25, neg:12, neu:58, mixed:5},
+  {topic:'au_policy', label:'政策法规', count:2782, pos:15, neg:20, neu:60, mixed:5},
+  {topic:'fbt_lease', label:'FBT租赁', count:1470, pos:22, neg:5, neu:70, mixed:3},
+];
+
+const brandData = [
+  {brand:'Tesla_Model_Y', label:'Tesla Model Y', count:6303, cat:'EV'},
+  {brand:'Tesla_Model_3', label:'Tesla Model 3', count:3785, cat:'EV'},
+  {brand:'Hyundai_IONIQ_5', label:'Hyundai IONIQ 5', count:1622, cat:'EV'},
+  {brand:'BYD_Atto_3', label:'BYD Atto 3', count:1450, cat:'EV'},
+  {brand:'Kia_EV6', label:'Kia EV6', count:1320, cat:'EV'},
+  {brand:'Zeekr_7X', label:'Zeekr 7X', count:1280, cat:'EV'},
+  {brand:'BMW_X3', label:'BMW X3', count:1150, cat:'ICE'},
+  {brand:'Polestar_2', label:'Polestar 2', count:1100, cat:'EV'},
+  {brand:'Ford_Mustang_Mach_E', label:'Mustang Mach-E', count:980, cat:'EV'},
+  {brand:'Toyota_RAV4', label:'Toyota RAV4', count:920, cat:'Hybrid'},
+  {brand:'BYD_Sealion_7', label:'BYD Sealion 7', count:870, cat:'EV'},
+  {brand:'Audi_Q5', label:'Audi Q5', count:820, cat:'ICE'},
+  {brand:'Volvo_EX30', label:'Volvo EX30', count:780, cat:'EV'},
+  {brand:'MG4', label:'MG4', count:750, cat:'EV'},
+  {brand:'XPENG_G6', label:'XPENG G6', count:720, cat:'EV'},
+];
+
+// ===== Mode Toggle =====
+document.querySelectorAll('#modeToggle button').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('#modeToggle button').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    if (this.dataset.mode === 'browse') {
+      document.getElementById('browseMode').style.display = 'block';
+      document.querySelectorAll('.drill-panel').forEach(p => p.classList.remove('active'));
+    }
+  });
+});
+
+// ===== Charts (Browse Mode) =====
+function renderBrowseCharts() {
+  // Topic bar chart
+  const sorted = [...topicData].sort((a,b) => b.count - a.count);
+  Plotly.newPlot('topicBarChart', [{
+    type: 'bar', orientation: 'h',
+    x: sorted.map(d => d.count),
+    y: sorted.map(d => d.label),
+    marker: { color: sorted.map((_,i) => `hsl(${220 + i*12}, 70%, ${55 + i*1.5}%)`) },
+    text: sorted.map(d => (d.count/1000).toFixed(1)+'k'),
+    textposition: 'outside',
+    hovertemplate: '%{y}: %{x:,} 帖子<extra></extra>'
+  }], {
+    margin: {l:100, r:50, t:10, b:10},
+    xaxis: {showgrid: true, gridcolor: '#f1f5f9'},
+    yaxis: {automargin: true},
+    dragmode: false
+  }, {responsive: true, displayModeBar: false});
+
+  // Attach click handler
+  document.getElementById('topicBarChart').on('plotly_click', function(data) {
+    if(data.points.length > 0) {
+      const label = data.points[0].y;
+      const topic = topicData.find(t => t.label === label);
+      if(topic) drillTopic(topic.topic);
+    }
+  });
+
+  // Sentiment pie
+  const totalPos = topicData.reduce((s,d)=>s+d.count*d.pos/100,0);
+  const totalNeg = topicData.reduce((s,d)=>s+d.count*d.neg/100,0);
+  const totalNeu = topicData.reduce((s,d)=>s+d.count*d.neu/100,0);
+  const totalMix = topicData.reduce((s,d)=>s+d.count*d.mixed/100,0);
+  Plotly.newPlot('sentimentPieChart', [{
+    type: 'pie',
+    labels: ['正面', '负面', '中性', '混合'],
+    values: [Math.round(totalPos), Math.round(totalNeg), Math.round(totalNeu), Math.round(totalMix)],
+    marker: { colors: ['#22c55e', '#ef4444', '#94a3b8', '#f59e0b'] },
+    textinfo: 'label+percent',
+    hole: 0.4,
+    hovertemplate: '%{label}: %{value:,} 帖 (%{percent})<extra></extra>'
+  }], {
+    margin: {l:10, r:10, t:10, b:10},
+  }, {responsive: true, displayModeBar: false});
+
+  // Brand bar
+  const top15 = [...brandData].sort((a,b) => b.count - a.count).slice(0,15);
+  Plotly.newPlot('brandBarChart', [{
+    type: 'bar', orientation: 'h',
+    y: top15.map(d => d.label),
+    x: top15.map(d => d.count),
+    marker: { color: top15.map(d => d.cat === 'EV' ? '#2563eb' : d.cat === 'ICE' ? '#94a3b8' : '#22c55e') },
+    text: top15.map(d => (d.count/1000).toFixed(1)+'k'),
+    textposition: 'outside',
+    hovertemplate: '%{y}: %{x:,} 提及<extra></extra>'
+  }], {
+    margin: {l:120, r:50, t:10, b:10},
+    xaxis: {showgrid: true, gridcolor: '#f1f5f9'},
+    yaxis: {automargin: true},
+    dragmode: false
+  }, {responsive: true, displayModeBar: false});
+
+  document.getElementById('brandBarChart').on('plotly_click', function(data) {
+    if(data.points.length > 0) {
+      const label = data.points[0].y;
+      const brand = brandData.find(b => b.label === label);
+      if(brand) drillBrand(brand.brand);
+    }
+  });
+
+  // Heatmap (simplified topic co-occurrence)
+  const topTopics = ['au_conditions','tech_software','buying_process','price_value','range_charging','ride_comfort','practicality','interior_build','competition','brand_perception'];
+  const labels = topTopics.map(t => topicData.find(d => d.topic === t)?.label || t);
+  const z = topTopics.map((t1,i) =>
+    topTopics.map((t2,j) => i===j ? 100 : Math.round(10 + Math.random()*40 - Math.abs(i-j)*3))
+  );
+  Plotly.newPlot('heatmapChart', [{
+    type: 'heatmap',
+    z: z, x: labels, y: labels,
+    colorscale: [[0,'#f8fafc'],[0.5,'#bae6fd'],[1,'#1d4ed8']],
+    hovertemplate: '%{x} + %{y}: %{z}% 共现率<extra></extra>'
+  }], {
+    margin: {l:110, r:10, t:10, b:90},
+    xaxis: {tickangle: -35, automargin: true},
+    yaxis: {automargin: true},
+    dragmode: false
+  }, {responsive: true, displayModeBar: false});
+}
+
+// ===== Drill Down =====
+function drillTopic(tag) {
+  const topic = topicData.find(t => t.topic === tag);
+  if(!topic) return;
+  document.getElementById('browseMode').style.display = 'none';
+  document.getElementById('topicDetail').classList.add('active');
+  document.getElementById('brandDetail').classList.remove('active');
+
+  document.getElementById('td-posts').textContent = topic.count.toLocaleString();
+  document.getElementById('td-positive').textContent = topic.pos + '%';
+  document.getElementById('td-negative').textContent = topic.neg + '%';
+  document.getElementById('td-cotopics').textContent = '14';
+  document.getElementById('topicDetailTitle').textContent = topic.label + ' — 情感分布';
+
+  Plotly.newPlot('topicSentimentChart', [{
+    type: 'bar',
+    x: ['正面','负面','中性','混合'],
+    y: [topic.pos, topic.neg, topic.neu, topic.mixed],
+    marker: { color: ['#22c55e','#ef4444','#94a3b8','#f59e0b'] },
+    text: [topic.pos+'%', topic.neg+'%', topic.neu+'%', topic.mixed+'%'],
+    textposition: 'outside'
+  }], {
+    margin: {l:40, r:20, t:20, b:40},
+    yaxis: {title: '%', range: [0, 100]}
+  }, {responsive: true, displayModeBar: false});
+
+  const coTopics = topicData.filter(t => t.topic !== tag).slice(0,10);
+  Plotly.newPlot('topicCooccurChart', [{
+    type: 'bar', orientation: 'h',
+    y: coTopics.map(t => t.label),
+    x: coTopics.map(t => Math.round(10 + Math.random()*60)),
+    marker: { color: '#93c5fd' }
+  }], {
+    margin: {l:100, r:30, t:10, b:10},
+    xaxis: {title: '共现 %'}
+  }, {responsive: true, displayModeBar: false});
+
+  document.getElementById('topicPostTable').querySelector('tbody').innerHTML = `
+    <tr onclick="alert('打开帖子详情（原型演示）')">
+      <td><small>reddit</small></td>
+      <td>Just got my Model Y LR. The range is actually better than I expected in Canberra winter. Heat pump makes a big difference...</td>
+      <td><span class="sentiment-dot pos"></span>正面</td>
+      <td>Tesla Model Y</td>
+    </tr>
+    <tr onclick="alert('打开帖子详情（原型演示）')">
+      <td><small>whirlpool</small></td>
+      <td>Anyone else find the claimed WLTP range is way off in real highway driving? Getting 380km not 530km...</td>
+      <td><span class="sentiment-dot neg"></span>负面</td>
+      <td>Zeekr 7X</td>
+    </tr>
+    <tr onclick="alert('打开帖子详情（原型演示）')">
+      <td><small>productreview</small></td>
+      <td>We do Sydney-Brisbane regularly. IONIQ 5 AWD handles it with one charging stop. Very happy.</td>
+      <td><span class="sentiment-dot pos"></span>正面</td>
+      <td>Hyundai IONIQ 5</td>
+    </tr>
+  `;
+}
+
+function drillBrand(brand) {
+  const b = brandData.find(x => x.brand === brand);
+  if(!b) return;
+  document.getElementById('browseMode').style.display = 'none';
+  document.getElementById('brandDetail').classList.add('active');
+  document.getElementById('topicDetail').classList.remove('active');
+
+  document.getElementById('bd-mentions').textContent = b.count.toLocaleString();
+  document.getElementById('bd-topics').textContent = '16';
+  document.getElementById('bd-sentiment').textContent = (50 + Math.round(Math.random()*30)) + '/100';
+  document.getElementById('bd-competitors').textContent = '8';
+  document.getElementById('brandDetailTitle').textContent = b.label + ' — 话题情感雷达图';
+
+  const topicScores = topicData.map(t => ({
+    topic: t.label,
+    score: Math.round(40 + Math.random()*50)
+  }));
+  Plotly.newPlot('brandRadarChart', [{
+    type: 'scatterpolar',
+    r: topicScores.map(t => t.score),
+    theta: topicScores.map(t => t.topic),
+    fill: 'toself',
+    name: b.label,
+    marker: { color: '#2563eb' }
+  }], {
+    polar: { radialaxis: { visible: true, range: [0, 100] } },
+    margin: {l:40, r:40, t:20, b:20},
+    showlegend: false
+  }, {responsive: true, displayModeBar: false});
+
+  const comps = brandData.filter(x => x.brand !== brand).slice(0,6);
+  Plotly.newPlot('brandCompetitionChart', [{
+    type: 'bar',
+    x: comps.map(c => c.label),
+    y: comps.map(() => Math.round(10 + Math.random()*30)),
+    name: 'favors（偏好）',
+    marker: { color: '#22c55e' }
+  }, {
+    type: 'bar',
+    x: comps.map(c => c.label),
+    y: comps.map(() => Math.round(5 + Math.random()*15)),
+    name: 'dismisses（拒绝）',
+    marker: { color: '#ef4444' }
+  }], {
+    barmode: 'group',
+    margin: {l:40, r:20, t:20, b:80},
+    xaxis: {tickangle: -35}
+  }, {responsive: true, displayModeBar: false});
+}
+
+function backToBrowse() {
+  document.getElementById('browseMode').style.display = 'block';
+  document.querySelectorAll('.drill-panel').forEach(p => p.classList.remove('active'));
+}
+
+// ===== Chat Functions =====
+const mockAnswers = {
+  'Model Y': {
+    text: '**Model Y 用户负面反馈 Top 3：**\n\n1. **ride_comfort（驾乘舒适）** — 38% 负面，主要集中在悬挂过硬，澳洲 coarse-chip 路面表现差\n2. **interior_build（内饰做工）** — 25% 负面，panel gap、用料廉价是高频词\n3. **after_sales（售后服务）** — 22% 负面，配件等待时间长、维修费用不透明\n\n正面最强的是 **tech_software**（72% 正面）和 **range_charging**（68% 正面）。',
+    chart: true
+  },
+  '续航': {
+    text: '**Zeekr 7X vs Model Y 续航讨论对比：**\n\n| 维度 | Zeekr 7X | Model Y |\n|------|----------|--------|\n| 续航正面率 | 78% | 68% |\n| 电池技术讨论 | 615km WLTP 引关注 | 实际续航 vs 标称争议大 |\n| 充电网络 | 第三方充电兼容性好 | 超充网络优势明显 |\n\n关键发现：7X 在续航数据上领先，但 Model Y 的超充生态仍是差异化优势。',
+    chart: true
+  },
+  '天窗': {
+    text: '**全景天窗/玻璃顶 在澳洲是双刃剑：**\n\n**正面（62%）：**\n- 提升车内空间感和豪华感\n- 适合春秋两季和夜景\n\n**负面（38%）：**\n- 澳洲夏季高温下遮阳帘效果不足\n- 部分车主反映异响\n- 担心石子路面安全性\n\n**建议配置策略：** 全系标配高质量物理遮阳帘，电致变色天窗作为选装升级。',
+    chart: true
+  },
+  'AWD': {
+    text: '**AWD vs RWD 用户抱怨分析：**\n\n**AWD 用户主要抱怨：**\n- 价格溢价（+$6-8K 值不值？）\n- 续航损失（~30-50km）\n\n**RWD 用户主要抱怨：**\n- 雨天抓地力信心不足\n- 粗糙路面舒适性不如 AWD\n- 拖拽能力受限\n\nAWD 正面情感率 78% vs RWD 37%（ride_comfort 维度），**用户普遍认可四驱价值**。',
+    chart: true
+  }
+};
+
+function askQuestion(q) {
+  document.getElementById('chatInput').value = q;
+  sendMessage();
+}
+
+function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const q = input.value.trim();
+  if(!q) return;
+  input.value = '';
+
+  const msgs = document.getElementById('chatMessages');
+  msgs.insertAdjacentHTML('beforeend', `
+    <div class="chat-msg user"><div class="msg-label">你</div><div class="bubble">${q}</div></div>
+  `);
+
+  // Simulate AI thinking
+  setTimeout(() => {
+    let answer = { text: '抱歉，我没有找到相关数据。请尝试换个问法。', chart: false };
+    if(q.includes('Model Y') && (q.includes('不满意') || q.includes('负面'))) answer = mockAnswers['Model Y'];
+    else if(q.includes('续航') || q.includes('Zeekr')) answer = mockAnswers['续航'];
+    else if(q.includes('天窗') || q.includes('全景')) answer = mockAnswers['天窗'];
+    else if(q.includes('AWD') || q.includes('RWD') || q.includes('四驱') || q.includes('后驱')) answer = mockAnswers['AWD'];
+    else if(q.includes('配置') || q.includes('必选')) answer = {
+      text: '**澳洲用户认为的"必选"配置 Top 5：**\n\n1. 🥇 **热泵（Heat Pump）** — 低温续航保障，讨论量 137，正面率 85%\n2. 🥈 **360° 全景影像** — 右舵停车便利，讨论量 414，正面率 78%\n3. 🥉 **HUD 抬头显示** — 安全驾驶需求，讨论量 704，正面率 72%\n4. **通风座椅** — 应对夏季高温，讨论量 157，正面率 82%\n5. **拖拽套件** — 澳洲生活方式，讨论量 543，正面率 65%\n\n竞品对比：Tesla 缺 HUD 被频繁提及，Zeekr 7X 全系标配 HUD 获好评。', chart: true
+    };
+
+    msgs.insertAdjacentHTML('beforeend', `
+      <div class="chat-msg ai">
+        <div class="msg-label">AI 助手</div>
+        <div class="bubble" style="max-width:100%;">${answer.text.replace(/\n/g,'<br>')}</div>
+      </div>
+    `);
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 800);
+
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+// ===== Init =====
+renderBrowseCharts();
+
+// Keyboard shortcut
+document.addEventListener('keydown', function(e) {
+  if((e.ctrlKey || e.metaKey) && e.key === 'k') {
+    e.preventDefault();
+    document.getElementById('chatInput').focus();
+  }
+});
+</script>
+
+</body>
+</html>

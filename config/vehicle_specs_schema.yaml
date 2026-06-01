@@ -1,0 +1,487 @@
+# ============================================================
+# 车型配置表 — YAML 数据格式规范
+# ============================================================
+#
+# 用途：为分析平台提供配置级数据，支撑版本竞争力分析、
+#       同价位配置对标、配置缺失→用户抱怨关联等分析场景。
+#
+# 优先级：优先填核心竞品（建议 6-8 款），不需要一次性覆盖 43 款。
+#         数据质量 >> 覆盖面。
+#
+# 填写原则：
+#   - 价格统一用 AUD（澳元），含上路费前指导价
+#   - 续航统一用 WLTP 标准
+#   - 配置名称尽量用行业通用术语（参考下方 feature 标准名列表）
+#   - 不确定的字段可以留空或删除该行
+# ============================================================
+
+# ============ 全局：配置功能标准名称参考 ============
+# 为了避免不同品牌对同一功能叫法不同（如 BMW 叫 "Head-Up Display"、
+# Tesla 叫 "No HUD"、Zeekr 叫 "AR-HUD"），统一使用以下标准名。
+# 填写 variant 的 features 时请从下列名称中选择，没有的可以新增。
+#
+# ---- 驾驶辅助 ----
+# adaptive_cruise_control   自适应巡航
+# lane_keep_assist          车道保持
+# blind_spot_monitor        盲区监测
+# auto_park                 自动泊车
+# driver_attention_monitor  驾驶员注意力监测
+# surround_view_camera      360° 全景影像
+# forward_collision_warning 前向碰撞预警
+# traffic_sign_recognition  交通标志识别
+# auto_emergency_braking    自动紧急制动
+#
+# ---- 座舱显示 ----
+# hud                       抬头显示 (HUD / AR-HUD)
+# digital_instrument_cluster 全液晶仪表盘
+# large_center_screen       中控大屏（≥12寸）
+# passenger_screen          副驾屏
+# rear_seat_screen          后排娱乐屏
+# wireless_apple_carplay    无线 Apple CarPlay
+# wireless_android_auto     无线 Android Auto
+#
+# ---- 座椅 ----
+# heated_seats              座椅加热
+# ventilated_seats          座椅通风
+# massage_seats             座椅按摩
+# power_seats               电动座椅调节
+# memory_seats              座椅记忆
+# lumbar_support            腰部支撑
+# heated_rear_seats         后排座椅加热
+# foldable_rear_seats       后排座椅放倒
+# premium_upholstery        高级材质（真皮/仿皮/Nappa等）
+#
+# ---- 空调/热管理 ----
+# heat_pump                 热泵空调
+# multi_zone_climate        多区独立空调
+# rear_ac_vents             后排出风口
+# preconditioning            电池预加热/预冷
+#
+# ---- 天窗/玻璃 ----
+# panoramic_roof            全景天窗/玻璃顶
+# sunroof                   传统天窗（可开启）
+# power_sunshade            电动遮阳帘
+# acoustic_glass            双层隔音玻璃
+# privacy_glass             隐私玻璃
+# electrochromic_roof       电致变色天窗
+#
+# ---- 灯光 ----
+# matrix_headlights         矩阵大灯
+# auto_high_beam            自动远光灯
+# ambient_lighting          氛围灯
+# welcome_light             迎宾灯
+#
+# ---- 音响 ----
+# premium_audio             高级音响（Bose/Harman/B&O/Meridian等）
+# entry_audio               基础音响
+#
+# ---- 底盘/悬挂 ----
+# adaptive_suspension       自适应悬挂/空气悬挂
+# sport_suspension          运动悬挂
+# adjustable_ride_height    可调车高
+# off_road_mode             越野模式
+#
+# ---- 拖拽 ----
+# tow_bar                   拖车钩/拖拽套件
+# tow_package               拖拽包（含线束+散热升级）
+#
+# ---- 便利性 ----
+# powered_tailgate          电动尾门
+# kick_sensor_tailgate      一脚踢尾门
+# wireless_phone_charger    无线充电
+# usb_c_ports               USB-C 接口
+# frunk                     前备箱
+# keyless_entry             无钥匙进入
+# remote_climate_control    远程空调控制
+# dashcam                   内置行车记录仪
+# roof_rails                车顶行李架
+# heat_pump                 热泵
+#
+# ---- 安全 ----
+# curtain_airbags           侧气帘
+# rear_cross_traffic_alert  后方交叉碰撞预警
+# door_exit_warning         开门预警
+# tyre_pressure_monitor     胎压监测
+# isofix                    ISOFIX 儿童座椅接口
+
+# ============ 配置功能标准名称参考 END ============
+
+
+# ============ 数据格式 ============
+
+vehicles:
+
+  # ----------------------------------------------------
+  # 示例 1：Tesla Model Y（完整示范）
+  # ----------------------------------------------------
+  - canonical_name: "Tesla_Model_Y"    # 必须与 vehicle_registry.json 中一致
+    display_name: "Tesla Model Y"       # 前端展示用
+    brand: "Tesla"
+    category: "EV"                      # EV / PHEV / Hybrid / ICE
+    segment: "mid_size_suv"             # compact_suv / mid_size_suv / large_suv / sedan / ute
+    market_position: "主流高端"          # 市场定位描述（自由文本）
+    target_price_range_aud: [55900, 79900]  # 全系价格区间 [入门价, 顶配价]
+
+    # 变体/版本/配置等级
+    variants:
+      - name: "RWD Standard Range"
+        price_aud: 55900               # 不含上路费的指导价
+        price_note: ""                 # 价格备注（如"2025款调价前"），可不填
+        drivetrain: "RWD"
+        battery_kwh: 60                # 可用容量
+        range_wltp_km: 455
+        acceleration_0_100: 6.9        # 秒
+        top_speed_kmh: 217
+        dc_charge_kw: 170              # 最大直流快充功率
+        seating: 5
+        tow_capacity_kg: 1600          # 最大拖拽能力（braked），若无填 0
+        ground_clearance_mm: 167       # 离地间隙
+        boot_space_l: 854              # 后备箱容积（后排放倒前/后，填一个即可）
+
+        features_standard:             # 该版本标配的功能（从标准名列表选）
+          - heat_pump
+          - panoramic_roof
+          - large_center_screen       # 15寸中控屏
+          - heated_seats
+          - power_seats
+          - wireless_phone_charger
+          - keyless_entry
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - auto_emergency_braking
+          - powered_tailgate
+          - isofix
+          - frunk
+
+        features_optional:             # 可选装/选装包
+          - name: "White Interior"     # 选装包名称
+            price_aud: 1500
+            includes:
+              - premium_upholstery     # 白色高级内饰
+          - name: "Tow Package"
+            price_aud: 1500
+            includes:
+              - tow_bar
+              - tow_package
+          - name: "7-Seat Interior"
+            price_aud: 3500
+            includes:
+              - foldable_rear_seats   # 第三排折叠座椅
+
+        features_notable_missing:      # 用户常提及、此版本没有的配置
+          - hud                         # "这个价位不给HUD"是高频吐槽
+          - surround_view_camera        # 需升级到FSD才有视觉全景
+          - ventilated_seats            # 全系无
+          - matrix_headlights
+          - acoustic_glass              # 双层玻璃仅前排
+
+        launch_date: "2023-05"         # 在澳洲上市的日期，用于判断是否新品
+        facelift_date: ""              # 改款日期，无则留空
+
+      - name: "Long Range AWD"
+        price_aud: 65900
+        drivetrain: "AWD"
+        battery_kwh: 78                # LG NMC
+        range_wltp_km: 533
+        acceleration_0_100: 5.0
+        top_speed_kmh: 217
+        dc_charge_kw: 250
+        seating: 5
+        tow_capacity_kg: 1600
+        ground_clearance_mm: 167
+        boot_space_l: 854
+        features_standard:
+          - heat_pump
+          - panoramic_roof
+          - large_center_screen
+          - heated_seats
+          - power_seats
+          - wireless_phone_charger
+          - keyless_entry
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - auto_emergency_breaking
+          - powered_tailgate
+          - isofix
+          - frunk
+          - premium_audio              # 13扬声器 vs 标准版7扬声器
+          - acoustic_glass             # 前排双层玻璃
+        features_optional:
+          - name: "White Interior"
+            price_aud: 1500
+            includes:
+              - premium_upholstery
+          - name: "Tow Package"
+            price_aud: 1500
+            includes:
+              - tow_bar
+              - tow_package
+          - name: "7-Seat Interior"
+            price_aud: 3500
+            includes:
+              - foldable_rear_seats
+        features_notable_missing:
+          - hud
+          - surround_view_camera
+          - ventilated_seats
+          - matrix_headlights
+        launch_date: "2023-05"
+
+      - name: "Performance AWD"
+        price_aud: 79900
+        drivetrain: "AWD"
+        battery_kwh: 78
+        range_wltp_km: 514
+        acceleration_0_100: 3.7
+        top_speed_kmh: 250
+        dc_charge_kw: 250
+        seating: 5
+        tow_capacity_kg: 1600
+        ground_clearance_mm: 155        # 比标准版低12mm（运动悬挂）
+        boot_space_l: 854
+        features_standard:
+          - heat_pump
+          - panoramic_roof
+          - large_center_screen
+          - heated_seats
+          - power_seats
+          - wireless_phone_charger
+          - keyless_entry
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - auto_emergency_breaking
+          - powered_tailgate
+          - isofix
+          - frunk
+          - premium_audio
+          - acoustic_glass
+          - matrix_headlights
+          - sport_suspension             # 运动调校悬挂
+          - premium_upholstery           # Performance专属座椅
+        features_optional:
+          - name: "Tow Package"
+            price_aud: 1500
+            includes:
+              - tow_bar
+              - tow_package
+        features_notable_missing:
+          - hud
+          - surround_view_camera
+          - ventilated_seats
+          - adaptive_suspension         # 只有运动悬挂，无自适应
+        launch_date: "2023-05"
+        special_note: "2024年4月起后排改为隐私玻璃标配（之前为选装）"
+
+    # 该车型的通用备注
+    notes: |
+      - 全系不支持 Apple CarPlay / Android Auto
+      - 全系无 HUD 和 360°全景影像（Tesla Vision 替代）
+      - 超充网络是竞争壁垒（无法量化但分析时需注意）
+      - 2024年起取消了雷达，仅用摄像头方案
+
+  # ----------------------------------------------------
+  # 示例 2：Zeekr 7X（简化示范 — 只需填你掌握的即可）
+  # ----------------------------------------------------
+  - canonical_name: "Zeekr_7X"
+    display_name: "Zeekr 7X"
+    brand: "Zeekr"
+    category: "EV"
+    segment: "mid_size_suv"
+    market_position: "高端性价比"
+    target_price_range_aud: [64900, 73900]
+
+    variants:
+      - name: "Premium RWD"
+        price_aud: 64900
+        drivetrain: "RWD"
+        battery_kwh: 75
+        range_wltp_km: 480
+        acceleration_0_100: 5.9
+        features_standard:
+          - hud
+          - heat_pump
+          - surround_view_camera
+          - panoramic_roof
+          - heated_seats
+          - ventilated_seats
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - large_center_screen
+          - digital_instrument_cluster
+          - wireless_phone_charger
+          - powered_tailgate
+          - ambient_lighting
+          - matrix_headlights
+          - keyless_entry
+          - isofix
+        features_optional:
+          - name: "Premium Audio"
+            price_aud: 1500
+            includes:
+              - premium_audio
+        features_notable_missing:
+          - acoustic_glass
+        launch_date: "2024-11"
+
+      - name: "Performance AWD"
+        price_aud: 73900
+        drivetrain: "AWD"
+        battery_kwh: 100
+        range_wltp_km: 615
+        acceleration_0_100: 3.8
+        features_standard:
+          - hud
+          - heat_pump
+          - surround_view_camera
+          - panoramic_roof
+          - heated_seats
+          - ventilated_seats
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - large_center_screen
+          - digital_instrument_cluster
+          - wireless_phone_charger
+          - powered_tailgate
+          - ambient_lighting
+          - matrix_headlights
+          - keyless_entry
+          - isofix
+          - premium_audio
+        features_optional:
+          - name: "Air Suspension"
+            price_aud: 2500
+            includes:
+              - adaptive_suspension
+              - adjustable_ride_height
+          - name: "Tow Package"
+            price_aud: 2000
+            includes:
+              - tow_bar
+              - tow_package
+        features_notable_missing:
+          - acoustic_glass
+        launch_date: "2024-11"
+
+    notes: |
+      - 全系标配 HUD 和 360°全景，此为 vs Model Y 的核心配置优势
+      - 澳洲市场新进入者（2024年底），售后网络仍在建设中
+
+# ============ 字段速查表 ============
+#
+# 字段名                 必填?  类型       说明
+# ─────────────────────────────────────────────────
+# canonical_name         ✅    string     与 vehicle_registry.json 一致
+# display_name           ✅    string     前端展示用
+# brand                  ✅    string     品牌名
+# category               ✅    enum       EV / PHEV / Hybrid / ICE
+# segment                ✅    enum       compact_suv / mid_size_suv / large_suv / sedan / ute
+# market_position        ❌    string     自由文本，如"主流高端""性价比"
+# target_price_range_aud ❌    [int,int]  全系价格区间
+#
+# variants[].name         ✅    string     版本名称（含驱动+配置级别）
+# variants[].price_aud    ✅    int        澳元指导价
+# variants[].price_note   ❌    string     价格备注
+# variants[].drivetrain   ✅    enum       RWD / FWD / AWD / 4WD
+# variants[].battery_kwh  ❌    float      可用电池容量
+# variants[].range_wltp_km ❌   int        WLTP续航
+# variants[].acceleration_0_100 ❌ float   百公里加速（秒）
+# variants[].top_speed_kmh ❌    int        极速
+# variants[].dc_charge_kw ❌    int        最大快充功率
+# variants[].seating      ❌    int        座位数
+# variants[].tow_capacity_kg ❌  int        最大拖拽能力（braked）
+# variants[].ground_clearance_mm ❌ int     离地间隙
+# variants[].boot_space_l ❌    int        后备箱容积
+#
+# variants[].features_standard    ❌  [string]  标配功能列表（从标准名选）
+# variants[].features_optional    ❌  [{name, price_aud, includes}]  选装包列表
+# variants[].features_notable_missing ❌ [string]  该版本缺少的用户高频关注配置
+# variants[].launch_date        ❌  string    澳洲上市日期 "YYYY-MM"
+# variants[].facelift_date      ❌  string    改款日期
+# variants[].special_note       ❌  string    版本特殊说明
+#
+# notes                    ❌  string    该车型全局备注（全系特性等）
+
+# ============ 建议填写的优先级 ============
+#
+# 第一批（核心竞品，建议全量填写）：
+#   Tesla_Model_Y, Zeekr_7X, Hyundai_IONIQ_5, BYD_Sealion_7,
+#   Kia_EV6, XPENG_G6
+#
+# 第二批（重要参考，填基础信息即可）：
+#   Tesla_Model_3, BYD_Atto_3, Polestar_2, Volvo_EX30,
+#   Ford_Mustang_Mach_E, Toyota_BZ4X, MG4, Deepal_S07
+#
+# 第三批（ICE/Hybrid 参考，只填品牌+价格+核心配置）：
+#   BMW_X3, Audi_Q5, Toyota_RAV4, Mazda_CX_5, Hyundai_Tucson
+
+# ============ 配置功能别名表 (feature_aliases) ============
+# 用途: 连接用户讨论中的自然语言 ↔ Configdata 标准名
+# 集成到 schema_v2.sql + feature_aliases 表中,
+#   tag_posts.py 提取 sentiment_targets 时用此表做实体标准化
+# 下面按标准名给出别名列表 (每行: 标准名 → 别名1, 别名2, ...)
+#
+# hud → HUD, head-up display, heads up display, head up display, AR-HUD
+# ventilated_seats → ventilated seats, seat ventilation, cooled seats, seat cooling
+# surround_view_camera → 360 camera, 360° camera, surround view, surround camera, 360 view, bird eye view
+# power_sunshade → power sunshade, electric sunshade, sun blind, roof shade
+# glass_roof → glass roof, panoramic roof, panoramic glass, panoramic sunroof, full glass roof
+# adaptive_suspension → adaptive suspension, air suspension, adaptive dampers, CCD, adjustable suspension
+# matrix_headlights → matrix headlights, matrix LED, adaptive headlights, matrix light
+# premium_audio → premium audio, premium sound, Bose, Harman Kardon, B&O, Meridian, Dynaudio, upgraded audio
+# wireless_apple_carplay → wireless CarPlay, CarPlay, wireless Apple CarPlay
+# wireless_android_auto → wireless Android Auto, Android Auto
+# heat_pump → heat pump, heat pump system
+# powered_tailgate → powered tailgate, power tailgate, electric tailgate, automatic tailgate
+# tow_bar → tow bar, towbar, tow hitch, tow package, towing
+# acoustic_glass → acoustic glass, double glazing, laminated glass, double-layer glass
+# massage_seats → massage seats, seat massage, massaging seats
+# power_seats → power seats, electric seats, power adjustable seats
+# memory_seats → memory seats, seat memory, driver memory
+# lumbar_support → lumbar support, lumbar adjustment
+# heated_seats → heated seats, seat heating, heated front seats
+# heated_rear_seats → heated rear seats, rear seat heating
+# rear_ac_vents → rear AC vents, rear air vents, rear air conditioning
+# multi_zone_climate → multi-zone climate, dual-zone climate, tri-zone climate
+# ambient_lighting → ambient lighting, mood lighting, interior ambient light
+# wireless_phone_charger → wireless phone charger, wireless charger, wireless charging pad, Qi charger
+# keyless_entry → keyless entry, keyless go, smart key, proximity key
+# remote_climate_control → remote climate control, remote AC, app climate control
+# powered_tailgate → powered tailgate, power tailgate, electric tailgate
+# kick_sensor_tailgate → kick sensor tailgate, hands-free tailgate, foot-activated tailgate
+# roof_rails → roof rails, roof rack, roof bars
+# isofix → ISOFIX, child seat anchor, child seat mount
+# tyre_pressure_monitor → tyre pressure monitor, tire pressure monitor, TPMS
+# dashcam → dashcam, dash cam, built-in dashcam
+# frunk → frunk, front trunk, front boot
+# auto_park → auto park, automatic parking, self-parking, APA
+# lane_keep_assist → lane keep assist, LKA, lane centering, lane assist
+# adaptive_cruise_control → adaptive cruise control, ACC, radar cruise
+# blind_spot_monitor → blind spot monitor, BSM, blind spot detection
+# auto_emergency_braking → auto emergency braking, AEB, automatic braking
+# forward_collision_warning → forward collision warning, FCW, collision alert
+# rear_cross_traffic_alert → rear cross traffic alert, RCTA, cross traffic alert
+# traffic_sign_recognition → traffic sign recognition, TSR, speed sign recognition
+# driver_attention_monitor → driver attention monitor, driver monitor, fatigue detection
+# door_exit_warning → door exit warning, safe exit, door open warning
+# digital_instrument_cluster → digital instrument cluster, digital dash, digital cockpit
+# large_center_screen → large center screen, large touchscreen, big screen
+# passenger_screen → passenger screen, passenger display, co-driver screen
+# rear_seat_screen → rear seat screen, rear entertainment, rear display
+# electrochromic_roof → electrochromic roof, smart glass, dimming glass, SPD roof
+# adjustable_ride_height → adjustable ride height, height adjustable, air suspension height
+# sport_suspension → sport suspension, sport-tuned suspension
+# off_road_mode → off-road mode, off road mode, terrain mode
+# v2l → V2L, vehicle to load, V2X, vehicle to everything
+# ota → OTA, over the air update, software update, firmware update
+# auto_high_beam → auto high beam, automatic high beam, adaptive high beam
+# welcome_light → welcome light, welcome lighting, puddle light
+# curtain_airbags → curtain airbags, curtain airbag, side curtain
+# foldable_rear_seats → foldable rear seats, folding rear seats, split fold seats
+# premium_upholstery → premium upholstery, leather seats, Nappa, genuine leather, Nappa leather
+
+# ============ CHANGELOG ============
+# 2026-05-23  v1.1  添加 feature_aliases 别名表定义
+# 2026-05-22  v1.0  初始版本，含 Tesla Model Y + Zeekr 7X 示例

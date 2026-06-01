@@ -1,0 +1,145 @@
+vehicles:
+  - canonical_name: "XPeng_G6"
+    display_name: "XPeng G6"
+    brand: "XPeng"
+    category: "EV"
+    segment: "mid_size_suv"
+    market_position: "主流高性价比电动SUV，对标Tesla Model Y，以800V超快充和丰富标配为核心卖点"
+    target_price_range_aud: [54800, 59800]
+
+    variants:
+      - name: "Standard Range"
+        price_aud: 54800
+        price_note: "不含上路费"
+        drivetrain: "RWD"
+        battery_kwh: 66.0
+        range_wltp_km: 435
+        acceleration_0_100: 6.6
+        top_speed_kmh: 200
+        dc_charge_kw: 215
+        seating: 5
+        tow_capacity_kg: 1500
+        ground_clearance_mm: 153
+        boot_space_l: 571
+        features_standard:
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - surround_view_camera
+          - auto_park
+          - forward_collision_warning
+          - traffic_sign_recognition
+          - auto_emergency_braking
+          - driver_attention_monitor
+          - digital_instrument_cluster
+          - large_center_screen
+          - wireless_apple_carplay
+          - wireless_android_auto
+          - premium_audio
+          - heated_seats
+          - ventilated_seats
+          - power_seats
+          - memory_seats
+          - lumbar_support
+          - heated_rear_seats
+          - premium_upholstery
+          - foldable_rear_seats
+          - heat_pump
+          - multi_zone_climate
+          - rear_ac_vents
+          - preconditioning
+          - panoramic_roof
+          - matrix_headlights
+          - auto_high_beam
+          - powered_tailgate
+          - wireless_phone_charger
+          - keyless_entry
+          - remote_climate_control
+          - curtain_airbags
+          - rear_cross_traffic_alert
+          - door_exit_warning
+          - tyre_pressure_monitor
+          - isofix
+        features_optional: []
+        features_notable_missing:
+          - hud
+          - frunk
+          - power_sunshade
+          - privacy_glass
+          - acoustic_glass
+          - adaptive_suspension
+          - massage_seats
+          - dashcam
+          - kick_sensor_tailgate
+          - roof_rails
+        launch_date: "2024-09"
+        special_note: "66kWh LFP电池/190kW后电机；215kW快充；800V高压平台。无手套箱（空间让给双HEPA滤芯）、无后雨刷、无备胎（仅补胎工具包）、无天窗遮阳帘（需另购配件）、脚垫需另购。所有车漆及内饰颜色均为免费选装"
+
+      - name: "Long Range"
+        price_aud: 59800
+        price_note: "不含上路费"
+        drivetrain: "RWD"
+        battery_kwh: 87.5
+        range_wltp_km: 570
+        acceleration_0_100: 6.2
+        top_speed_kmh: 200
+        dc_charge_kw: 280
+        seating: 5
+        tow_capacity_kg: 1500
+        ground_clearance_mm: 153
+        boot_space_l: 571
+        features_standard:
+          - adaptive_cruise_control
+          - lane_keep_assist
+          - blind_spot_monitor
+          - surround_view_camera
+          - auto_park
+          - forward_collision_warning
+          - traffic_sign_recognition
+          - auto_emergency_braking
+          - driver_attention_monitor
+          - digital_instrument_cluster
+          - large_center_screen
+          - wireless_apple_carplay
+          - wireless_android_auto
+          - premium_audio
+          - heated_seats
+          - ventilated_seats
+          - power_seats
+          - memory_seats
+          - lumbar_support
+          - heated_rear_seats
+          - premium_upholstery
+          - foldable_rear_seats
+          - heat_pump
+          - multi_zone_climate
+          - rear_ac_vents
+          - preconditioning
+          - panoramic_roof
+          - matrix_headlights
+          - auto_high_beam
+          - powered_tailgate
+          - wireless_phone_charger
+          - keyless_entry
+          - remote_climate_control
+          - curtain_airbags
+          - rear_cross_traffic_alert
+          - door_exit_warning
+          - tyre_pressure_monitor
+          - isofix
+        features_optional: []
+        features_notable_missing:
+          - hud
+          - frunk
+          - power_sunshade
+          - privacy_glass
+          - acoustic_glass
+          - adaptive_suspension
+          - massage_seats
+          - dashcam
+          - kick_sensor_tailgate
+          - roof_rails
+        launch_date: "2024-09"
+        special_note: "87.5kWh NMC电池/210kW后电机；280kW超快充（10-80%约20分钟）；800V高压平台。无手套箱（空间让给双HEPA滤芯）、无后雨刷、无备胎（仅补胎工具包）、无天窗遮阳帘（需另购配件）、脚垫需另购。所有车漆及内饰颜色均为免费选装"
+
+    notes: "全系标配：800V高压平台、热泵空调、V2L反向供电（3.3kW）、18扬声器Xopera环绕声音响（含头枕扬声器）、14.96寸中控屏+10.2寸液晶仪表、20寸轮毂（Michelin Pilot Sport EV轮胎）、合成皮革座椅（黑/白双色可选）、前排通风加热+后排加热、加热方向盘、双50W无线充电板、自动泊车（XPilot）、手机即钥匙。ANCAP 5星（2024年协议），7安全气囊。整车质保5年/12万公里（可延至10年），电池/电驱8年/16万公里。保养周期12个月/2万公里，单次约$238（Ultra Tune网络）。全系无前备箱、无手套箱、无后雨刷、无备胎、无HUD抬头显示。全景玻璃顶为深色固定式无遮阳帘（可另购手动遮阳帘配件）。官方配件含拖车钩（$1,800）。改款G6已通过澳洲认证，预计2025年底上市：LFP电池、451kW快充、15.6寸屏、新增AWD Performance版、底盘升高至172mm。"
