@@ -1,0 +1,32 @@
+# Database
+data/index.db
+data/index.db-shm
+data/index.db-wal
+*.db
+*.db-shm
+*.db-wal
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+
+# Logs
+logs/
+*.log
+
+# Claude Code
+.claude/
+
+# Tagged data (generated outputs)
+TaggedData/
+
+# Environment
+.env
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
