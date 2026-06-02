@@ -328,7 +328,7 @@ class TestPainPoints:
 
     def test_granularity_cluster(self):
         d = client.get("/api/v2/painpoints?market=au").json()
-        assert d["granularity"] == "cluster"
+        assert d["granularity"] == "cluster+feature"
 
     def test_sorted_by_pain_desc(self):
         d = client.get("/api/v2/painpoints?market=au").json()
@@ -344,7 +344,37 @@ class TestPainPoints:
             assert "neg_pct" in p
             assert "pain" in p
             assert "importance_avg" in p
+            assert "features" in p
             assert 0 <= p["neg_pct"] <= 100
+
+    def test_has_feature_level_pain(self):
+        d = client.get("/api/v2/painpoints?market=au").json()
+        feature_rows = [f for p in d["items"] for f in p["features"]]
+        assert feature_rows, "Expected Phase 2 feature-level pain rows"
+        sample = feature_rows[0]
+        required = [
+            "canonical_key", "display_name", "category", "pain_score",
+            "discussion_count", "negative_ratio", "avg_importance",
+        ]
+        for field in required:
+            assert field in sample
+        assert 0 <= sample["negative_ratio"] <= 1
+        assert 0 <= sample["pain_score"] <= 100
+
+    def test_feature_summary_populated(self):
+        db = db_query("SELECT COUNT(*) AS c FROM feature_discussion_summary")
+        assert db[0]["c"] > 0
+
+    def test_canonical_feature_coverage(self):
+        db = db_query("""
+            SELECT
+                SUM(CASE WHEN canonical_feature IS NOT NULL THEN 1 ELSE 0 END) AS mapped,
+                COUNT(*) AS total
+            FROM need_statements
+            WHERE affected_feature IS NOT NULL AND trim(affected_feature) != ''
+        """)
+        coverage = db[0]["mapped"] / db[0]["total"]
+        assert coverage >= 0.30
 
 
 # ============================================================

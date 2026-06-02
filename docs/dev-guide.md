@@ -1,7 +1,7 @@
 # AI Developer Guide — 中高端SUV用户洞察系统 (V3)
 
 > **Target audience**: AI agents executing code in this project.
-> **Last updated**: 2026-06-01 | **Schema version**: V2.2 | **DB rows**: ~98K content_units
+> **Last updated**: 2026-06-01 | **Schema version**: V2.3 | **DB rows**: ~98K content_units
 
 ---
 
@@ -41,6 +41,8 @@ $PY scripts/tag_posts.py --skip-ai             # Rule layer only, skip AI
 
 ```bash
 $PY scripts/load_configdata.py                 # Import Configdata/*.yaml → DB (vehicle_specs + variants)
+$PY scripts/build_feature_map.py --dry-run     # Validate Phase 2 canonical feature mapping without persisting
+$PY scripts/build_feature_map.py --apply       # Apply Phase 2 canonical feature mapping + summary cache
 $PY scripts/validate_tags.py                   # Validate tag enum values post-tagging
 ```
 
@@ -54,7 +56,7 @@ $PY scripts/voc_benchmark.py --eval            # Evaluate need extraction qualit
 
 ```bash
 $PY -m uvicorn web.app:app --host 0.0.0.0 --port 8080   # Start API server
-$PY -m pytest web/test_contract.py -v                    # Run 55 contract tests
+$PY -m pytest web/test_contract.py -v                    # Run 59 contract tests
 ```
 
 ---
@@ -68,11 +70,13 @@ D:\ZZH\Analyzer/
 │   ├── tag_rules.json               #   Keyword rules + sentiment_patterns (95+/105-)
 │   ├── vehicle_registry.json        #   54 models x 2 markets
 │   ├── vehicle_specs_schema.yaml    #   56 standard feature names
+│   ├── feature_canonical_map.json   #   Phase 2 canonical feature map (50 keys, 225 aliases)
 │   ├── source_metadata_schemas.json #   JSON field conventions per source_type
 │   └── market_lens_config.json      #   Condition/Service → cluster slug mappings
 ├── scripts/                         # Long-term maintained scripts
 │   ├── tag_posts.py                 #   Main tagging pipeline (~1200 lines, single entry point)
 │   ├── load_configdata.py           #   Config YAML → DB importer
+│   ├── build_feature_map.py         #   Phase 2 canonical feature mapping builder
 │   ├── validate_tags.py             #   Tag enum validator
 │   └── voc_benchmark.py             #   VOC extraction quality eval
 ├── web/                             # FastAPI application
@@ -83,7 +87,7 @@ D:\ZZH\Analyzer/
 │   ├── test_contract.py             #   55 contract tests (pytest)
 │   └── static/                      #   Frontend prototypes (v1-v7, index.html)
 ├── data/
-│   └── index.db                     #   SQLite V2.2 (~228 MB, 15 tables)
+│   └── index.db                     #   SQLite V2.3 (~228 MB, 15 tables)
 ├── Originaldata/                    # READ-ONLY — 52 raw crawler JSON files
 ├── TaggedData/                      # Tagged output (with tags field)
 ├── Configdata/                      # Vehicle spec YAML files (8 models / 28 variants)
@@ -111,8 +115,9 @@ cp data/index.db "archive/index.db.$(date +%Y-%m-%d)"
 ### DB Migration
 ```bash
 $PY scripts/migrate_v2.2_cluster_slug.py    # Example: V2.1 → V2.2 migration
+$PY scripts/build_feature_map.py --apply    # V2.2 → V2.3 Phase 2 feature mapping
 $PY -c "import sqlite3; c=sqlite3.connect('data/index.db'); print(c.execute('SELECT * FROM schema_version').fetchall())"
-# Verify: ('2.0',...), ('2.1',...), ('2.2',...) all present
+# Verify latest version includes ('2.3',...)
 ```
 
 ---
@@ -163,6 +168,8 @@ These rules apply to ALL code changes in this project. Violating any triggers re
 | `topic_clusters` | 33 | `id, slug(stable key), topic_label, primary_category, sentiment_json, need_count, market` |
 | `vehicle_specs` | 8 | `id, canonical_name, brand, category(EV/PHEV/Hybrid/ICE), segment` |
 | `vehicle_variants` | 28 | `id, spec_id, variant_name, price_aud, drivetrain, battery_kwh, range_wltp_km, features_standard(JSON)` |
+| `feature_aliases` | 284 | `id, feature_key, alias, lang, is_primary, category` |
+| `feature_discussion_summary` | 335 | `feature_key, display_name, category, topic_cluster_id, pain_score, discussion_count, negative_ratio` |
 
 ### Mandatory WHERE Clause
 

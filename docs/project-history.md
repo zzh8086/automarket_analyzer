@@ -1,9 +1,31 @@
 # 新能源SUV用户洞察系统 — 项目需求与设计方案
 
 **版本**: V2.3  
-**更新日期**: 2026-06-01  
+**更新日期**: 2026-06-02  
 **项目路径**: `D:\ZZH\Analyzer`  
 **用户角色**: 豪华品牌汽车产品市场分析师，为 R&D 部门提供数据驱动的产品配置决策依据
+
+---
+
+## 2026-06-02：Phase 2 后 Web 回归修复
+
+Phase 2 L3 重定向完成后，Web 页面出现两个前端回归问题，已按文档先行流程完成规格、审批、实施和验证。
+
+修复内容：
+
+- 修复 `prototype-v7.html` 中 cluster 抽屉“关键配置痛点”点击项的字符串转义错误，解决图表不显示、顶部导航无反应、F12 报 `Invalid or unexpected token` 和 `navigate is not defined` 的问题。
+- 修复 Battlecard 车型选择范围：配置对战台现在只展示 Configdata 中有具体配置参数和 variants 的 8 个车型；`/api/v2/vehicles` 仍保留完整帖子提及车型口径，不影响 Quote Bank、首页和追踪车型展示。
+
+验证结果：
+
+- 前端脚本语法检查通过：`script 1: ok`
+- Web 契约测试通过：59 passed
+- 数据验证：`/api/v2/vehicles?market=au` 仍返回 515 个追踪车型，Battlecard 过滤后为 8 个配置车型
+
+关联规格：
+
+- `docs/specs/c8-web-interaction-hotfix.md`
+- `docs/specs/c8-battlecard-configdata-scope.md`
 
 ---
 
@@ -41,7 +63,7 @@
 |---|---|---|---|
 | L1 描述层 (What) | 标签计数 + 情感分布 | 规则层 + AI 打标 | ✅ 已覆盖 |
 | L2 解释层 (Why) | Quote 提取 + 上下文分析 | Quote Bank + 话题共现 | ✅ VOC 主题覆盖率 90%；sentiment_targets AI 层覆盖 69.8%；cluster-centric 定性展示 |
-| L3 预测层 (What if) | 竞品对标 + 机会评分 | feature_discussion_summary + 竞品对战台 | ❌ 核心数据表为空，L3 目标 B/E/H 冻结。C-7 用 cluster-level pain ranking 替代，C-9 专项补全 |
+| L3 预测层 (What if) | 竞品对标 + 机会评分 | feature_discussion_summary + 竞品对战台 | ✅ Phase 2 已部分解冻：体验/成本/服务 feature pain 可排序；#E 价格置换和硬件缺口仍待 Phase 3 |
 
 **2026-05-25 诊断决策（方法论验证）：**
 - L3 分析目标 B(配置删减敏感度)、E(价格-功能置换)、H(竞品功能对标缺口) 暂时冻结，待数据层补全后重新激活
@@ -69,14 +91,14 @@
 | Phase | 名称 | 目标 | 状态 |
 |---|---|---|---|
 | Phase 1 | C-7 轻量上线 + 诚实化 | L1+L2 推给分析师，监控+调查模式可用 | ✅ 已完成 |
-| **Phase 2** | **L3 解冻（重定向版）** | **让"建议配置"可量化产出（体验/成本/服务痛点优先级）** | **⏳ 讨论中** |
+| **Phase 2** | **L3 解冻（重定向版）** | **让"建议配置"可量化产出（体验/成本/服务痛点优先级）** | **✅ 已完成（2026-06-01）** |
 | Phase 3 | 数据可信度 + 价格 | competition 假阳性修复 + vehicle_prices 录入 + #I/#J 诚实限定 | 后续 |
 
-Phase 2 执行步骤（待确认后执行）：
-1. 扩 feature_aliases：从 14 硬件 key 增加体验/成本/服务品类（delivery/pricing/insurance/OTA/charging/test_drive/customer_service/warranty/space…）
-2. 建 affected_feature → canonical 映射：覆盖实际 top affected_features
-3. 填充 feature_discussion_summary：用 content_mentions + need_statements + content_topics.sentiment + vehicle_variants.features_* 计算 pain_score
-4. 产出：cluster-level + feature-level 痛点优先级排名 → #B 部分、#H 解冻
+Phase 2 执行结果：
+1. 扩 feature_aliases：保留原硬件别名，追加体验/成本/服务品类别名，表规模 284 行。
+2. 建 affected_feature → canonical 映射：50 canonical keys、225 aliases，覆盖 8,550 / 23,227 条有 feature 需求（36.8%）。
+3. 填充 feature_discussion_summary：生成 335 行 cluster-feature 痛点汇总。
+4. 产出：`/api/v2/painpoints` 返回 `cluster+feature`，#B 部分解冻、#H 重定向可用。
 
 Phase 3 执行步骤：
 - 修 competition 82% 假阳性：规则层加"≥2 车型提及"门控（C-8）
@@ -102,7 +124,7 @@ Phase 3 执行步骤：
 | 100 | 7,353 | 31.7% |
 | 200 | 9,293 | 40.0% |
 
-**关键发现**：原决策 #54"~70 值 curate"仅覆盖 27.8%。同义词大量存在（delivery wait time/delivery timeline、ota update/ota updates/software update/software updates、price/purchase price/pricing）。需要**两层架构**：头部 canonical key（结构化聚合）+ 长尾 raw（仅搜索可命中）。决策 P2-1 待确认。
+**关键发现**：原决策 #54"~70 值 curate"仅覆盖 27.8%。同义词大量存在（delivery wait time/delivery timeline、ota update/ota updates/software update/software updates、price/purchase price/pricing）。需要**两层架构**：头部 canonical key（结构化聚合）+ 长尾 raw（仅搜索可命中）。P2-1 后续已在 §7.12 按方案 D 落地。
 
 Top 20 affected_feature（全部为体验/成本/服务类，验证 L3 重定向正确性）：
 
@@ -274,7 +296,9 @@ V1 的 `posts` 表字段为论坛帖子量身定制（thread_title、floor、sho
 - **Extension 层**：`vehicle_specs`、`vehicle_variants`、`vehicle_prices`、`feature_aliases` 等车型配置表，独立于用户内容。
 - **Bridge 层**：`feature_discussion_summary` 把用户讨论和车型配置两路数据通过标准化配置名关联起来，是竞品对战台的"灵魂查询"。
 
-### 4.2 表结构（11 张用户表）
+### 4.2 表结构（历史快照 + 当前更新）
+
+> 该表最初记录 V2.1/V2.2 阶段数据库快照；Phase 2 已在 2026-06-01 将 `feature_aliases` 扩至 284 行、`feature_discussion_summary` 填充至 335 行，并新增 `need_statements.canonical_feature`。当前精确状态以 `docs/data-sources.md` 和 `docs/architecture.md` 为准。
 
 | # | 表名 | 当前行数 | 说明 |
 |---|---|---|---|
@@ -285,9 +309,9 @@ V1 的 `posts` 表字段为论坛帖子量身定制（thread_title、floor、sho
 | 5 | `vehicle_specs` | 8 | 车型元数据（从 Configdata YAML 导入） |
 | 6 | `vehicle_variants` | 28 | 版本配置详情（features_standard/optional/notable_missing） |
 | 7 | `vehicle_prices` | 0 | 价格历史，追加不覆盖（待 C-9 录入） |
-| 8 | `feature_aliases` | 63 | 配置名标准化映射 |
-| 9 | `feature_discussion_summary` | 0 | 配置×讨论量关联缓存（待 C-9 填充） |
-| 10 | `need_statements` | 24,667 | VOC 需求提取（C-6 全量入库，100% 分配到 cluster） |
+| 8 | `feature_aliases` | 284（原 V2.2: 63） | 配置名标准化映射，含 Phase 2 体验/成本/服务别名 |
+| 9 | `feature_discussion_summary` | 335（原 V2.2: 0） | 配置×讨论量关联缓存，Phase 2 已填充 |
+| 10 | `need_statements` | 24,667 | VOC 需求提取（C-6 全量入库，100% 分配到 cluster；Phase 2 追加 `canonical_feature`） |
 | 11 | `topic_clusters` | 33 | LLM 聚类业务主题（V2.1, AU-only, sentiment_json 4 维含 mixed） |
 | 12 | `content_fts` | **98,036** | FTS5 全文索引（porter tokenizer + 3 同步触发器）。⚠️ 实为全量，**含 2,979 低质量行未排除**（全量 rebuild 绕过了带 quality_flag 守卫的 INSERT 触发器）→ C-7 搜索须 JOIN quality_flag='normal' |
 | 13 | `query_cache` + `stats_snapshot` | 0 | 查询缓存层 |
@@ -701,7 +725,7 @@ B2 改 AI prompt 后不需要完整 `--force-all`（10h+）。计划加 `--b2-up
 - 用户分享历史对话记录，确认三阶段执行框架（Phase 1=C-7 ✅ → Phase 2=L3 解冻 → Phase 3=数据可信度+价格）
 - 数据摸底完成：affected_feature 7,802 distinct 值（lowered），94.2% 覆盖率，长尾极重（67.6% 仅出现 1 次），Top 20 全为体验/成本/服务类（验证 L3 重定向正确性）
 - 发现原决策 #54"~70 值 curate"仅覆盖 27.8%（不足），需要两层架构
-- 提出决策 P2-1（canonical mapping 覆盖策略）4 方案，推荐方案 D（两层架构：canonical + raw），**待用户确认**
+- 提出决策 P2-1（canonical mapping 覆盖策略）4 方案，推荐方案 D（两层架构：canonical + raw）；后续用户确认并在 §7.12 落地
 
 ### 7.11 C-7 前端遗漏修复（2026-06-01 会话）
 
@@ -743,6 +767,36 @@ B2 改 AI prompt 后不需要完整 `--force-all`（10h+）。计划加 `--b2-up
 - ⚠️ `.draglayer` 去掉后误拖拽是否回归 → 待验证
 - ⚠️ `vehicle_list` 在 Battlecard 页未访问前仍 fallback 到静态数据（首页已预加载，但不 await）
 
+### 7.12 Phase 2 canonical + raw 落地（2026-06-01 会话）
+
+**性质**：L3 重定向解冻。用户确认按 `docs/specs/phase2-l3-unfreeze.md` 推进，并指定方案 D：canonical + raw 两层架构。
+
+**数据层结果**：
+
+| 指标 | 结果 |
+|---|---|
+| canonical feature keys | 50 |
+| aliases | 225 |
+| mapped needs | 8,550 |
+| affected_feature 覆盖率 | 36.8% |
+| `feature_discussion_summary` | 335 rows |
+| schema_version | 2.3 |
+| DB 备份 | `archive/index.db.before_phase2_feature_map_20260601_183635` |
+
+**代码与 API**：
+- 新增 `config/feature_canonical_map.json` 和 `scripts/build_feature_map.py`。
+- `need_statements` 增加 nullable `canonical_feature`；`feature_aliases` 增加 `category`；`feature_discussion_summary` 重建为 cluster-feature pain cache。
+- `/api/v2/painpoints` 返回 `granularity: "cluster+feature"`，cluster 列表、cluster 详情和 painpoints 均增加 `features`。
+- `prototype-v7.html` 在 Overview、Battlecard、Cluster Drawer 展示 feature-level pain。
+
+**验证**：
+- `python scripts/build_feature_map.py --dry-run` 通过。
+- `python scripts/build_feature_map.py --apply` 通过。
+- `python -m pytest -q web/test_contract.py`：59 passed，2 个 FastAPI deprecation warnings。
+- `python scripts/validate_tags.py` 通过。
+- `python -m py_compile scripts/build_feature_map.py web/app.py` 通过。
+- 未启动浏览器/dev server 做视觉验收。
+
 ---
 
 ## 八、待完成工作
@@ -763,13 +817,13 @@ B2 改 AI prompt 后不需要完整 `--force-all`（10h+）。计划加 `--b2-up
 | 8 | ~~prototype-v7 mock → 真实 API 对接~~ | C-7 | ✅ 完成 (2026-05-30)：DataAdapter 10 方法 mock→fetch + USE_MOCK 开关。trend [{month,count}]→[number×6] 转换；cluster_ids slug↔numeric id 双向映射；getQuotes 分页 size=5000。55 项契约测试全绿 |
 | 8.1 | ~~C-7 浏览器 W5 验证~~ | C-7 | ✅ 完成 (2026-06-01)：5 轮修复 16+ bug，趋势图 margin.b 修复后用户确认全部通过 |
 | 8.2 | ~~**C-7 前端遗漏修复**~~ | C-7 | ✅ 完成 (2026-06-01)：8 处渲染函数仍读静态 mock→改为 DataAdapter 异步调用（Quote Bank/TagBar/Battlecard/MarketLens/4 Drawers）。API 分页 100→5000 + sentiment 硬编码→真实聚合。KPI 点击修复 + 趋势图图例移至底部 + vehicle_list drawer 真实数据 |
-| 9 | **Phase 2 L3 重定向解冻** | Phase 2 | ⏳ **讨论中**：数据摸底完成（7,802 distinct affected_feature，Top 70 仅覆盖 27.8%）。决策 P2-1（canonical mapping 策略）4 方案已提出，推荐方案 D（两层架构），**待用户确认** |
+| 9 | ~~**Phase 2 L3 重定向解冻**~~ | Phase 2 | ✅ 完成 (2026-06-01)：方案 D canonical + raw 已落地。50 canonical keys / 225 aliases / 8,550 mapped needs / 36.8% 覆盖 / 335 行 summary；painpoints API 返回 `cluster+feature` |
 
 ### 8.2 中优先级
 
 | # | 任务 | 说明 |
 |---|---|---|
-| 10 | 填充 feature_discussion_summary + vehicle_prices + query_cache | Phase 2/3 专项：依赖 P2-1 决策确认后执行。构建 affected_feature→canonical 映射层，填充 pain_score |
+| 10 | 填充 vehicle_prices + query_cache | Phase 3 专项：feature_discussion_summary 已由 Phase 2 填充；vehicle_prices 仍需手动/脚本维护，query_cache/stats_snapshot 后续优化 |
 | 11 | --b2-upgrade 参数实现 | 只重跑 AI 层，保留规则层 |
 | 12 | tag_posts.py 架构拆分 + calc_signal_score v2 同步 + UNIQUE 约束表重建 | C-8 阶段：validate / tag / index 三模块 + signal_score 新公式 + 去重约束 |
 | 12.1 | intent prompt 增强 + sentiment_targets 服务环节优化 | C-8 阶段：解决 info_sharing 80.8% 坍缩 + buying_process/after_sales 的 targets 提取 |
@@ -800,7 +854,7 @@ B2 改 AI prompt 后不需要完整 `--force-all`（10h+）。计划加 `--b2-up
 | 经销商反馈格式不统一 | 入库失败或字段映射错误 | source_metadata JSON schema 约定 + 入库脚本格式校验 |
 | 论坛 selection bias | 分析结论不代表整体市场 | 多数据源交叉验证（dealer_feedback 高信号分 0.85 作为锚点） |
 | intent 分类器坍缩（80.8% info_sharing） | 用户旅程阶段分析不可用 | C-8 阶段优化 prompt；C-7 前端 intent 筛选器标注"Beta" |
-| affected_feature 自由文本与 feature_aliases 零匹配（0.9%） | Battlecard feature-level pain overlay 不可用 | C-7 用 cluster-level pain ranking 替代；C-9 构建映射层 |
+| affected_feature 自由文本长尾极重 | 全量 feature 结构化不可行 | Phase 2 已建 canonical + raw：头部 36.8% 可汇总，长尾保留搜索 |
 | DDL (schema_v2.sql) 与实际 DB 系统性差异 | tag_posts.py 用简化 schema 建库 | Phase 0 已补索引/触发器；UNIQUE 约束推迟到 C-8 表重建 |
 | tag_posts.py calc_signal_score 仍为旧版 [0,100] | 新打标帖子 signal_score 与已修复数据不一致 | C-8 同步更新为 v2 公式 |
 
@@ -833,6 +887,7 @@ B2 改 AI prompt 后不需要完整 `--force-all`（10h+）。计划加 `--b2-up
 | `tag_rules.json` | 21 条关键词规则 + 情感模式 (95正+105负, V3.1) + signal_scoring 权重矩阵 |
 | `vehicle_registry.json` | 54 车型注册表（V3，18 ICE + 36 EV/PHEV/Hybrid，双市场） |
 | `vehicle_specs_schema.yaml` | 配置 YAML 格式规范 + 标准配置名 + feature_aliases 别名表 |
+| `feature_canonical_map.json` | Phase 2 canonical feature 映射（50 keys + 225 aliases） |
 | `source_metadata_schemas.json` | 4 种 source_type 的 JSON 字段约定文档 |
 
 ### 脚本
@@ -841,6 +896,7 @@ B2 改 AI prompt 后不需要完整 `--force-all`（10h+）。计划加 `--b2-up
 |---|---|
 | `tag_posts.py` | 主打标脚本（V3 prompt + B2 扩展字段，含断点续传） |
 | `load_configdata.py` | Configdata YAML → vehicle_specs/vehicle_variants 表导入 |
+| `build_feature_map.py` | Phase 2 affected_feature → canonical_feature 映射与 feature_discussion_summary 构建 |
 | `voc_benchmark.py` | VOC 需求提取质量验证（主题覆盖评估） |
 | `validate_tags.py` | 标签枚举值校验（已适配 V2 content_topics） |
 | `populate_needs.py` | C-6 工具：source_metadata.extracted_needs → need_statements |
@@ -855,8 +911,8 @@ B2 改 AI prompt 后不需要完整 `--force-all`（10h+）。计划加 `--b2-up
 
 | 文件 | 说明 |
 |---|---|
-| `schema_v2.sql` | 完整 DDL（含 V2.1 need_statements + topic_clusters） |
-| `index.db` | 运行数据库（V2.2 schema，98,036 units, ~228 MB，+topic_clusters.slug +idx_cu_quality） |
+| `schema_v2.sql` | 完整 DDL（含 V2.3 Phase 2 feature canonical layer） |
+| `index.db` | 运行数据库（V2.3 schema，98,036 units, ~228 MB，+topic_clusters.slug +idx_cu_quality +feature summary indexes） |
 | `market_lens_config.json` | 条件/服务→cluster 映射（按稳定 slug，服务端单一来源，C-7 由 API 返回） |
 | `migrate_v2.2_cluster_slug.py` | V2.1→V2.2 迁移（备份+索引+slug 列+版本号） |
 | `web/CONTRACT_RECONCILIATION.md` | DataAdapter↔DB 契约对账表（C-6.5 产物，C-7 已按此写 Pydantic response_model） |
@@ -870,7 +926,7 @@ B2 改 AI prompt 后不需要完整 `--force-all`（10h+）。计划加 `--b2-up
 | `web/static/prototype-v5.html` | 上一版原型：tag-centric（~1,372 行 / 100KB） |
 | `web/static/index.html` | V1 真实 API 版（569 行，已弃用） |
 | `web/app.py` | FastAPI V2.0 入口（10 个 /api/v2/* 端点 + Pydantic，C-7 ✅） |
-| `web/test_contract.py` | ✅ C-7 契约测试（55 项 pytest，全绿） |
+| `web/test_contract.py` | ✅ 契约测试（59 项 pytest，全绿） |
 | `web/database.py` | 只读 SQLite 连接 + SQL 安全校验 |
 | `web/ai_engine.py` | DeepSeek NL→SQL 翻译引擎 |
 | `web/ai_prompt.md` | AI System Prompt（从代码中抽出，可独立编辑） |

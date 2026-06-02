@@ -20,7 +20,7 @@
 
 ### 1.2 Database
 
-- **File**: `D:\ZZH\Analyzer\index.db` (SQLite, schema_version 2.2, ~228 MB)
+- **File**: `D:\ZZH\Analyzer\data\index.db` (SQLite, schema_version 2.3, ~228 MB)
 - **Key tables**: `content_units` (95,057 normal), `content_topics` (245,931), `content_mentions` (49,034), `need_statements` (24,667), `topic_clusters` (33, id 27–59), `vehicle_specs` (8), `vehicle_variants` (28), `content_fts` (FTS5)
 - **Connection**: Read-only via `web/database.py` → `query_db()`. Only `tag_posts.py` writes.
 
@@ -91,7 +91,8 @@ Full list of 33 topic clusters with derived fields (sentiment, satisfaction, imp
 | `importance_avg` | string | Bucket: `"critical"` (>=2.3) / `"high"` (>=1.6) / `"medium"` (>=0.9) / `"low"` |
 | `trend` | TrendPoint[] | Monthly need count `[{month: "YYYY-MM", count: N}]` — real data from DB |
 | `description` | string | LLM-generated cluster description |
-| `top_features` | string[] | Always `[]` (deferred to C-9; affected_feature matching rate 1.7%) |
+| `top_features` | string[] | Top canonical feature keys from Phase 2 mapping |
+| `features` | FeaturePain[] | Top feature-level pain rows for this cluster |
 | `top_brands` | string[] | Top 3 brands by mention count within cluster |
 
 **Response time**: ~1.1s (includes 3 sub-queries: derived agg + brands + trend)
@@ -176,7 +177,7 @@ Main Quote Bank endpoint with 6 filter types + FTS full-text search. Returns all
 
 ### 2.6 `GET /api/v2/painpoints`
 
-Cluster-level pain scores, sorted descending.
+Cluster-level pain scores plus Phase 2 feature-level pain overlay, sorted descending.
 
 | Param | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
@@ -186,7 +187,7 @@ Cluster-level pain scores, sorted descending.
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `granularity` | string | `"cluster"` (feature-level deferred to C-9) |
+| `granularity` | string | `"cluster+feature"` |
 | `items` | PainPoint[] | 33 clusters sorted by pain descending |
 
 **PainPoint** fields:
@@ -199,8 +200,13 @@ Cluster-level pain scores, sorted descending.
 | `neg_pct` | int | Negative sentiment % (0–100) |
 | `pain` | int | `need_count × (neg_pct/100) × importance_weight` (critical=1.0, high=0.7, medium=0.4, low=0.2) |
 | `importance_avg` | string | Importance bucket |
-| `top_features` | string[] | Always `[]` (C-9) |
+| `top_features` | string[] | Top canonical feature keys in this cluster |
 | `top_brands` | string[] | Always `[]` (populated per-cluster at detail level) |
+| `features` | FeaturePain[] | Top 5 feature-level pain rows for this cluster |
+
+**FeaturePain** fields: `{canonical_key, display_name, category, pain_score, discussion_count, negative_ratio, avg_importance, top_brands}`.
+
+**Phase 2 data coverage**: `canonical_feature` covers 8,550 / 23,227 affected_feature needs (36.8%); `feature_discussion_summary` has 335 cluster-feature rows.
 
 **Response time**: ~0.2s
 
@@ -372,7 +378,7 @@ $PY -m pytest web/test_contract.py -v
 | GAP-3 | **`/api/v2/overview` response time 3.6s** | First-load dashboard is slow; tag sentiment aggregation scans 245K `content_topics` rows without pre-aggregation. | C-8: populate `stats_snapshot` table with pre-computed tag×sentiment counts; target <1s |
 
 **Non-gaps (by design)**:
-- `top_features` = `[]` on all endpoints: `affected_feature` 1.7% match rate with `feature_aliases`. Deferred to C-9 (two-layer canonical+raw architecture).
+- Feature-level pain covers head canonical values only. Long-tail raw `affected_feature` values remain searchable in Quote Bank, but are not included in `feature_discussion_summary`.
 - `brand-cluster-matrix` sparse: natural — brands only discussed in relevant topics. No zero-fill.
 - TH market: returns empty/placeholder. Thai data not yet ingested.
 

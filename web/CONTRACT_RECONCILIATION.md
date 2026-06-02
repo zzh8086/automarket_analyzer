@@ -1,8 +1,8 @@
 # DataAdapter ↔ DB 契约对账表（C-6.5 gate 产物）
 
 **目的**：C-7 写 `app.py` + Pydantic `response_model` 时逐条对照本表，避免"边写边返工"。
-**真相源**：`web/static/prototype-v7.html` 的 `DataAdapter`（10 方法）定义前端期望结构；本表标注每个字段在 V2.2 DB（`index.db`，schema_version 2.2）中的处置。
-**生成日期**：2026-05-29。所有数字经实测。
+**真相源**：`web/static/prototype-v7.html` 的 `DataAdapter`（10 方法）定义前端期望结构；本表标注每个字段在 V2.3 DB（`index.db`，schema_version 2.3）中的处置。
+**生成日期**：2026-05-29。**Phase 2 增补**：2026-06-01，canonical + raw feature layer 已实现。
 
 ## 处置类型
 
@@ -42,7 +42,8 @@
 | importance_avg | SQL | 加权 `critical×3+high×2+medium×1+low×0 / COUNT` → 分桶（≥2.3 critical / ≥1.6 high / ≥0.9 medium） |
 | top_brands[3] | SQL | need_statements→content_mentions JOIN，按 COUNT 取 top3（model_key 去下划线显示） |
 | trend[6] | **推迟 C-7** | 真实月度聚合 `need_statements ns JOIN content_units cu ON … GROUP BY substr(cu.date,1,7)`；前端当前为占位+"示例"角标 |
-| top_features | **降级 → C-9** | affected_feature 仅 1.7% 匹配 feature_aliases；前端置 []，Battlecard 改用真实车型 has/miss 驱动行 |
+| top_features | SQL（Phase 2） | 从 `feature_discussion_summary` 按 cluster 取 top canonical feature keys |
+| features | SQL（Phase 2） | `FeaturePain[]`：canonical_key/display_name/category/pain_score/discussion_count/negative_ratio/avg_importance/top_brands |
 
 ### `getQuotes(filters)` / `searchQuotes(query, filters)`
 | 项 | 处置 | C-7 实现 |
@@ -69,7 +70,9 @@
 ### `getPainPoints(market)`
 | 项 | 处置 | C-7 实现 |
 |---|---|---|
-| pain | SQL（cluster 级） | `need_count × 负面率 × importance_weight`（critical 1.0/high 0.7/medium 0.4）。**feature 级 pain 推迟 C-9** |
+| pain | SQL（cluster 级） | `need_count × 负面率 × importance_weight`（critical 1.0/high 0.7/medium 0.4） |
+| granularity | SQL/API（Phase 2） | 返回 `cluster+feature` |
+| top_features / features | SQL（Phase 2） | 读取 `feature_discussion_summary`，每个 cluster 返回 top 5 feature-level pain rows |
 
 ### `getTrend(market)`
 | 项 | 处置 | C-7 实现 |
@@ -82,7 +85,7 @@
 |---|---|---|
 | Need Trend 折线 | 占位 + "示例"角标 | C-7 真实月度聚合 |
 | Brand×Need 矩阵情感 | "示例"角标（cluster 级情感冒充 brand×cluster） | C-7 真实 mentions×topics JOIN |
-| Battlecard feature pain 角标 | 已移除数字，改"主题级"标注 | C-9 feature 映射层 |
+| Battlecard feature pain 角标 | Phase 2 已恢复真实 feature-level pain | `feature_discussion_summary`（体验/成本/服务 canonical features） |
 | Config Value Map | 改名"配置丰富度 vs 标价" + 角标（X=标价非愿付） | C-9 vehicle_prices + 愿付分析 |
 | Brand Profiles 优劣势 | "预设"角标 | C-8 persona/sentiment_targets 增强 |
 | 整个 TH 市场 | 全局"数据未接入"横幅 | 泰国数据接入 |

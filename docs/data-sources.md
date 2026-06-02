@@ -114,7 +114,7 @@ All 8 vehicles are EV, mid-size or compact SUV. ICE/Hybrid/PHEV competitor specs
 - **YAML structure**: `vehicles[]` with `canonical_name`, `display_name`, `brand`, `category`, `segment`, `market_position`, `target_price_range_aud`, `variants[]`, `notes`.
 - **Variant fields**: `name`, `price_aud`, `drivetrain`, `battery_kwh`, `range_wltp_km`, `acceleration_0_100`, `features_standard[]`, `features_optional[]`, `features_notable_missing[]`, `launch_date`, `facelift_date`.
 - **STANDARD_FEATURES**: 56 standard configuration names across 8 categories (Driving Assist, Cockpit Display, Seats, Climate, Glass/Roof, Lighting, Audio, Chassis, Towing, Convenience, Safety).
-- **feature_aliases**: 63 entries mapping natural-language feature mentions to 14 core standard keys: `hud`, `ventilated_seats`, `surround_view_camera`, `power_sunshade`, `panoramic_roof`, `adaptive_suspension`, `matrix_headlights`, `premium_audio`, `wireless_apple_carplay`, `wireless_android_auto`, `heat_pump`, `powered_tailgate`, `tow_bar`, `acoustic_glass`.
+- **feature_aliases**: `vehicle_specs_schema.yaml` still defines the original 63 hardware aliases for 14 core standard keys. The live DB additionally contains Phase 2 experience/cost/service aliases; see Section 5.4 for current counts.
 
 ---
 
@@ -138,7 +138,7 @@ Originaldata/*.json
     -> AI layer: DeepSeek V4 -> supplemental tags + content_mentions + intent + signal_score + B2 extensions
     -> Write layer: content_units + content_topics + content_mentions + content_fts
   -> TaggedData/*.json (with tags)
-  -> index.db (SQLite V2.2)
+  -> index.db (SQLite V2.3)
 ```
 
 ### 4.3 Tag Sources
@@ -156,7 +156,7 @@ Originaldata/*.json
 
 ### 5.1 Overview
 
-SQLite V2.2, single-file, ~228 MB. Schema DDL: `schema_v2.sql`. Architecture: Core + JSON Extension + Bridge (see PROJECT.md Section 4).
+SQLite V2.3, single-file, ~228 MB. Schema DDL: `config/schema_v2.sql`. Architecture: Core + JSON Extension + Bridge (see `docs/architecture.md` Section 3).
 
 ### 5.2 Tables
 
@@ -169,14 +169,14 @@ SQLite V2.2, single-file, ~228 MB. Schema DDL: `schema_v2.sql`. Architecture: Co
 | 5 | `vehicle_specs` | 8 | Vehicle metadata imported from Configdata YAML |
 | 6 | `vehicle_variants` | 28 | Variant config details (`features_standard`/`optional`/`notable_missing`) |
 | 7 | `vehicle_prices` | 0 | Price history, append-only (pending C-9 manual entry) |
-| 8 | `feature_aliases` | 63 | Feature name standardization mapping (14 core keys, 63 aliases) |
-| 9 | `feature_discussion_summary` | 0 | Config x discussion volume cache (pending C-9/Phase 2 fill) |
-| 10 | `need_statements` | 24,667 | VOC need extractions from C-6; 100% assigned to 33 `topic_clusters` |
+| 8 | `feature_aliases` | 284 | Feature name standardization mapping: original hardware aliases plus Phase 2 experience/cost/service aliases |
+| 9 | `feature_discussion_summary` | 335 | Phase 2 canonical feature x cluster pain summary cache |
+| 10 | `need_statements` | 24,667 | VOC need extractions from C-6; 100% assigned to 33 `topic_clusters`; 8,550 rows have `canonical_feature` |
 | 11 | `topic_clusters` | 33 | LLM-clustered business themes (V2.1); `sentiment_json` (positive/negative/neutral/mixed); `slug` column (V2.2 stable external key) |
 | 12 | `content_fts` | 98,036 | FTS5 full-text index (porter tokenizer + 3 sync triggers). Contains 2,979 low-quality rows -- queries must JOIN `quality_flag='normal'` |
 | 13 | `query_cache` | 0 | Query cache layer (TTL 1h) |
 | 14 | `stats_snapshot` | 0 | Pre-computed statistics cache |
-| 15 | `schema_version` | 1 | Current version = '2.2' |
+| 15 | `schema_version` | 2 | Latest version = '2.3' |
 
 FTS5 shadow tables: `content_fts_data`, `content_fts_idx`, `content_fts_docsize`, `content_fts_config`.
 
@@ -185,8 +185,25 @@ FTS5 shadow tables: `content_fts_data`, `content_fts_idx`, `content_fts_docsize`
 - `idx_cu_quality` on `content_units(quality_flag)` -- quality-filtered aggregation speedup (3,761ms -> 611ms, C-6.5)
 - `idx_cu_market` on `content_units(market)`
 - `idx_cu_created` on `content_units(created_at)`
+- `idx_ns_canonical_feature` on `need_statements(canonical_feature)` -- Phase 2 feature pain aggregation
+- `idx_fds_feature`, `idx_fds_cluster`, `idx_fds_market_pain` on `feature_discussion_summary` -- `/api/v2/painpoints` feature overlay
 - 16 indexes total (Phase 0 restoration, 2026-05-28)
 - `UNIQUE(source_type, source_id)` deduplication constraint (C-8 table rebuild pending)
+
+### 5.4 Phase 2 Canonical Feature Layer
+
+Phase 2 adds a two-layer feature architecture:
+
+| Layer | Data | Purpose |
+|---|---|---|
+| canonical | `need_statements.canonical_feature`, `feature_aliases`, `feature_discussion_summary` | Structured ranking for high-frequency experience/cost/service pain points |
+| raw | `need_statements.affected_feature` | Long-tail values remain searchable but are not included in feature summary rows |
+
+Current metrics:
+- `config/feature_canonical_map.json`: 50 canonical keys, 225 aliases.
+- `canonical_feature` coverage: 8,550 / 23,227 needs with `affected_feature` = 36.8%.
+- `feature_discussion_summary`: 335 cluster-feature rows.
+- `/api/v2/painpoints` returns `granularity="cluster+feature"` with feature-level pain rows.
 
 ---
 
@@ -226,7 +243,7 @@ From the 2026-05-30 strategic review, prioritizing sources that fix known biases
 4. **No dealer_feedback anchor for #I/#J service insights**. Current after-sales and purchase-channel insights come entirely from forums, introducing selection bias (forums amplify negative sentiment).
 5. **ProductReview 864 rows (0.9% of corpus)**. Cannot serve as a standalone structured-sentiment anchor. `subRatings` table is 0 rows (not yet loaded).
 6. **ICE data is ~13% of corpus** (via cross-mentions in EV threads). Dedicated ICE model discussion data requires additional crawling.
-7. **`vehicle_prices`=0, `feature_discussion_summary`=0**. L3 quantitative feature-level pain scoring depends on these tables being populated (Phase 2/3).
+7. **`vehicle_prices`=0**. Price-function trade-off (#E) and full hardware gap benchmarking remain blocked until price history is entered. Phase 2 feature-level pain is available for experience/cost/service canonical features.
 8. **`content_fts` includes 2,979 low-quality rows** (deleted + too_short). All FTS searches must JOIN `content_units ON rowid WHERE quality_flag='normal'`.
 9. **`competition` tag 82.3% false-positive** (rule-layer bare keyword hits on posts mentioning <2 vehicles). C-7 queries are not yet filtering by `tag_source IN ('ai','hybrid')` for competition tag (risk #19, C-8 fix pending).
 10. **`persona` field 91% empty `{}`**. User profile inference (B2.3) not yet functioning. Cluster-centric strategy mitigates this for current L1+L2 analysis.

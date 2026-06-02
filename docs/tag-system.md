@@ -12,7 +12,7 @@
 
 1. **Powertrain-agnostic（动力类型无关）**: 同一群中高端 SUV 买家讨论同一套需求，标签不区分 EV / ICE / Hybrid / PHEV。ICE 车主和 EV 车主是同一群人，ICE 数据是 EV 洞察的必要补充。
 2. **统一标签池 × 双市场**: 同一标签在 `au` / `th` 市场的 AI prompt 中带不同 `market_context` 描述，不建重复标签。
-3. **配置级颗粒度 via sentiment_targets**: AI 额外提取 `sentiment_targets`（指向具体配置名，如 "head-up display"），通过 `feature_aliases` 标准化映射为 `hud` 等 canonical key。ICE 特有配置（发动机/变速箱）通过此机制挂在通用标签下，不建独立标签。
+3. **配置级颗粒度 via sentiment_targets / canonical_feature**: AI 额外提取 `sentiment_targets`（指向具体配置名，如 "head-up display"），通过 `feature_aliases` 标准化映射为 `hud` 等 canonical key；Phase 2 另将高频 `need_statements.affected_feature` 映射为 `canonical_feature`，用于体验/成本/服务类 feature pain 排名。ICE 特有配置（发动机/变速箱）通过此机制挂在通用标签下，不建独立标签。
 4. **向后兼容**: 新增市场只需在标签定义中加 `markets` 条目和 `market_context`，不改标签名和数据库 schema。
 
 ---

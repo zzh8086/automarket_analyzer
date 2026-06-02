@@ -710,7 +710,7 @@ const I18N = {
     sampleBadge: 'SAMPLE', sampleTip: 'Illustrative data — real values come from the API in C-7.',
     sampleTrendTip: 'Trend series is placeholder. Real monthly aggregation (need_statements × post date) lands in C-7.',
     presetBadge: 'PRESET', presetTip: 'Curated preset (persona/sentiment_targets too sparse to compute brand-own sentiment). C-7/C-8.',
-    themeLevel: 'theme-level', themeLevelTip: 'Pain is cluster/theme-level, not per-feature (affected_feature 1.7% match). Feature-level lands in C-9.',
+    themeLevel: 'feature pain', themeLevelTip: 'Feature-level pain is based on Phase 2 canonical mapping. Long-tail raw affected_feature values remain searchable in Quote Bank.',
     brandMatrixTip: 'Sample: cells share cluster-level sentiment. Real brand×cluster sentiment (mentions×topics JOIN) comes in C-7.',
     valueMapTitle: 'Feature Richness vs List Price',
     valueMapTip: 'X = brochure list price (NOT willingness-to-pay). vehicle_prices is empty; WTP analysis is C-9.',
@@ -735,7 +735,7 @@ const I18N = {
     sampleBadge: '示例', sampleTip: '示意数据 — 真实数值将在 C-7 由 API 提供。',
     sampleTrendTip: '趋势序列为占位。真实月度聚合(need_statements × 发帖日期)在 C-7 接入。',
     presetBadge: '预设', presetTip: '人工预设(persona/sentiment_targets 过稀疏，无法计算品牌自有情感)。C-7/C-8 处理。',
-    themeLevel: '主题级', themeLevelTip: '痛点为聚类/主题级，非配置级(affected_feature 仅 1.7% 匹配)。配置级在 C-9。',
+    themeLevel: '配置痛点', themeLevelTip: '配置级痛点基于 Phase 2 canonical 映射。长尾 raw affected_feature 保留在 Quote Bank 中可搜索。',
     brandMatrixTip: '示例:单元格共用聚类级情感。真实"品牌×聚类"情感(mentions×topics JOIN)在 C-7 接入。',
     valueMapTitle: '配置丰富度 vs 标价',
     valueMapTip: 'X 轴 = 厂商标价(非"愿付溢价")。vehicle_prices 为空;愿付分析在 C-9。',
@@ -1006,6 +1006,7 @@ const DataAdapter = {
     var slugToId = {};
     cls2.forEach(function(c) { slugToId[c.slug] = c.id; });
     return (d.items || []).map(function(item) {
+      var features = item.features || [];
       return {
         cluster_id: slugToId[item.slug] || item.slug,
         slug: item.slug,
@@ -1014,7 +1015,8 @@ const DataAdapter = {
         negPct: item.neg_pct != null ? item.neg_pct : (item.negPct || 0),
         pain: item.pain,
         importance_avg: item.importance_avg,
-        top_features: item.top_features || [],
+        top_features: item.top_features || features.map(function(f) { return f.canonical_key; }),
+        features: features,
         top_brands: item.top_brands || []
       };
     });
@@ -1297,7 +1299,25 @@ const FEATURE_NAMES_EN = {
   ambient_lighting:'Ambient Lighting',kick_sensor_tailgate:'Kick Sensor',adjustable_ride_height:'Adjustable Height',
   lumbar_support:'Lumbar Support',power_seats:'Power Seats',seat_comfort:'Seat Comfort',
   charging_network:'Charging Network',ac_power:'AC Power',flood_wading:'Flood Wading',
-  ground_clearance:'Ground Clearance',insurance:'Insurance',ev_incentive:'EV Incentive',suspension:'Suspension'
+  ground_clearance:'Ground Clearance',insurance:'Insurance',ev_incentive:'EV Incentive',suspension:'Suspension',
+  delivery_timeline:'Delivery Timeline',purchase_price:'Purchase Price',insurance_premium:'Insurance Premium',
+  resale_value:'Resale Value',novated_lease:'Novated Lease',ota_software:'OTA Software Updates',
+  app_connectivity:'App Connectivity',infotainment:'Infotainment',voice_control:'Voice Control',
+  carplay_android_auto:'CarPlay / Android Auto',charging_home:'Home Charging',charging_speed:'Charging Speed',
+  ev_range:'Real-World Range',battery_system:'Battery System',fuel_energy_efficiency:'Fuel / Energy Efficiency',
+  test_drive:'Test Drive',ordering_experience:'Ordering Experience',customer_service:'Customer Service',
+  parts_availability:'Parts Availability',service_cost:'Service Cost',warranty:'Warranty',
+  boot_space:'Boot Space',rear_seat_space:'Rear Seat Space',interior_space:'Interior Space',
+  vehicle_size:'Vehicle Size',interior_quality:'Interior Quality',build_quality:'Build Quality',
+  suspension_comfort:'Suspension Comfort',driving_feel:'Driving Feel',acceleration_performance:'Performance',
+  engine_powertrain:'Engine / Powertrain',awd_system:'AWD System',towing_capability:'Towing Capability',
+  off_road_capability:'Off-road Capability',auto_wipers:'Auto Wipers',adas_autopilot:'ADAS / Autopilot',
+  speed_sign_recognition:'Speed Sign Recognition',camera_parking:'Camera / Parking Aids',
+  v2l:'Vehicle-to-Load',sentry_dashcam:'Sentry / Dashcam',sound_system:'Sound System',
+  air_conditioning:'Air Conditioning',tyres:'Tyres',brakes:'Brakes',door_controls:'Door Controls',
+  long_term_reliability:'Long-term Reliability',brand_reputation:'Brand Reputation',
+  referral_program:'Referral Program',floor_mats:'Floor Mats',solar_charging:'Solar Charging',
+  window_tinting:'Window Tinting'
 };
 const FEATURE_NAMES_ZH = {
   hud:'HUD抬头显示',surround_view_camera:'360°全景影像',ventilated_seats:'通风座椅',
@@ -1314,7 +1334,25 @@ const FEATURE_NAMES_ZH = {
   ambient_lighting:'氛围灯',kick_sensor_tailgate:'一脚踢尾门',adjustable_ride_height:'可调车高',
   lumbar_support:'腰部支撑',power_seats:'电动座椅',seat_comfort:'座椅舒适度',
   charging_network:'充电网络',ac_power:'空调功率',flood_wading:'涉水能力',
-  ground_clearance:'离地间隙',insurance:'保险费用',ev_incentive:'EV补贴',suspension:'悬挂调校'
+  ground_clearance:'离地间隙',insurance:'保险费用',ev_incentive:'EV补贴',suspension:'悬挂调校',
+  delivery_timeline:'交付等待',purchase_price:'购车价格',insurance_premium:'保险费用',
+  resale_value:'二手残值',novated_lease:'Novated Lease',ota_software:'OTA软件更新',
+  app_connectivity:'App与连接',infotainment:'车机系统',voice_control:'语音控制',
+  carplay_android_auto:'CarPlay / Android Auto',charging_home:'家用充电',charging_speed:'充电速度',
+  ev_range:'真实续航',battery_system:'电池系统',fuel_energy_efficiency:'油耗/能耗',
+  test_drive:'试驾体验',ordering_experience:'下单体验',customer_service:'客服服务',
+  parts_availability:'配件供应',service_cost:'保养费用',warranty:'保修条款',
+  boot_space:'后备箱空间',rear_seat_space:'后排空间',interior_space:'车内空间',
+  vehicle_size:'车身尺寸',interior_quality:'内饰质感',build_quality:'做工质量',
+  suspension_comfort:'悬挂舒适性',driving_feel:'驾驶感受',acceleration_performance:'加速性能',
+  engine_powertrain:'发动机/动力总成',awd_system:'四驱系统',towing_capability:'拖拽能力',
+  off_road_capability:'越野能力',auto_wipers:'自动雨刷',adas_autopilot:'ADAS/自动辅助驾驶',
+  speed_sign_recognition:'限速识别',camera_parking:'影像/泊车辅助',
+  v2l:'V2L外放电',sentry_dashcam:'哨兵/行车记录',sound_system:'音响系统',
+  air_conditioning:'空调系统',tyres:'轮胎',brakes:'刹车',door_controls:'车门与控制件',
+  long_term_reliability:'长期可靠性',brand_reputation:'品牌口碑',
+  referral_program:'推荐奖励',floor_mats:'脚垫',solar_charging:'太阳能充电',
+  window_tinting:'窗膜'
 };
 function featName(feat) { return STATE.lang==='zh' ? (FEATURE_NAMES_ZH[feat]||feat) : (FEATURE_NAMES_EN[feat]||feat); }
 
@@ -1407,6 +1445,10 @@ const QUOTES = [
 function d() { return STATE.market==='au' ? MOCK.au : MOCK.th; }
 function clusters() { return STATE._allClusters || d().topic_clusters || []; }
 function vlist() { return STATE.market==='au' ? VEHICLES_AU : VEHICLES_TH; }
+function hasConfiguredVariants(v) { return v && v.has_specs !== false && Array.isArray(v.variants) && v.variants.length > 0; }
+function battleVehicles() {
+  return (STATE._battleVehicles && STATE._battleVehicles.length ? STATE._battleVehicles : (STATE._vehicles || vlist()).filter(hasConfiguredVariants));
+}
 
 // Async helper: load quotes into a drawer container
 async function loadDrawerQuotes(containerId, filters, limit) {
@@ -1497,6 +1539,10 @@ function switchMarket(mkt) {
   // savedQuotes keys are market-tagged (idx|market), so they survive market switches (output-mode evidence not lost)
   STATE.market = mkt; STATE.selectedCondition = null;
   STATE.pendingQuoteFilters = null;
+  STATE.selectedBrands = [];
+  STATE._brandsInit = false;
+  STATE._vehicles = null;
+  STATE._battleVehicles = null;
   document.querySelectorAll('.market-switch button').forEach(function(b) { b.classList.remove('active'); });
   document.querySelector('.market-switch button[data-market="'+mkt+'"]').classList.add('active');
   navigate(STATE.page);
@@ -1650,12 +1696,17 @@ async function renderHome(token) {
   // Pain list (cluster-based)
   var pains10 = pains.slice(0,10);
   $('painList').innerHTML = pains10.map(function(p,i) {
-    var featuresStr = (p.top_features||[]).map(function(f) { return featName(f)||f; }).join(', ');
+    var topFeatureRows = (p.features || []).slice(0,3);
+    var featuresStr = topFeatureRows.length
+      ? topFeatureRows.map(function(f) {
+          return (featName(f.canonical_key)||f.display_name||f.canonical_key) + ' ' + Math.round((f.negative_ratio||0)*100) + '% neg';
+        }).join(' · ')
+      : (p.top_features||[]).map(function(f) { return featName(f)||f; }).join(', ');
     return '<li onclick="openDrawer(\'cluster\','+p.cluster_id+')" title="Click for cluster details" tabindex="0" role="button" onkeydown="if(event.key===\'Enter\')this.click()">' +
       '<span class="pain-rank'+(i<3?' top':'')+'">'+String(i+1).padStart(2,'0')+'</span>' +
       '<div class="pain-body">' +
         '<span class="pain-name">'+p.topic_label+'</span>' +
-        '<span class="pain-detail">'+p.need_count+' needs &middot; '+p.negPct+'% negative &middot; '+featuresStr+'</span>' +
+        '<span class="pain-detail">'+p.need_count+' needs &middot; '+p.negPct+'% negative'+(featuresStr?' &middot; '+featuresStr:'')+'</span>' +
       '</div>' +
       '<span class="pain-value">'+p.pain+'</span>' +
     '</li>';
@@ -1759,14 +1810,18 @@ async function renderBattlecard(token) {
   renderSkeleton('battleTable', 5);
   renderSkeleton('chartConfigValue', 3);
   renderSkeleton('opportunityList', 3);
-  var vl = await DataAdapter.getVehicles(STATE.market);
-  STATE._vehicles = vl;
+  var allVehicles = await DataAdapter.getVehicles(STATE.market);
+  STATE._vehicles = allVehicles;
+  var vl = allVehicles.filter(hasConfiguredVariants);
+  STATE._battleVehicles = vl;
   if (token !== STATE._renderToken) return;
   const segs = STATE.market==='au'
     ? [{label:'$40–50K',min:40000,max:50000},{label:'$50–60K',min:50000,max:60000},{label:'$60–70K',min:60000,max:70000},{label:'$70–80K',min:70000,max:80000},{label:'$80K+',min:80000,max:999999}]
     : [{label:'฿0.8–1.0M',min:800000,max:1000000},{label:'฿1.0–1.2M',min:1000000,max:1200000},{label:'฿1.2M+',min:1200000,max:9999999}];
 
   if (STATE.priceSegs.length===0) STATE.priceSegs=[2];
+  var selectable = new Set(vl.map(v => v.canonical));
+  STATE.selectedBrands = STATE.selectedBrands.filter(c => selectable.has(c));
   if (STATE._brandsInit !== true && STATE.selectedBrands.length===0) { STATE.selectedBrands = vl.slice(0,5).map(v => v.canonical); STATE._brandsInit = true; }
 
   $('priceSegs').innerHTML = segs.map((s,i) =>
@@ -1792,8 +1847,7 @@ async function renderBattlecard(token) {
     }
   }
 
-  // Feature rows are driven by the REAL vehicle specs (has/miss), NOT by cluster pain.
-  // (affected_feature only 1.7% maps to standard feature keys, so feature-level pain is degraded to C-9.)
+  // Feature rows are driven by real vehicle specs; Phase 2 feature pain is shown as overlay in Opportunity list.
   const featSet = {};
   selVariants.forEach(sv => {
     (sv.has||[]).forEach(f => { featSet[f] = featSet[f] || {miss:0}; });
@@ -1880,28 +1934,43 @@ async function renderBattlecard(token) {
   // Opportunity list (from real pain points)
   var realPains = await DataAdapter.getPainPoints(STATE.market);
   if (token !== STATE._renderToken) return;
-  const opps = (realPains || []).filter(function(p) { return p.pain > 30; }).slice(0,5);
+  var featureOpps = [];
+  (realPains || []).forEach(function(p) {
+    (p.features || []).forEach(function(f) {
+      featureOpps.push({
+        cluster_id: p.cluster_id,
+        topic_label: p.topic_label,
+        feature_key: f.canonical_key,
+        feature_label: f.display_name || featName(f.canonical_key) || f.canonical_key,
+        pain: f.pain_score || 0,
+        discussion_count: f.discussion_count || 0,
+        negative_ratio: f.negative_ratio || 0
+      });
+    });
+  });
+  featureOpps.sort(function(a,b) { return b.pain - a.pain || b.discussion_count - a.discussion_count; });
+  const opps = featureOpps.slice(0,5);
   $('opportunityList').innerHTML = opps.map((p,i) =>
-    `<li onclick="STATE.highlightFeature='${(p.top_features||[])[0]||''}';renderBattlecard()" title="Click to highlight" tabindex="0" role="button" onkeydown="if(event.key==='Enter')this.click()">
+    `<li onclick="STATE.highlightFeature='${p.feature_key}';renderBattlecard()" title="Click to highlight if this feature exists in specs" tabindex="0" role="button" onkeydown="if(event.key==='Enter')this.click()">
       <span class="pain-rank top">${String(i+1).padStart(2,'0')}</span>
       <div class="pain-body">
-        <span class="pain-name">${p.topic_label}</span>
-        <span class="pain-detail">Pain ${p.pain} &middot; ${(p.top_features||[]).map(f=>featName(f)||f).join(', ')}</span>
+        <span class="pain-name">${featName(p.feature_key)||p.feature_label}</span>
+        <span class="pain-detail">Pain ${Math.round(p.pain)} &middot; ${p.discussion_count} needs &middot; ${Math.round(p.negative_ratio*100)}% negative &middot; ${p.topic_label}</span>
       </div>
     </li>`
-  ).join('');
+  ).join('') || '<li><div class="pain-body"><span class="pain-name">'+(STATE.lang==='zh'?'暂无配置级痛点':'No feature-level pain yet')+'</span></div></li>';
 
   // Update help tooltip
   if ($('tipBattle')) $('tipBattle').innerHTML = helpText('battlecard');
   // Rename Config Value Map -> "Feature Richness vs List Price" (was名实不符 with 价格-功能置换 #E)
   if ($('configValueTitle')) $('configValueTitle').innerHTML = t('valueMapTitle') + ' <span class="mock-badge" title="'+t('valueMapTip')+'">'+t('sampleBadge')+'</span>';
-  // Battlecard title carries a theme-level pain note (feature-level pain degraded to C-9)
+  // Battlecard title carries Phase 2 feature-level pain note.
   if ($('battleTitle')) $('battleTitle').innerHTML = (STATE.lang==='zh'?'竞品对战台':'Competitive Battlecard') + ' <span class="mock-badge" title="'+t('themeLevelTip')+'">'+t('themeLevel')+'</span>';
 }
 
 function togglePriceSeg(i) { const idx=STATE.priceSegs.indexOf(i); if(idx>=0)STATE.priceSegs.splice(idx,1); else STATE.priceSegs.push(i); navigate(STATE.page); }
 function toggleBrand(c) { const idx=STATE.selectedBrands.indexOf(c); if(idx>=0)STATE.selectedBrands.splice(idx,1); else STATE.selectedBrands.push(c); navigate(STATE.page); }
-function selectAllBrands() { STATE.selectedBrands = (STATE._vehicles||vlist()).map(v=>v.canonical); navigate(STATE.page); }
+function selectAllBrands() { STATE.selectedBrands = (STATE.page==='battlecard' ? battleVehicles() : (STATE._vehicles||vlist())).map(v=>v.canonical); navigate(STATE.page); }
 function clearAllBrands() { STATE.selectedBrands = []; navigate(STATE.page); }
 
 // ============================================================
@@ -2310,6 +2379,22 @@ function openDrawer(type, id) {
         html += '<span style="color:var(--stone);">■ '+(STATE.lang==='zh'?'中性':'Neutral')+' '+c.satisfaction.neutral+'%</span>';
         html += '<span style="color:var(--moss);">■ '+(STATE.lang==='zh'?'满意':'Satisfied')+' '+c.satisfaction.satisfied+'%</span>';
         html += '</div>';
+      }
+
+      if (c.features && c.features.length > 0) {
+        html += '<h5 class="section-title">'+(STATE.lang==='zh'?'关键配置痛点':'Key Feature Pain Points')+'</h5>';
+        html += '<ul class="pain-list" style="margin-bottom:12px;">';
+        c.features.slice(0,5).forEach(function(f, idx) {
+          var fname = featName(f.canonical_key) || f.display_name || f.canonical_key;
+          html += `<li onclick="closeDrawer();openDrawer('feature','${f.canonical_key}')" style="padding-left:0;">` +
+            '<span class="pain-rank'+(idx<3?' top':'')+'">'+String(idx+1).padStart(2,'0')+'</span>' +
+            '<div class="pain-body">' +
+              '<span class="pain-name">'+fname+'</span>' +
+              '<span class="pain-detail">'+(f.discussion_count||0)+' needs &middot; '+Math.round((f.negative_ratio||0)*100)+'% '+(STATE.lang==='zh'?'负面':'negative')+' &middot; pain '+Math.round(f.pain_score||0)+'</span>' +
+            '</div>' +
+          '</li>';
+        });
+        html += '</ul>';
       }
 
       // Link to Battlecard for competitive comparison

@@ -195,10 +195,12 @@ CREATE TABLE feature_aliases (
     alias       TEXT NOT NULL,               -- 别名 (如 'head-up display', 'HUD')
     lang        TEXT DEFAULT 'en',           -- 别名语言 'en' | 'th' | 'zh'
     is_primary  INTEGER DEFAULT 0,           -- 1=前端展示首选
+    category    TEXT DEFAULT 'hardware',      -- hardware | experience | cost | service | brand
     UNIQUE(feature_key, alias)
 );
 
 CREATE INDEX idx_fa_feature ON feature_aliases(feature_key);
+CREATE INDEX idx_fa_category ON feature_aliases(category);
 
 -- 预置核心配置的英文别名 (从 vehicle_specs_schema.yaml 标准名列表提取)
 INSERT INTO feature_aliases (feature_key, alias, is_primary) VALUES
@@ -274,24 +276,29 @@ INSERT INTO feature_aliases (feature_key, alias, is_primary) VALUES
 -- 每次重打标后通过脚本刷新
 CREATE TABLE feature_discussion_summary (
     id              INTEGER PRIMARY KEY AUTOINCREMENT,
-    feature_key     TEXT    NOT NULL,         -- 标准配置名
+    feature_key     TEXT    NOT NULL,         -- canonical feature key
+    display_name    TEXT,                     -- 前端展示名
+    category        TEXT,                     -- hardware | experience | cost | service | brand
+    topic_cluster_id INTEGER REFERENCES topic_clusters(id) ON DELETE SET NULL,
+    cluster_slug    TEXT,                     -- topic_clusters.slug 快照, 方便 API 输出
     market          TEXT    NOT NULL,         -- 'au' | 'th'
-    total_mentions  INTEGER DEFAULT 0,        -- 该配置被提及的总帖数
+    total_mentions  INTEGER DEFAULT 0,        -- 该 canonical feature 对应需求数
     positive_count  INTEGER DEFAULT 0,        -- 正面提及数
     negative_count  INTEGER DEFAULT 0,        -- 负面提及数
     neutral_count   INTEGER DEFAULT 0,        -- 中性提及数
-    severity_safety INTEGER DEFAULT 0,        -- 涉及安全问题的帖数
-    severity_usability INTEGER DEFAULT 0,     -- 涉及使用障碍的帖数
-    severity_cosmetic INTEGER DEFAULT 0,      -- 涉及观感审美的帖数
-    top_brands_missing JSON,                  -- 缺失该配置的Top品牌列表
-    top_brands_having JSON,                   -- 拥有该配置的Top品牌列表
-    pain_score      REAL    DEFAULT 0.0,      -- 痛点分数 = freq × neg_ratio × severity_weight
+    mixed_count     INTEGER DEFAULT 0,        -- 混合情感提及数
+    negative_ratio  REAL    DEFAULT 0.0,      -- negative_count / total_mentions
+    avg_importance  REAL    DEFAULT 0.0,      -- critical=1.0, high=0.7, medium=0.4, low=0
+    top_brands_missing JSON,                  -- Phase 3 硬件缺口对标后填充
+    top_brands_having JSON,                   -- 当前记录讨论该 feature 的 Top 品牌
+    pain_score      REAL    DEFAULT 0.0,      -- 标准化痛点分数 [0,100]
     updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE(feature_key, market)
+    UNIQUE(feature_key, topic_cluster_id, market)
 );
 
-CREATE INDEX idx_fds_pain ON feature_discussion_summary(pain_score DESC);
-CREATE INDEX idx_fds_market ON feature_discussion_summary(market);
+CREATE INDEX idx_fds_feature ON feature_discussion_summary(feature_key);
+CREATE INDEX idx_fds_cluster ON feature_discussion_summary(topic_cluster_id);
+CREATE INDEX idx_fds_market_pain ON feature_discussion_summary(market, pain_score DESC);
 
 -- ============================
 -- 9. FTS5 全文索引
@@ -379,6 +386,7 @@ CREATE TABLE need_statements (
     need_text         TEXT    NOT NULL,          -- 第一人称需求语句 (英文)
     need_category     TEXT    NOT NULL,          -- 19 标签之一
     affected_feature  TEXT,                      -- 标准配置名或 null
+    canonical_feature TEXT,                      -- Phase 2: 头部 affected_feature 的 canonical key, 长尾保留 raw
     importance        TEXT    NOT NULL,          -- critical | high | medium | low
     satisfaction      TEXT    NOT NULL,          -- satisfied | neutral | dissatisfied | very_dissatisfied
     topic_cluster_id  INTEGER REFERENCES topic_clusters(id) ON DELETE SET NULL,
@@ -390,6 +398,7 @@ CREATE TABLE need_statements (
 CREATE INDEX idx_ns_content ON need_statements(content_unit_id);
 CREATE INDEX idx_ns_category ON need_statements(need_category);
 CREATE INDEX idx_ns_cluster ON need_statements(topic_cluster_id);
+CREATE INDEX idx_ns_canonical_feature ON need_statements(canonical_feature);
 
 -- ============================
 -- 14. 主题聚类表 (V2.1)
@@ -419,3 +428,4 @@ CREATE INDEX idx_cu_quality ON content_units(quality_flag);
 -- 版本更新
 INSERT INTO schema_version (version, description) VALUES ('2.1', 'V2.1: +need_statements +topic_clusters, topic-coverage evaluation framework');
 INSERT INTO schema_version (version, description) VALUES ('2.2', 'V2.2: +topic_clusters.slug (stable key), +idx_cu_quality (C-6.5 contract gate)');
+INSERT INTO schema_version (version, description) VALUES ('2.3', 'V2.3: Phase 2 canonical_feature mapping + feature_discussion_summary by cluster');

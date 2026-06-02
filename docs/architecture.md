@@ -1,4 +1,4 @@
-# 中高端SUV用户洞察系统 — 架构文档 (V2.2)
+# 中高端SUV用户洞察系统 — 架构文档 (V2.3)
 
 - **更新日期**: 2026-06-01
 - **面向受众**: AI / 开发者 (技术精度, 中英混合)
@@ -9,7 +9,7 @@
 ## 1. System Architecture Overview
 
 ```
-[Data Sources] → [Tagging Pipeline] → [SQLite V2.2] → [FastAPI V2.0] → [SPA Frontend]
+[Data Sources] → [Tagging Pipeline] → [SQLite V2.3] → [FastAPI V2.0] → [SPA Frontend]
     ↑ 3 platforms        ↑ tag_posts.py      ↑ 13 tables       ↑ 10 endpoints   ↑ prototype-v7.html
 ```
 
@@ -19,14 +19,14 @@
 |------|------|------|--------------|
 | L1 Describe (What) | ✅ 生产就绪 | tag计数 + sentiment分布, 规则层+AI打标, 19 tags全覆盖 | #1 产品优缺点, #2 用车场景, #4 品牌定性 |
 | L2 Explain (Why) | ✅ 生产就绪 | Quote Bank + cluster-centric定性, VOC主题覆盖率≈90%, sentiment_targets AI层69.8% | #I 购车渠道, #J 售后服务 (定性) |
-| L3 Predict (What if) | ❌ 冻结/重定向 | 原目标: 硬件配置缺口对标; 重定向为: 体验/成本/服务痛点优先级排序 | Phase 2 解冻中 |
+| L3 Predict (What if) | ✅ 部分解冻/重定向 | 原目标: 硬件配置缺口对标; Phase 2 已重定向为体验/成本/服务痛点优先级排序 | #B 部分可用、#H 重定向可用；#E 仍待价格数据 |
 
 **输出框架 (四段论)**:
 ```
 用户说 → 这意味着 → 竞品怎么做 → 建议配置
 (Quote)  (分析)      (对标表)      (R&D input)
 ```
-当前L1+L2产出前三段定性结论；第四段"建议配置"从量化降级为定性，待Phase 2/3补全数据后升级。
+当前L1+L2产出前三段定性结论；第四段"建议配置"已可输出 Phase 2 feature-level 痛点优先级。硬件配置缺口和价格-功能置换仍待 Phase 3 价格/配置数据补全。
 
 **用户工作流**: 监控模式(首页) → 调查模式(竞品对战台→品牌抽屉→Quote Bank) → 输出模式(导出Markdown)
 
@@ -51,10 +51,11 @@ tag_posts.py (V3 prompt, single write-entry to DB)
 TaggedData/*.json (with tags field, overwritten per-file)
   │
   ▼
-build_index_db() → index.db (SQLite V2.2, ~228 MB)
+build_index_db() → index.db (SQLite V2.3, ~228 MB)
   │  98,036 content_units (quality_flag='normal': 95,057)
   │  245,931 content_topics; 49,034 content_mentions; 24,667 need_statements
   │  33 topic_clusters (id 27-59, slug-stable)
+  │  Phase 2 feature map: 50 canonical keys, 8,550 mapped needs, 335 summary rows
   │  FTS5 (porter tokenizer, 3 sync triggers)
   │
   ▼
@@ -78,7 +79,7 @@ Frontend SPA → DataAdapter (Repository Pattern) → 10 async fetch methods →
 
 ---
 
-## 3. Database Schema (V2.2)
+## 3. Database Schema (V2.3)
 
 **架构模式**: Core + JSON Extension + Bridge (三层)
 
@@ -99,20 +100,21 @@ Frontend SPA → DataAdapter (Repository Pattern) → 10 async fetch methods →
 | 5 | `vehicle_specs` | 8 | 车型元数据 (Configdata导入) | canonical_name, brand, category, segment, market |
 | 6 | `vehicle_variants` | 28 | 版本配置详情 | features_standard(JSON), features_optional(JSON), features_notable_missing(JSON), price_aud |
 | 7 | `vehicle_prices` | **0** | 价格历史 (追加不覆盖) | variant_id, price_aud, effective_from/to, change_type |
-| 8 | `feature_aliases` | 63 | 配置名标准化映射 (14核心key×中英别名) | feature_key, alias, lang, is_primary |
-| 9 | `feature_discussion_summary` | **0** | 配置×讨论量关联缓存 | feature_key, pain_score, top_brands_having/missing(JSON) |
-| 10 | `need_statements` | 24,667 | VOC需求提取 (最小分析单元) | need_text, need_category, affected_feature, importance, satisfaction, topic_cluster_id |
+| 8 | `feature_aliases` | 284 | 配置名标准化映射（保留原硬件别名 + Phase 2 体验/成本/服务别名） | feature_key, alias, lang, is_primary, category |
+| 9 | `feature_discussion_summary` | **335** | canonical feature × cluster 痛点汇总缓存 | feature_key, display_name, category, topic_cluster_id, pain_score, discussion_count, negative_ratio |
+| 10 | `need_statements` | 24,667 | VOC需求提取 (最小分析单元) | need_text, need_category, affected_feature, canonical_feature, importance, satisfaction, topic_cluster_id |
 | 11 | `topic_clusters` | 33 | LLM聚类业务主题 (显示主单位) | topic_label, slug(V2.2 stable key), sentiment_json(JSON: pos/neg/neu/mix), primary_category, market |
 | 12 | `content_fts` | **98,036** | FTS5全文索引 (porter tokenizer) | content, content_tokenized, source_metadata ← 3 sync triggers |
 | 13 | `query_cache` + `stats_snapshot` | 0 | 查询缓存层 (TTL 1h); 仪表盘快照 | cache_key → result_json; snapshot_key → data_json |
-| — | `schema_version` | 3 rows | Schema迁移记录 | version='2.2' (current) |
+| — | `schema_version` | 2 rows | Schema迁移记录 | latest version='2.3' |
 
 **⚠️ 关键注意**:
 - `content_fts` = 98,036 (全量) vs `quality_flag='normal'` = 95,057 → 全量rebuild绕过INSERT触发器quality_flag守卫。**C-7所有FTS查询 JOIN content_units ON rowid WHERE quality_flag='normal'** 排除2,979低质量行。
 - `need_statements` = 24,667 (原始24,680扣除13条off_topic清理)，100%分配到cluster。
+- `need_statements.canonical_feature` 覆盖 8,550 / 23,227 条有 `affected_feature` 的需求（36.8%）；未覆盖长尾保留 raw 搜索，不写入 `feature_discussion_summary`。
 - `source_type` 实际100%为 `forum_post` (dealer_feedback/chat_message/youtube_comment 为架构预留空配置)。
 
-### Key Indexes (16个)
+### Key Indexes
 
 | 索引 | 表 | 用途 | 效果 |
 |------|-----|------|------|
@@ -120,6 +122,8 @@ Frontend SPA → DataAdapter (Repository Pattern) → 10 async fetch methods →
 | `idx_cu_quality` | content_units | quality_flag过滤 | 3761ms→611ms (决策 #50) |
 | `idx_ct_tag/sentiment` | content_topics | tag= + sentiment= | overview 端点主力 |
 | `idx_ns_cluster` | need_statements | topic_cluster_id= | cluster抽屉 |
+| `idx_ns_canonical_feature` | need_statements | canonical_feature= | Phase 2 feature pain 汇总 |
+| `idx_fds_feature/cluster/market_pain` | feature_discussion_summary | feature / cluster / market+pain 查询 | `/api/v2/painpoints` feature overlay |
 | `idx_tc_category` | topic_clusters | primary_category= | market-lens映射 |
 
 ---
@@ -185,7 +189,7 @@ content_units.source_metadata.extracted_needs → need_statements → topic_clus
 | 3 | `GET /api/v2/clusters/{slug}` | <0.5s | 单cluster详情 + post_sentiment + top_needs |
 | 4 | `GET /api/v2/clusters/{slug}/quotes` | <0.5s | 单cluster关联quote (max 2,428条) |
 | 5 | `GET /api/v2/quotes?...` | <1s | 全文搜索 + 6种筛选 (cluster/tag/brand/sentiment/platform/q) |
-| 6 | `GET /api/v2/painpoints?market=au` | 0.2s | 33 cluster-level pain ranking |
+| 6 | `GET /api/v2/painpoints?market=au` | 0.2s | 33 cluster-level pain ranking + Phase 2 feature-level pain overlay (`cluster+feature`) |
 | 7 | `GET /api/v2/brands/{key}/profile` | instant | 品牌档案 (is_preset=true, C-8真实化) |
 | 8 | `GET /api/v2/vehicles?market=au` | <0.5s | 8车型 + 28版本 (has/miss used by Battlecard) |
 | 9 | `GET /api/v2/brand-cluster-matrix?market=au` | ~0.5s | 品牌×cluster矩阵 (2,269 cells) |
@@ -248,6 +252,7 @@ render函数 → DataAdapter.getOverview() → fetch(/api/v2/overview) → 渲�
 | 56 | 10端点1:1对应DataAdapter 10方法 + Pydantic response_model | DataAdapter即契约; 前端render零改动 | 2026-05-30 |
 | 57 | FTS搜索层 JOIN content_units WHERE quality_flag='normal' | content_fts 98,036全量含2,979低质量行, INSERT触发器有守卫但全量rebuild绕过 | 2026-05-30 |
 | 61 | affected_feature 7,802 distinct值 + 长尾极重(67.6%仅1次) → 需要两层架构(canonical+raw) | 原决策#54"~70值curate"仅覆盖27.8%, 不可行 | 2026-06-01 |
+| 66 | Phase 2 canonical + raw 已实现：50 canonical keys、36.8% 覆盖、335 行 feature summary、painpoints 返回 cluster+feature | 解冻体验/成本/服务类 L3 痛点优先级，同时保留长尾 raw 搜索 | 2026-06-01 |
 | 63 | Quote API分页100→5000 + sentiment硬编码→真实聚合 | 24,667条需大分页; sentiment全neutral导致筛选器无意义 | 2026-06-01 |
 | 64 | `.draglayer{pointer-events:none}`在Plotly 2.35阻断heatmap click → 暂时注释 | Plotly版本升级后CSS交互与旧版不兼容 | 2026-06-01 |
 
@@ -258,12 +263,12 @@ render函数 → DataAdapter.getOverview() → fetch(/api/v2/overview) → 渲�
 | # | 问题 | 架构影响 | 当前缓解 | 计划修复 |
 |---|------|----------|----------|----------|
 | L-1 | `vehicle_prices` = 0 | L3量化"价格-功能置换"(#E)冻结; 无时间维度价格分析 | API预留端点 | Phase 3手动录入 |
-| L-2 | `feature_discussion_summary` = 0 | Battlecard feature-level pain不可用 | cluster-level pain ranking替代 | Phase 2构建mapping后填充 |
+| L-2 | 硬件配置缺口仍不完整 | Phase 2 已覆盖体验/成本/服务 pain，但不能直接回答硬件缺配量化 | Battlecard 保留车型 has/miss；feature pain 用 canonical overlay | Phase 3 补价格历史 + 更多配置数据 |
 | L-3 | `persona` 91%为空 {} | 用户画像交叉分析不可用 | cluster已覆盖使用场景 | C-8做50条抽样验证 |
 | L-4 | `intent` 80.8% info_sharing | 12值intent坍缩, 用户旅程分析不可用 | C-7前端intent筛选器标注"Beta" | C-8优化prompt |
 | L-5 | `competition` 82.3%假阳性 (规则层裸词误触, <2车型提及) | overview competition数据含大量噪音 | C-7未过滤 (遗留缺口) | C-8规则层加≥2车型门控 + API层tag_source过滤 |
 | L-6 | `content_fts` 98,036含2,979低质量行 (全量rebuild绕过触发器) | Quote搜索可能返回deleted/too_short | C-7所有FTS查询JOIN quality_flag='normal' | C-8重建FTS时只索引normal行 |
-| L-7 | `affected_feature` 7,802 distinct值, Top70仅覆盖27.8% | feature-level pain_score无法汇总 | cluster-level替代 | Phase 2两层架构(canonical+raw) |
+| L-7 | `affected_feature` 7,802 distinct值, 长尾极重 | 长尾低频值不纳入结构化汇总 | Phase 2 canonical 覆盖 36.8%，长尾 raw 保留搜索 | 后续按新增高频值迭代 mapping |
 | L-8 | `source_type` 100% forum_post | 所有洞察来自论坛 → selection bias (#J售后负面放大) | 诚实限定 | Phase 3接入Google Maps经销商评论(P1) |
 | L-9 | `subRatings` 表实际0行 | ProductReview结构化自评分为空, 无法用作用户自评分锚点 | — | C-9重新解析ProductReview JSON |
 | L-10 | `tag_posts.py` calc_signal_score仍为旧版[0,100]公式 | 新打标帖子signal_score与已修复数据不一致 | — | C-8同步为v2公式 |

@@ -4,7 +4,7 @@
 
 ---
 
-## Decision Table (All 65)
+## Decision Table (All 66)
 
 | # | Date | Decision | Rationale | Status |
 |---|------|----------|-----------|--------|
@@ -73,6 +73,8 @@
 | 63 | 2026-06-01 | Quote API two enhancements: ① pagination cap 100→5000 (frontend one-pull full set for client-side filtering) ② sentiment from hardcoded "neutral"→real aggregation from content_topics (priority: negative>positive>mixed>neutral) | 24,667 quotes need large pagination; sentiment all-neutral renders Quote Bank sentiment filter useless | Active |
 | 64 | 2026-06-01 | .draglayer { pointer-events: none } CSS in Plotly 2.35 blocks heatmap plotly_click events (conflicts with decision #24). Currently commented out; Brand Matrix click pending user confirmation | draglayer CSS blocks all mouse events in Plotly 2.35; if drag regression occurs, use finer-grained drag sub-element CSS (.nsewdrag/.ewdrag etc.) | Active |
 | 65 | 2026-06-01 | 文档体系重构完成：CLAUDE.md 200行 + 10份子文档 + 根目录清洁（30+→9文件） | 信息只存一处，文档分读者，渐进式披露 | Active |
+| 66 | 2026-06-01 | Phase 2 canonical + raw implemented: 50 canonical feature keys, 36.8% affected_feature coverage, 335 feature_discussion_summary rows, painpoints API returns cluster+feature | Unfreezes L3 redirected output for experience/cost/service pain priority while preserving long-tail raw search | Active |
+| 67 | 2026-06-02 | Codex CLI 双持文件体系：非对称设计，PROJECT_CONTEXT.md（104行共享核心）+ CLAUDE.md（31行薄壳）+ AGENTS.md（37行含安全网冗余） | 共享核心自包含防递归读取；Claude 已验证会 follow 引用故薄；Codex 新人故嵌入 9 条硬规则作安全网；三文件合计 172 行控制 Token 消耗 | Active |
 
 ---
 
@@ -82,22 +84,22 @@
 #1, #2, #5, #6, #7, #39
 
 ### Database / Schema
-#12, #18, #33, #34, #35, #50
+#12, #18, #33, #34, #35, #50, #66
 
 ### AI / Prompt / LLM
 #4, #8, #9, #14, #15, #29, #30, #31, #32, #38, #41
 
 ### Frontend / Web / Plotly
-#21, #22, #24, #25, #26, #42, #43, #44, #45, #46, #47, #48, #49, #51, #52, #55, #56, #57, #58, #59, #62, #64
+#21, #22, #24, #25, #26, #42, #43, #44, #45, #46, #47, #48, #49, #51, #52, #55, #56, #57, #58, #59, #62, #64, #66
 
 ### Data Quality / Signal
 #3, #10, #11, #33, #34, #35, #36, #37
 
 ### Process / Methodology
-#13, #16, #17, #19, #20, #23, #27, #28, #40, #48, #53, #54, #55, #56, #60, #61, #63
+#13, #16, #17, #19, #20, #23, #27, #28, #40, #48, #53, #54, #55, #56, #60, #61, #63, #66, #67
 
 ### L3 / Feature Analysis
-#40, #53, #54, #60, #61
+#40, #53, #54, #60, #61, #66
 
 ---
 
@@ -115,9 +117,9 @@
 
 | ID | Description | Status | Target |
 |----|-------------|--------|--------|
-| P2-1 | Canonical mapping coverage strategy (two-layer: canonical + raw). 4 options proposed; recommended Option D | **Pending user confirmation** | Phase 2 |
+| P2-1 | Canonical mapping coverage strategy (two-layer: canonical + raw). Option D implemented in decision #66 | **Completed** | Phase 2 |
 | #36 | persona field: 91% empty; C-8 do 50-item validation sample | Deferred | C-8 |
-| #40 | L3 feature_discussion_summary + vehicle_prices integration | Deferred | C-9 |
+| #40 | L3 full hardware config gap + vehicle_prices integration | Deferred | C-9 / Phase 3 |
 | #38 | intent classifier optimization (80.8% info_sharing bias) | Deferred | C-8 |
 | #37 | sentiment_targets prompt optimization for ride_comfort/buying_process/after_sales | Deferred | C-8 |
 | #22 risk | brand profile API returns generic note not preset data | Non-blocking; frontend fallback works | C-8 |

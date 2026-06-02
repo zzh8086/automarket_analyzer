@@ -25,7 +25,7 @@ from typing import Any
 from fastapi import FastAPI, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from database import query_db
@@ -67,6 +67,16 @@ class TrendPoint(BaseModel):
     month: str   # YYYY-MM
     count: int
 
+class FeaturePain(BaseModel):
+    canonical_key: str
+    display_name: str
+    category: str
+    pain_score: float
+    discussion_count: int
+    negative_ratio: float
+    avg_importance: float
+    top_brands: list[dict] = Field(default_factory=list)
+
 class ClusterData(BaseModel):
     """Full cluster with all derived fields — matches DataAdapter.getClusters shape."""
     id: int
@@ -81,6 +91,7 @@ class ClusterData(BaseModel):
     description: str
     top_features: list[str]
     top_brands: list[str]
+    features: list[FeaturePain] = Field(default_factory=list)
 
 class OverviewResponse(BaseModel):
     total_posts: int
@@ -112,6 +123,7 @@ class ClusterDetailResponse(BaseModel):
     description: str
     top_features: list[str]
     top_brands: list[str]
+    features: list[FeaturePain] = Field(default_factory=list)
     post_sentiment: SentimentDist
     top_needs: list[ClusterQuote]
 
@@ -142,6 +154,7 @@ class PainPoint(BaseModel):
     importance_avg: str
     top_features: list[str]
     top_brands: list[str]
+    features: list[FeaturePain] = Field(default_factory=list)
 
 class PainPointsResponse(BaseModel):
     granularity: str
@@ -336,15 +349,53 @@ def _importance_bucket(score: float) -> str:
         return "medium"
     return "low"
 
+def _agg_cluster_features(market: str, top_n: int = 5) -> dict[int, list[dict]]:
+    """Feature-level pain rows grouped by cluster id."""
+    rows = _q("""
+        SELECT
+            topic_cluster_id,
+            feature_key,
+            display_name,
+            category,
+            total_mentions,
+            negative_ratio,
+            avg_importance,
+            pain_score,
+            top_brands_having
+        FROM feature_discussion_summary
+        WHERE market = ? AND topic_cluster_id IS NOT NULL
+        ORDER BY topic_cluster_id, pain_score DESC, total_mentions DESC
+    """, (market,), max_rows=10000)
+
+    result: dict[int, list[dict]] = {}
+    for r in rows:
+        cid = r["topic_cluster_id"]
+        bucket = result.setdefault(cid, [])
+        if len(bucket) >= top_n:
+            continue
+        bucket.append({
+            "canonical_key": r["feature_key"],
+            "display_name": r["display_name"] or r["feature_key"],
+            "category": r["category"] or "",
+            "pain_score": round(r["pain_score"] or 0, 2),
+            "discussion_count": r["total_mentions"] or 0,
+            "negative_ratio": round(r["negative_ratio"] or 0, 4),
+            "avg_importance": round(r["avg_importance"] or 0, 4),
+            "top_brands": _parse_json(r["top_brands_having"], []),
+        })
+    return result
+
 def _build_cluster_list(market: str) -> list[dict]:
     """Assemble full cluster list with all derived fields."""
     derived = _agg_cluster_derived(market)
     brands_map = _agg_cluster_brands(market)
     trend_map = _agg_cluster_trend(market)
+    features_map = _agg_cluster_features(market)
     result = []
     for r in derived:
         sent = _parse_json(r["sentiment_json"], {"positive": 0, "negative": 0, "neutral": 0, "mixed": 0})
         imp_score = r["importance_score"] or 0
+        features = features_map.get(r["id"], [])
         result.append({
             "id": r["id"],
             "slug": r["slug"],
@@ -365,8 +416,9 @@ def _build_cluster_list(market: str) -> list[dict]:
             "importance_avg": _importance_bucket(imp_score),
             "trend": trend_map.get(r["id"], []),
             "description": r["description"] or "",
-            "top_features": [],
+            "top_features": [f["canonical_key"] for f in features],
             "top_brands": brands_map.get(r["id"], []),
+            "features": features,
         })
     return result
 
@@ -526,6 +578,8 @@ async def api_cluster_detail(slug: str, market: str = "au"):
         ORDER BY cnt DESC
     """, (cl["id"], market), max_rows=3)
 
+    feature_rows = _agg_cluster_features(market).get(cl["id"], [])
+
     # Trend for this cluster
     trend_rows = _q("""
         SELECT substr(cu.date, 1, 7) AS month, COUNT(*) AS cnt
@@ -552,8 +606,9 @@ async def api_cluster_detail(slug: str, market: str = "au"):
         "importance_avg": _importance_bucket(imp_score),
         "trend": [{"month": r["month"], "count": r["cnt"]} for r in trend_rows],
         "description": cl["description"] or "",
-        "top_features": [],
+        "top_features": [f["canonical_key"] for f in feature_rows],
         "top_brands": [_fmt_brand(r["model_key"]) for r in brand_rows],
+        "features": feature_rows,
         "post_sentiment": ps,
         "top_needs": [
             {"id": r["id"], "text": r["need_text"], "date": r["date"], "signal_score": r["signal_score"]}
@@ -837,7 +892,7 @@ async def api_quotes(
 
 @app.get("/api/v2/painpoints", response_model=PainPointsResponse)
 async def api_painpoints(market: str = "au"):
-    """Cluster-level pain = need_count × neg_pct × importance_weight."""
+    """Cluster-level pain plus Phase 2 feature-level pain overlay."""
     rows = _q("""
         SELECT
             tc.id, tc.slug, tc.topic_label, tc.sentiment_json,
@@ -855,6 +910,7 @@ async def api_painpoints(market: str = "au"):
         GROUP BY tc.id
     """, (market,))
 
+    features_map = _agg_cluster_features(market)
     items = []
     for r in rows:
         sent = _parse_json(r["sentiment_json"], {"positive": 0, "negative": 0, "neutral": 0, "mixed": 0})
@@ -872,12 +928,13 @@ async def api_painpoints(market: str = "au"):
             "neg_pct": neg_pct,
             "pain": pain,
             "importance_avg": imp_bucket,
-            "top_features": [],
+            "top_features": [f["canonical_key"] for f in features_map.get(r["id"], [])],
             "top_brands": [],
+            "features": features_map.get(r["id"], []),
         })
 
     items.sort(key=lambda x: x["pain"], reverse=True)
-    return {"granularity": "cluster", "items": items}
+    return {"granularity": "cluster+feature", "items": items}
 
 
 # ============================================================

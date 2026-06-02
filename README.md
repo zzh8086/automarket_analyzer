@@ -14,7 +14,7 @@ $PY -m uvicorn web.app:app --host 0.0.0.0 --port 8080
 
 ## 这是什么？
 
-从澳洲论坛（Whirlpool/Reddit/ProductReview）的 ~95,000 条真实用户讨论中，提取关于 SUV 配置、定价、竞品的结构化洞察。覆盖所有动力类型（EV/ICE/Hybrid/PHEV），后续扩展泰国市场。
+从澳洲论坛（Whirlpool/Reddit/ProductReview）的 ~95,000 条真实用户讨论中，提取关于 SUV 配置、定价、竞品的结构化洞察。覆盖所有动力类型（EV/ICE/Hybrid/PHEV），后续扩展泰国市场。Phase 2 已增加 canonical + raw 两层配置痛点层，可按体验/成本/服务类 feature 排序。
 
 ## 能做什么？
 
@@ -31,6 +31,7 @@ $PY -m uvicorn web.app:app --host 0.0.0.0 --port 8080
 | 了解技术架构 | `docs/architecture.md`（给AI看的） |
 | 查看 API 文档 | `docs/api-spec.md`（给AI看的） |
 | 查看历史决策 | `docs/decisions/INDEX.md` |
+| 查看 Phase 2 配置痛点方案 | `docs/specs/phase2-l3-unfreeze.md` |
 
 ## 项目结构
 

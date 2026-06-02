@@ -2,7 +2,7 @@
 
 | 字段 | 值 |
 |---|---|
-| 状态 | Draft — 待用户确认 |
+| 状态 | Implemented — 方案 D 已落地（决策 #66） |
 | 日期 | 2026-06-01 |
 | 关联规格 | docs/specs/phase2-l3-unfreeze.md |
 | 关联分析目标 | #B, #H, #E（部分） |
@@ -79,6 +79,19 @@
 3. 可迭代：后续发现新的高频值时，可增量添加到 canonical 映射
 4. 长尾保持可搜索（FTS5），不会丢失信息
 
+## 实施结果（2026-06-01）
+
+| 指标 | 结果 |
+|---|---|
+| canonical key 数 | 50 |
+| mapping aliases | 225 |
+| `feature_aliases` 表规模 | 284 rows / 66 distinct feature_key（保留原硬件别名 + Phase 2 别名） |
+| mapped needs | 8,550 |
+| 覆盖率 | 8,550 / 23,227 = 36.8% |
+| `feature_discussion_summary` | 335 rows |
+| API | `/api/v2/painpoints` 返回 `granularity="cluster+feature"` |
+| 备份 | `archive/index.db.before_phase2_feature_map_20260601_183635` |
+
 ## 执行计划
 
 见 `docs/specs/phase2-l3-unfreeze.md`（三阶段规格文档）。
@@ -90,9 +103,11 @@
 - **负面**：覆盖率 32% 意味着大量低频 feature 仍无结构化数据，报告中的"建议配置"段需标注"基于头部高频痛点"
 - **风险**：canonical key 设计如有偏差，后续需要重映射（缓解：手工 curate 量小，改动成本低）
 
-## 审批
+## 审批与验收
 
-- [ ] 用户确认方案 D（或选择其他方案）
-- [ ] 用户审批 Part 1（业务意图 + 边界 + 优先级）
-- [ ] 用户审批 Part 3（验收标准）
-- [ ] AI 开始实施
+- [x] 用户确认方案 D（canonical + raw）
+- [x] 用户审批按 `docs/specs/phase2-l3-unfreeze.md` 推进
+- [x] AI 实施完成
+- [x] `web/test_contract.py`：59 passed
+- [x] `scripts/validate_tags.py`：passed
+- [x] `scripts/build_feature_map.py --dry-run`：passed
