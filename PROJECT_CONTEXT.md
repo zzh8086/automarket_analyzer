@@ -53,6 +53,13 @@ ProductReview）上的真实用户讨论，通过 AI 分析提取用户对车辆
     审批通过前不写代码 → 实施 → AI 自检 → 用户验证 → 更新 project-overview.md
     规格模板参考：docs/specs/SPEC_TEMPLATE.md（待创建）
 
+### Claude Code / Codex 交替开发约定
+11. `PROJECT_CONTEXT.md` 是两套 AI 的共享事实入口；Codex 另读 `AGENTS.md`，Claude Code 另读 `CLAUDE.md`。
+12. 共享进度只写入 `PROJECT_CONTEXT.md`、`docs/project-overview.md`、`docs/project-history.md` 或对应 `docs/specs/`；不要把阶段事实只留在单一工具的对话里。
+13. 开始任务前先看 `git status --short`；如发现未提交改动，默认视为另一工具或用户的工作，不得回退或覆盖。
+14. 结束阶段性工作前必须更新相关规格/总览/历史文档，并在用户确认后创建 git checkpoint。
+15. 重大口径变更遵循同一套文档先行流程；Claude 与 Codex 不各自维护冲突版本。
+
 ## 5. 数据文件速查
 | 路径 | 说明 | 状态 |
 |------|------|------|
