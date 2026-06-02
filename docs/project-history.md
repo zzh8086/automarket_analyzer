@@ -7,6 +7,43 @@
 
 ---
 
+## 2026-06-02：C-8A 数据可信度修复初版 dry-run
+
+C-8 规格文档已优化为 V2，并按用户确认执行到 3 个样本真实 dry-run 后停止，未进入 C-8B 历史重打。
+
+实施内容：
+
+- 修改 `scripts/tag_posts.py`：`competition` 规则层增加 `multi_model` 必要门控，强化 AI prompt 中 `competition / intent / sentiment_targets` 的判定边界。
+- 修改 `config/tag_rules.json`：删除 `competition` 中高误伤的通用词，如 `between`、`options`、`considering`、`alternative`、`better buy` 等。
+- 增加真实 dry-run 摘要模式：`--dry-run --force file1 file2 ...` 会调用 AI 并打印样本统计，但不写 `TaggedData`，不重建 `data/index.db`，不写 checkpoint。
+- 按规则先备份 `data/index.db` 到 `archive/index.db.c8_before_20260602_173724`。
+
+3 样本结果：
+
+| 样本 | posts | AI-needed | targets 覆盖 | intent 主要结果 |
+|---|---:|---:|---:|---|
+| ProductReview RAV4 | 99 | 3 | 80.0% | `info_sharing` 96 |
+| Reddit BMW X3 | 203 | 75 | 49.6% | `info_sharing` 150 |
+| Volvo EX60 thread | 149 | 55 | 55.4% | `info_sharing` 112 |
+
+结论：
+
+- C-8A 初版没有通过样本验证，不应进入 C-8B 历史重打。
+- 根因不是单纯 prompt 不够细，而是大量 rule-sufficient 帖子绕过 AI，导致 `intent` 默认 `info_sharing`，且 `sentiment_targets` 没有生成机会。
+- 下一步应先设计 C-8A 第二轮 AI enrichment pass：高信号/高风险 rule-sufficient 帖子也进入 AI，补 `intent / sentiment_targets / mentions`；通过 3 样本验证后再考虑历史重打。
+
+验证与安全：
+
+- `python -m py_compile scripts/tag_posts.py` 通过。
+- DeepSeek API Key 仅通过环境变量传入，未写入文件。
+- `TaggedData/*.json` 未更新，`data/index.db` 时间戳未变化。
+
+关联规格：
+
+- `docs/specs/c8-data-credibility.md`
+
+---
+
 ## 2026-06-02：Token 效率优化（会话级）
 
 用户发现"了解项目状态"类问题消耗了 ~60K tokens，经分析发现两个浪费源：AI 过度递归读取文档 + 3 个 Reference Skill 中 2 个冗余。

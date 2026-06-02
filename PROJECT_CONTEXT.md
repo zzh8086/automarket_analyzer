@@ -25,6 +25,12 @@ ProductReview）上的真实用户讨论，通过 AI 分析提取用户对车辆
 - ✅ C-7 全部完成：Web 仪表盘 10 接口接入真实数据
 - ✅ Phase 2 L3 重定向解冻完成：50 canonical keys / 36.8% 覆盖 / 335 行 summary
 - ✅ Phase 2 后 Web 回归已修复：图表/导航脚本恢复；Battlecard 车型选择已限定为 Configdata 中有配置参数的 8 车型
+- ⏸️ C-8A 初版样本 dry-run 已完成但未通过，暂停 C-8B 历史重打：
+  - 已备份 `data/index.db` 到 `archive/index.db.c8_before_20260602_173724`
+  - 已收紧 competition 规则 + prompt，并新增真实 dry-run 摘要模式
+  - 3 样本 DeepSeek dry-run 未写 `TaggedData` / `data/index.db`
+  - 结论：prompt-only 不足；大量 rule-sufficient 帖子绕过 AI，intent 仍坍缩到 info_sharing，sentiment_targets 仍不足
+  - 下一步：C-8A 第二轮应设计 AI enrichment pass（让高信号/高风险 rule-sufficient 帖子也进入 AI 补 intent/targets/mentions），通过样本验证后再进入 C-8B
 - ⏳ C-8 数据可信度修复（5 子任务）：
   1. competition 标签 82.3% 假阳性修复
   2. intent 80.8% info_sharing 坍缩修复
@@ -91,7 +97,7 @@ $PY scripts/voc_benchmark.py --eval           # VOC 评估
 | 1 | affected_feature 7,802 distinct 值，长尾极重 | 长尾无法全量结构化 | Phase 2 已建 canonical+raw；头部 36.8% 可量化 |
 | 2 | vehicle_prices 空 | 价格-功能置换冻结 | Phase 3/C-9 录入 |
 | 3 | competition 82.3% 假阳性 | competition 标签不可信 | C-8 规则层加 ≥2 车型门控 |
-| 4 | intent 80.8% info_sharing 坍缩 | 用户旅程分析不可用 | C-8 prompt 优化 |
+| 4 | intent 80.8% info_sharing 坍缩 | 用户旅程分析不可用 | C-8A 初版 prompt-only dry-run 未通过；下一步需 AI enrichment pass |
 | 5 | persona 91% 为空 | 用户画像分析不可用 | C-8 抽样验证 |
 
 ## 8. 最近决策（5 条）

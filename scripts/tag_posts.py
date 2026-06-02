@@ -295,6 +295,9 @@ def apply_rules(content, rules_config, vehicles_found, sentiment_patterns=None):
         is_multi_model = rule_def.get("multi_model", False)
         matched = False
 
+        if is_multi_model and len(vehicles_found) < 2:
+            continue
+
         for kw in kw_list:
             if kw.lower() in content_lower:
                 matched = True
@@ -315,7 +318,7 @@ def apply_rules(content, rules_config, vehicles_found, sentiment_patterns=None):
                         "deciding", "decide between", "torn between", "considering",
                         "options", "which one", "should i get", "which is better", " or "]
             has_trigger = any(t in content_lower for t in triggers)
-            if has_trigger and len(vehicles_found) >= 2:
+            if has_trigger:
                 matched = True
 
         if matched:
@@ -356,7 +359,7 @@ Tag the post with structured labels. This covers ALL powertrain types (EV, ICE, 
 - fuel_efficiency: energy/fuel running costs. ICE: fuel consumption L/100km, fuel type (91/95/98 RON, diesel), range per tank. EV: energy consumption Wh/km or kWh/100km, home vs public charging cost. Hybrid/PHEV: combined fuel economy.
 - after_sales: service experience, maintenance cost/interval, parts availability/wait, warranty terms, dealer network coverage, mobile service, customer service quality.
 - brand_perception: brand trust/reputation, Chinese brand acceptance, Elon Musk factor, badge prestige, brand loyalty, perceived quality.
-- competition: model comparison, cross-shopping between specific models, "vs" discussions.
+- competition: model comparison, cross-shopping between specific models, "vs" discussions. MUST mention at least 2 specific vehicle models from the vehicle list. Single-model complaints, ownership experience, or feature discussion are NOT competition.
 - buying_process: ordering experience, delivery wait time, test drive availability/experience, financing/loan/interest rate, trade-in, dealer negotiation (ICE) vs online ordering (Tesla/EV). NOTE: test drive is a critical funnel step — tag and track it specifically.
 - purchase_motivation: why buy/not buy, satisfaction/regret, recommendation to others, key decision factors.
 - reliability_safety: long-term durability/reliability, ANCAP safety rating, active safety feature confidence, recall history. EV: battery degradation anxiety. ICE: engine/transmission longevity.
@@ -374,14 +377,35 @@ Tag the post with structured labels. This covers ALL powertrain types (EV, ICE, 
 ## SENTIMENT (per topic): positive / negative / neutral / mixed
 IMPORTANT: price complaints are NEGATIVE not neutral. "Overpriced", "not worth the money", "rip-off" = negative. Insurance shock = negative. Long service wait = negative.
 
-## SENTIMENT TARGETS (per topic, optional):
-When the user mentions a SPECIFIC vehicle feature/config, list the targets:
-- feature: common name like "HUD", "suspension", "glass roof", "heated seats", "360 camera", "towing", "battery", "charging speed", "steering", "gearbox", "fuel economy", "ANCAP", "warranty", "insurance premium"
+## SENTIMENT TARGETS (per topic):
+Extract targets when the author mentions a concrete object behind the sentiment.
+A target can be a vehicle feature, service process, price/cost item, purchase step, safety item, software function, or ownership factor.
+Required when topic sentiment is positive or negative AND the text names or clearly implies a concrete object being praised/criticised.
+Do NOT invent a target when the post only expresses a general opinion without a concrete object.
+- feature: common name like "HUD", "suspension", "glass roof", "heated seats", "360 camera", "towing", "battery", "charging speed", "steering", "gearbox", "fuel economy", "ANCAP", "warranty", "insurance premium", "service cost", "dealer experience", "delivery time", "finance rate", "trade-in value", "ordering process", "resale value", "running costs", "TCO", "FBT savings"
 - sentiment: positive / negative / neutral
 - detail: short quote or paraphrase (max 80 chars)
 
-## INTENT (choose ONE):
-awareness / consideration / evaluation / purchase / early_ownership / long_term_ownership / repurchase / complaint / praise / advice / info_sharing / speculation
+## INTENT (choose ONE — classify what the post author is primarily doing):
+First ask: "What is the author's main purpose in this post?"
+- awareness: first learning about a model/feature, basic discovery questions
+- consideration: actively deciding what to buy, weighing options for own decision
+- evaluation: analyzing specs, trade-offs, pros/cons, or feature performance
+- purchase: own order, price negotiation, finance, delivery, test drive, trade-in
+- early_ownership: first weeks/months of ownership, initial impressions/discoveries
+- long_term_ownership: months/years of ownership, durability or long-run experience
+- repurchase: buying the same model/brand again, loyalty replacement decision
+- complaint: dissatisfaction, frustration, defect, regret, poor service
+- praise: satisfaction, delight, recommendation based on positive experience
+- advice: recommending actions or choices to another user
+- speculation: predicting, guessing, rumour, wondering about future events
+- info_sharing: neutral factual information only, with no clear decision, advice, emotion, or ownership signal
+
+Tie-breakers:
+- If there is clear emotion, prefer complaint/praise over info_sharing.
+- If the author tells someone what to do, prefer advice.
+- If the author is deciding for their own purchase, prefer consideration/purchase.
+- Use info_sharing only for genuinely neutral facts.
 
 ## VEHICLE MENTIONS:
 {vehicle_list}
@@ -858,7 +882,7 @@ def process_file(filepath, rules_config, noise_config, registry_map, vehicles_da
     if ai_queue and not globals().get('_SKIP_AI', False):
         print(f"  Calling DeepSeek ({len(ai_queue)} posts, batch={AI_BATCH_SIZE})...")
         batch_input = [(idx, ctx, rules) for idx, _, ctx, rules, _ in ai_queue]
-        checkpoint_file = os.path.join(CHECKPOINT_DIR, f"{filename}.checkpoint.json")
+        checkpoint_file = None if globals().get('_DRY_RUN_NO_WRITE') else os.path.join(CHECKPOINT_DIR, f"{filename}.checkpoint.json")
         t0 = time.time()
         ai_results = call_deepseek_batch(batch_input, vehicle_list_str, ai_client, checkpoint_file)
         elapsed = time.time() - t0
@@ -1151,6 +1175,68 @@ def build_index_db(tagged_files):
     return total
 
 
+def summarize_dry_run_file(filename, tagged_posts, registry_map):
+    topic_counts = defaultdict(int)
+    topic_source_counts = defaultdict(lambda: defaultdict(int))
+    intent_counts = defaultdict(int)
+    target_topics = 0
+    topics_with_targets = 0
+    competition_posts = 0
+    competition_two_vehicle_posts = 0
+
+    for post in tagged_posts:
+        tags = post.get("tags", post.get("_tags", {}))
+        topics = tags.get("topics", [])
+        mentions = tags.get("mentions", [])
+        mentioned_models = {m.get("model") for m in mentions if m.get("model")}
+        if not mentioned_models:
+            mentioned_models = set(detect_vehicles_in_text(post.get("content", ""), registry_map))
+        vehicle_count = len(mentioned_models)
+        intent_counts[tags.get("intent", "") or "_empty"] += 1
+
+        has_competition = False
+        for topic in topics:
+            tag = topic.get("tag", "")
+            source = topic.get("source", "")
+            topic_counts[tag] += 1
+            topic_source_counts[tag][source] += 1
+            if source in {"ai", "hybrid"}:
+                target_topics += 1
+                if topic.get("sentiment_targets"):
+                    topics_with_targets += 1
+            if tag == "competition":
+                has_competition = True
+
+        if has_competition:
+            competition_posts += 1
+            if vehicle_count >= 2:
+                competition_two_vehicle_posts += 1
+
+    print(f"\n[Dry Run Summary] {filename}")
+    print(f"  posts: {len(tagged_posts)}")
+    print(f"  competition posts: {competition_posts} | >=2 vehicles: {competition_two_vehicle_posts}")
+    if competition_posts:
+        pct = competition_two_vehicle_posts / competition_posts * 100
+        print(f"  competition >=2 vehicle ratio: {pct:.1f}%")
+    if target_topics:
+        pct = topics_with_targets / target_topics * 100
+        print(f"  sentiment_targets coverage (ai/hybrid topics): {topics_with_targets}/{target_topics} ({pct:.1f}%)")
+    else:
+        print("  sentiment_targets coverage (ai/hybrid topics): n/a")
+
+    print("  top intents:")
+    for intent, count in sorted(intent_counts.items(), key=lambda item: item[1], reverse=True)[:8]:
+        print(f"    {intent}: {count}")
+
+    print("  top topics:")
+    for tag, count in sorted(topic_counts.items(), key=lambda item: item[1], reverse=True)[:8]:
+        sources = ", ".join(
+            f"{source or '_empty'}={source_count}"
+            for source, source_count in sorted(topic_source_counts[tag].items(), key=lambda item: item[1], reverse=True)
+        )
+        print(f"    {tag}: {count} ({sources})")
+
+
 # ============================================================
 # 入口
 # ============================================================
@@ -1164,7 +1250,10 @@ def main():
     parser.add_argument("--skip-ai", action="store_true")
     args = parser.parse_args()
 
-    if not args.skip_ai and not args.dry_run and not args.update_index:
+    real_dry_run = args.dry_run and bool(args.force)
+    globals()['_DRY_RUN_NO_WRITE'] = real_dry_run
+
+    if not args.skip_ai and (not args.dry_run or real_dry_run) and not args.update_index:
         if not DEEPSEEK_API_KEY:
             print("WARNING: DEEPSEEK_API_KEY not set. AI layer will be skipped.")
             print("  Set: export DEEPSEEK_API_KEY=sk-...")
@@ -1213,7 +1302,7 @@ def main():
 
     print(f"\nFiles: {len(to_process)} to process / {len(all_json)} total")
 
-    if args.dry_run:
+    if args.dry_run and not real_dry_run:
         print("\n[Dry Run]")
         for f in to_process:
             fpath = os.path.join(ORIGINAL_DIR, f)
@@ -1273,6 +1362,11 @@ def main():
                 continue
             tagged, source, orig_data = result
 
+            if real_dry_run:
+                summarize_dry_run_file(filename, tagged, registry_map)
+                processed.append(filepath)
+                continue
+
             out_data = {k: v for k, v in orig_data.items() if k != "posts"}
             out_data["posts"] = tagged
             out_data["_tagged_at"] = datetime.now().isoformat()
@@ -1292,7 +1386,9 @@ def main():
     print(f"\n{'='*60}")
     print(f"SUMMARY: {len(processed)} files in {elapsed:.1f}s")
 
-    if processed:
+    if real_dry_run:
+        print("Dry run complete. No TaggedData files or index.db were modified.")
+    elif processed:
         all_tagged = [os.path.join(TAGGED_DIR, f) for f in sorted(os.listdir(TAGGED_DIR)) if f.endswith('.json')]
         build_index_db(all_tagged)
         print("Done. Ready for analysis.")

@@ -60,11 +60,13 @@
 - **C-7 已全部完成**：Web 仪表盘 10 个接口全部接入真实数据库，前端所有图表和筛选器使用真实数据。浏览器交互验证已通过，三种工作模式可用。
 - **Phase 2 L3 重定向解冻已完成**：体验/成本/服务类 feature 痛点可量化排序。`affected_feature` → `canonical_feature` 覆盖率 36.8%，`feature_discussion_summary` 335 行，`/api/v2/painpoints` 返回 `cluster+feature` 数据。
 - **Phase 2 后 Web 回归已修复**：前端脚本语法错误导致的图表不显示、导航失效问题已修复；Battlecard 车型选择已限定为 Configdata 中有配置参数的 8 个车型，避免把仅在帖子中提及但无配置数据的车型放入配置对战。
+- **C-8A 初版样本 dry-run 未通过**：已收紧 `competition` 规则和 prompt，并用 DeepSeek 对 3 个样本做真实 dry-run（未写 `TaggedData` / `data/index.db`）。结果显示 prompt-only 不足：大量 rule-sufficient 帖子绕过 AI，`intent` 仍坍缩到 `info_sharing`，`sentiment_targets` 仍低于验收线。C-8B 历史重打暂停。
 - **数据底座就绪**：约 9.5 万条内容、24,667 条用户需求、33 个业务主题（聚类）、19 个标准化话题标签。数据质量问题已在 5 月底完成修复。
 
 **下一步**：
 
-- **C-8「数据可信度修复」**：修复 competition 标签误触发、intent 坍缩、persona 抽样验证，以及 `overview` 性能优化。
+- **C-8A 第二轮「AI enrichment pass」设计**：让高信号/高风险 rule-sufficient 帖子也进入 AI 补 `intent / sentiment_targets / mentions`，先通过 3 样本验证，再决定是否进入 C-8B 历史重打。
+- **C-8「数据可信度修复」其余任务**：persona 抽样验证，以及 `overview` 性能优化。
 - **Phase 3「价格与硬件对标」**：录入各车型版本价格历史，补充 ICE/Hybrid/PHEV 配置，重新激活 #E 价格-功能置换和硬件配置缺口对标。
 
 **长期待办**：
