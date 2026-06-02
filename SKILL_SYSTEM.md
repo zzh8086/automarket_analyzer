@@ -1,6 +1,6 @@
 # Skill 体系文档
 
-> 最后更新：2026-06-01 | 版本：1.1 | last_audited: 2026-06-01 | 基于 2026-05-24 ~ 06-01 对话
+> 最后更新：2026-06-02 | 版本：1.2 | last_audited: 2026-06-02 | 基于 2026-05-24 ~ 06-02 对话
 
 ## 一、设计哲学
 
@@ -63,21 +63,22 @@ Tier 4: Commands         →  快捷操作（低延迟、无状态）
 | `api-contract-validator` | prototype-v5 的 mock 数据和真实 API 有多大差距？ | "mock 和真实 API 差多少" |
 | `chart-business-mapper` | 每个图表是否回答了一个具体的业务问题？ | "哪些图表是纯展示" |
 
-### 2.2 建设型 Reference Skill（Class B × 4）
+### 2.2 建设型 Reference Skill（Class B × 1）
 
 | Skill | 自动触发条件 | 内容 |
 |-------|-------------|------|
-| `python-conventions` | 编辑 `.py` 文件时 | Python 3.12 路径、代码规则 C1-C6、AI 调用规范 A1-A5 |
 | `sqlite-query-patterns` | 写 SQL、查询 index.db 时 | 表结构速查、JSON 列查询、FTS5 全文搜索、常用 JOIN |
-| `analyzing-text-with-nlp` | 文本分析请求时 | 情感分析、关键词提取、NER、话题建模 |
 
-> **注意**：原计划中的 `tag-system-reference` Reference Skill 已取消，改为 `docs/tag-system.md`（Document）。标签体系知识不需要每次会话都加载到上下文。
+> **2026-06-02 清理**：
+> - `python-conventions` → 降级为 `docs/python-conventions.md`（Document）。68 行中大部分与 PROJECT_CONTEXT.md §6 / CLAUDE.md 重复，按需查阅即可。
+> - `analyzing-text-with-nlp` → 删除。触发词过宽（analyze/review/examine）、内容完全通用、项目不使用其引用的 nlp-text-analyzer 插件。
+> - `tag-system-reference` → 已取消（2026-06-01），改为 `docs/tag-system.md`（Document）。
 
 ### 2.3 建设型 Agent（Class B × 2）
 
 | Agent | 触发场景 | 模型/配置 |
 |-------|---------|----------|
-| `test-generator` | "生成测试"、"写 pytest" | sonnet, maxTurns=12, skills: python-conventions |
+| `test-generator` | "生成测试"、"写 pytest" | sonnet, maxTurns=12 |
 | `frontend-auditor` | "审计前端"、"检查无障碍" | sonnet, maxTurns=8 |
 
 ### 2.4 分析型 Skill（已有，从 competitive-intelligence 提升）
@@ -129,8 +130,10 @@ Tier 4: Commands         →  快捷操作（低延迟、无状态）
 
 ### 3.2 清理记录
 
-| 日期 | 删除 | 理由 |
-|------|------|------|
+| 日期 | 删除/降级 | 理由 |
+|------|----------|------|
+| 2026-06-02 | `analyzing-text-with-nlp` → 删除 | 触发词过宽（analyze/review/examine）、内容完全通用、项目不使用其引用的 nlp-text-analyzer 插件 |
+| 2026-06-02 | `python-conventions` → 降级为 `docs/python-conventions.md` | 68 行中大部分与 PROJECT_CONTEXT.md/CLAUDE.md 重复，改为按需 Document |
 | 2026-05-25 | archimate, architecture, bpmn, canvas, cloud, iot, network, security, uml | markdown-viewer 全家桶中与汽车市场分析无关的软件架构图 skill |
 | 2026-05-25 | posit-skills | R 语言工具（项目用 Python） |
 | 2026-05-25 | 手写版 nlp-text-analyzer, vega, infographic | 被官方版本覆盖 |

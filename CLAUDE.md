@@ -28,4 +28,6 @@
 - 任何新 Skill 安装必须经过用户确认
 - Reference Skill 门槛极高，原则上不新增
 - 不安装"全家桶"类 Skill 集合
+- 当前唯一 Reference Skill：`sqlite-query-patterns`（89 行，查询模式独有）
+- Python 编码规范已降级为按需 Document → `docs/python-conventions.md`
 - Skill 体系详见 SKILL_SYSTEM.md

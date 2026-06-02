@@ -4,7 +4,7 @@
 
 ---
 
-## Decision Table (All 66)
+## Decision Table (All 68)
 
 | # | Date | Decision | Rationale | Status |
 |---|------|----------|-----------|--------|
@@ -75,6 +75,7 @@
 | 65 | 2026-06-01 | 文档体系重构完成：CLAUDE.md 200行 + 10份子文档 + 根目录清洁（30+→9文件） | 信息只存一处，文档分读者，渐进式披露 | Active |
 | 66 | 2026-06-01 | Phase 2 canonical + raw implemented: 50 canonical feature keys, 36.8% affected_feature coverage, 335 feature_discussion_summary rows, painpoints API returns cluster+feature | Unfreezes L3 redirected output for experience/cost/service pain priority while preserving long-tail raw search | Active |
 | 67 | 2026-06-02 | Codex CLI 双持文件体系：非对称设计，PROJECT_CONTEXT.md（104行共享核心）+ CLAUDE.md（31行薄壳）+ AGENTS.md（37行含安全网冗余） | 共享核心自包含防递归读取；Claude 已验证会 follow 引用故薄；Codex 新人故嵌入 9 条硬规则作安全网；三文件合计 172 行控制 Token 消耗 | Active |
+| 68 | 2026-06-02 | Reference Skill 瘦身：python-conventions→docs/python-conventions.md（Document），analyzing-text-with-nlp→删除，sqlite-query-patterns 保留为唯一 Reference Skill | python-conventions 68行大部分与 PROJECT_CONTEXT.md/CLAUDE.md 重复；analyzing-text-with-nlp 触发词过宽且项目不使用其插件；另在 PROJECT_CONTEXT.md 加状态查询止步规则避免递归读文档 | Active |
 
 ---
 

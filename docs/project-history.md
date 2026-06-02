@@ -7,6 +7,22 @@
 
 ---
 
+## 2026-06-02：Token 效率优化（会话级）
+
+用户发现"了解项目状态"类问题消耗了 ~60K tokens，经分析发现两个浪费源：AI 过度递归读取文档 + 3 个 Reference Skill 中 2 个冗余。
+
+修复内容：
+- PROJECT_CONTEXT.md 加状态查询止步规则（双 AI 工具生效，Codex 侧 AGENTS.md 已有等效约束）
+- python-conventions Reference Skill → 降级为 `docs/python-conventions.md` Document（68 行中大部分与 PROJECT_CONTEXT.md/CLAUDE.md 重复）
+- analyzing-text-with-nlp → 删除（触发词过宽、内容通用、项目不使用其插件）
+- sqlite-query-patterns 保留为唯一 Reference Skill（查询模式独有且不可替代）
+
+效果：每会话节省 ~1.2K tokens（Skill 瘦身）+ 状态查询时避免 ~10K+ tokens（文档读取克制）。
+
+关联决策：#68
+
+---
+
 ## 2026-06-02：Phase 2 后 Web 回归修复
 
 Phase 2 L3 重定向完成后，Web 页面出现两个前端回归问题，已按文档先行流程完成规格、审批、实施和验证。
