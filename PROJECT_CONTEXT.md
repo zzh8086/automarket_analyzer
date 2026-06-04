@@ -21,22 +21,33 @@ ProductReview）上的真实用户讨论，通过 AI 分析提取用户对车辆
 - 技术方案由 AI 设计，用户只审"改动范围是否合理"
 - 讨论方案时 AI 应列出选项+利弊+推荐，等用户确认后再动手
 
-## 3. 当前阶段（截至 2026-06-02）
+## 3. 当前阶段（截至 2026-06-04）
 - ✅ C-7 全部完成：Web 仪表盘 10 接口接入真实数据
 - ✅ Phase 2 L3 重定向解冻完成：50 canonical keys / 36.8% 覆盖 / 335 行 summary
 - ✅ Phase 2 后 Web 回归已修复：图表/导航脚本恢复；Battlecard 车型选择已限定为 Configdata 中有配置参数的 8 车型
-- ⏸️ C-8A 初版样本 dry-run 已完成但未通过，暂停 C-8B 历史重打：
-  - 已备份 `data/index.db` 到 `archive/index.db.c8_before_20260602_173724`
-  - 已收紧 competition 规则 + prompt，并新增真实 dry-run 摘要模式
-  - 3 样本 DeepSeek dry-run 未写 `TaggedData` / `data/index.db`
-  - 结论：prompt-only 不足；大量 rule-sufficient 帖子绕过 AI，intent 仍坍缩到 info_sharing，sentiment_targets 仍不足
-  - 下一步：C-8A 第二轮应设计 AI enrichment pass（让高信号/高风险 rule-sufficient 帖子也进入 AI 补 intent/targets/mentions），通过样本验证后再进入 C-8B
+- ⚠️ C-8A V2 AI enrichment pass：C6.1 路由/去重小修 md-only dry-run 已完成，待用户业务验收；C-8B 历史重打方案已修订为 V4，待用户审批：
+  - **迭代历程**：C1（初版 enrichment）→ C2（topic-routing 后处理）→ C3（定向小修）→ C4（comparison pair）→ C5（residual quality）→ C5.1（回归修复+泛化）→ C6（长列表+路由+competition 清理）→ **C6.1**（售后路由+去重）
+  - **C6.1 最终指标**：seed=20260604 — PR 91.9%, Reddit 70.0%, Volvo 86.7%；seed=20260605 — PR 72.9%, Reddit 86.4%, Volvo 91.7%
+  - **C6.1 定点验收**：Floor 94→after_sales、Floor 25 engine_noise+去重、Floor 26 heated_seats→interior_build、Floor 32 boot alarm→tech_software 均通过
+  - 全部 C1-C6.1 dry-run 均未写 `TaggedData` / `data/index.db`；DB 时间戳保持 `2026-06-01 18:36:36`
+  - **C-8B V4 方案方向**（已写入规格，待用户审批 Part 1+3）：
+    - 四段架构：P0 前置修复（quality_flag 精确重建 + schema_v2.sql/内联 DDL 同步 + `--skip-index`/`--tagged-dir`/`--index-db`/`--run-id` + `--update-index` 影子刷新语义 + manifest/resume + FTS trigger 修正 + `ANALYZER_DB_PATH` 测试机制）→ P1 预检（C6.1 验收 + Whirlpool dry-run）→ P2 工作区重打（输出到 `TaggedData_c8b_work/`，不碰正式目录）→ P3 影子 DB 验证后切换
+    - 工作区隔离：新 TaggedData 输出到独立目录；新 DB 通过复制当前 DB 后在影子库按 source_id 原地刷新 content 表，保留 need_statements 外键
+    - quality_flag 复用 Phase 0 规则（deleted 926 + too_short 2,053 + normal 95,057 = 98,036 全量），非 AI 判断
+    - FTS5 只索引 normal 内容（95,057 行），并同步修正 `cu_ai/cu_ad/cu_au` trigger
+    - need_statements 外键偏移零容忍（id→source_id 映射必须完全一致）
+    - `agg_brand_topic_sentiment` 随 C-8B `content_mentions × content_topics` 一并重建
+    - Whirlpool 预检指定具体文件（`whirlpool_ModelY.json`、`whirlpool_Zeekr_7X.json`）
+    - 核心原则：任何一步失败，当前可用系统不受影响
+  - 规格文档：`docs/specs/c8b-historical-retag.md`（V4，待用户审批）
+  - 迭代规格：`docs/specs/c8a-v2-ai-enrichment-pass.md`、`c8a-v2-target-taxonomy-topic-boundary.md`、`c8a-v2-c5-residual-quality-hotfix.md`、`c8a-v2-c6-generalization-hotfix.md`、`c8a-v2-c61-routing-dedup-hotfix.md`
+  - 下一步：用户验收 C6.1 → 审批 C-8B V4 → 执行 P0-P3 → 用户验收后更新总览/历史并创建 git checkpoint
 - ⏳ C-8 数据可信度修复（5 子任务）：
-  1. competition 标签 82.3% 假阳性修复
-  2. intent 80.8% info_sharing 坍缩修复
-  3. persona 91% 为空 → 抽样验证
-  4. overview 3.6s 性能优化
-  5. sentiment_targets prompt 优化
+  1. competition 标签 82.3% 假阳性修复 → C-8B 完成后可标记
+  2. intent 80.8% info_sharing 坍缩修复 → C-8B 完成后可标记
+  3. persona 91% 为空 → 抽样验证（C-8B 不修）
+  4. overview 3.6s 性能优化（C-8B 不修）
+  5. sentiment_targets prompt 优化 → C-8B 完成后可标记
 - ⏳ Phase 3 / C-9：价格历史录入 + ICE/Hybrid/PHEV 配置补充
 - 长期：泰国市场数据接入
 
@@ -97,7 +108,7 @@ $PY scripts/voc_benchmark.py --eval           # VOC 评估
 | 1 | affected_feature 7,802 distinct 值，长尾极重 | 长尾无法全量结构化 | Phase 2 已建 canonical+raw；头部 36.8% 可量化 |
 | 2 | vehicle_prices 空 | 价格-功能置换冻结 | Phase 3/C-9 录入 |
 | 3 | competition 82.3% 假阳性 | competition 标签不可信 | C-8 规则层加 ≥2 车型门控 |
-| 4 | intent 80.8% info_sharing 坍缩 | 用户旅程分析不可用 | C-8A 初版 prompt-only dry-run 未通过；下一步需 AI enrichment pass |
+| 4 | intent 坍缩 + ProductReview targets 泛化不足 | 用户旅程/配置痛点分析不可用 | C-8A V2 enrichment + taxonomy 边界 + C2/C3/C4/C5/C5.1/C6/C6.1 已完成；C6.1 两个 seed `.md` 报告待用户业务验收 |
 | 5 | persona 91% 为空 | 用户画像分析不可用 | C-8 抽样验证 |
 
 ## 8. 最近决策（5 条）

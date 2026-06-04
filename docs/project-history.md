@@ -7,6 +7,316 @@
 
 ---
 
+## 2026-06-04：C-8A V2 C6.1 路由与去重小修
+
+用户基于 C6 两个 seed 的审计结果批准 C6.1，小范围修复 5 个残余问题：Floor 94 售后 `customer_service` 错挂 `ride_comfort`，Floor 25 长列表 target 重复和 engine noise 折叠，Floor 26 `heated front seats` 错挂 `practicality`，Floor 32 `boot opening alarm` 错挂 `practicality`。
+
+执行内容：
+- C6.1 修改前备份 `data/index.db` 到 `archive/index.db.c8a_v2_c61_before_20260604_170612`。
+- `scripts/tag_posts.py` 增加 C6.1 target 归一、二次路由和跨 topic 去重。
+- `customer_service` 类售后/经销商检查回复迁到 `after_sales`。
+- `heated_seats / heated front seats` 优先归 `interior_build`；`boot opening alarm` 归 `tech_software`；`digital rear vision mirror` 优先保留在 `tech_software`。
+- ProductReview 长列表中 `engine noisy / harsh acceleration` 补 `ride_comfort / engine_noise`，同时去除泛化 `driving_feel` 和 `acceleration` 重复。
+
+验证：
+- `python -m py_compile scripts/tag_posts.py` 通过。
+- `python -m json.tool config/tag_rules.json` 与 `config/vehicle_registry.json` 通过。
+- 函数级模拟覆盖 5 个审计点，全部通过。
+- 未生成 HTML，未写 `TaggedData` / `data/index.db`；`data/index.db` 时间戳保持 `2026-06-01 18:36:36`。
+
+有效 dry-run：
+| 报告 | 用途 | ProductReview | Reddit | Volvo |
+|---|---|---:|---:|---:|
+| `reports/c8a_v2_dryrun_20260604_171707.md` | seed=20260604 定点回归 | 34/37（91.9%），missing=0 | 7/10（70.0%），missing=0 | 13/15（86.7%），missing=0 |
+| `reports/c8a_v2_dryrun_20260604_171915.md` | seed=20260605 泛化复核 | 35/48（72.9%），missing=4 | 19/22（86.4%），missing=0 | 11/12（91.7%），missing=0 |
+
+定点结果：
+- Floor 94：`customer_service` 已归 `after_sales`，`ride_comfort` 只保留 suspension/road noise。
+- Floor 25：仍保留丰富长列表 target；`engine_noise` 已补；数字后视镜和加热座椅不再跨 topic 双计；泛化驾驶/加速 target 已去重。
+- Floor 26：`heated front seats` 已归 `interior_build`，不再归 `practicality`。
+- Floor 32：`boot opening alarm` 已归 `tech_software`，不再归 `practicality`。
+
+残余说明：
+- seed=20260605 ProductReview 仍有 4 个 `missing_target`，主要是宽泛 `brand_perception / reliability_safety / interior_build` 证据口径，不属于 C6.1 已批准的 5 个定点问题。本轮不继续扩大修复范围，以避免 C-8B 前过度追小样本。
+- C-8B 历史重打仍未批准；下一步是用户验收两份 C6.1 `.md` 报告后，再单独审批 C-8B 范围、成本和回滚方案。
+
+---
+
+## 2026-06-04：C-8A V2 C6 泛化小修
+
+用户要求基于新样本审计执行 C6 小修，目标是在 C-8B 前修复 C5.1 泛化抽查暴露的问题：ProductReview 长列表车主评价漏抽、topic 路由边界错误、`competition_validation=unclear/remove` 后仍残留 competition topic，以及 `worth/order` false missing。
+
+执行内容：
+
+- C6 修改前备份 `data/index.db` 到 `archive/index.db.c8a_v2_c6_before_20260604_155931`。
+- 新增规格文档 `docs/specs/c8a-v2-c6-generalization-hotfix.md`，用户审批 Part 1 + Part 3 后实施。
+- `scripts/tag_posts.py` 增加长列表 prompt 要求和 ProductReview 高置信配置项补抽：导航、无线充电、NVH、座椅、驾驶、油耗、内饰反光、控制布局等。
+- 增加 topic 路由迁移：Apple CarPlay 升级讲解归 `after_sales`，800V/400V 充电技术归 `range_charging`，未来车型期待和发布会舞台效果归 `brand_perception`。
+- 增加 competition 清理：当前正文没有 >=2 车型证据，或只是纯充电技术讨论时，不保留 `competition` topic。
+- 收紧 `worth/order` missing 口径，补 `only 3k drop price` 到 `price_value / resale_value`。
+- 增加车型 alias 子串保护，避免 `iX3 M Sport` 误命中 `BMW_X3 / X3 M`。
+
+验证：
+
+- `python -m py_compile scripts/tag_posts.py` 通过。
+- `python -m json.tool config/tag_rules.json` 和 `config/vehicle_registry.json` 通过。
+- 未生成 HTML；未写 `TaggedData` / `data/index.db`，`data/index.db` 时间戳保持 `2026-06-01 18:36:36`。
+
+有效 dry-run：
+
+| 报告 | 用途 | ProductReview | Reddit | Volvo |
+|---|---|---:|---:|---:|
+| `reports/c8a_v2_dryrun_20260604_164211.md` | C6 定点回归，seed=20260604 | 37/41（90.2%），missing=0 | 7/10（70.0%），missing=0 | 14/16（87.5%），missing=0 |
+| `reports/c8a_v2_dryrun_20260604_164358.md` | 泛化抽查，seed=20260605 | 34/50（68.0%），missing=5 | 19/21（90.5%），missing=0 | 12/13（92.3%），missing=0 |
+
+定点结果：
+
+- ProductReview Floor 25 长列表不再接近零 target，已覆盖导航、无线充电、NVH、座椅、驾驶、油耗等主要对象。
+- ProductReview Floor 72 的 Apple CarPlay upgrade 经销商讲解归 `after_sales`，未进入 `delivery_tracking`。
+- Reddit Floor 31 无效 `competition` 已清理；Reddit Floor 33 纯充电技术讨论归 `range_charging`，不再保留 `competition` 或 `buying_process`。
+- Volvo Floor 10 期待新车型归 `brand_perception`；Volvo Floor 102 发布会舞台效果不再作为 `interior_build` 车辆设计 target。
+- ProductReview Floor 52 的 `only 3k drop price` 已归 `price_value / resale_value`。
+
+残余说明：
+
+- seed=20260605 仍有 ProductReview residual missing，主要是 brand/interior/reliability 的宽泛对象；不建议继续扩大 C6 范围。
+- seed=20260605 Reddit/Volvo missing 均为 0，保留的 competition 均有 >=2 车型证据。
+
+当前结论：C6 已完成实施和 md-only dry-run。C-8B 仍未批准；下一步是用户看两个 `.md` 报告，确认 residual 是否业务可接受，再决定是否进入 C-8B 历史重打方案审批。
+
+---
+
+## 2026-06-04：C-8A V2 C5/C5.1 residual quality 与回归小修
+
+用户在 C4 后继续 review 样本质量，指出 reversing camera 漏抽、Mercedes_GLE 幻觉、Volvo EX40/ES90 车型识别、delivery_tracking 规则泄漏、ABRP 工具推荐误入 purchase_motivation、driving_dynamics 泛化重复等 residual 问题，并批准 C5 小修。随后 C5 `.md` dry-run 又暴露两个回归：ProductReview Floor 53 的 `Subaru XV` 被错配为 `Subaru_Forester`，ProductReview Floor 43 丢失 `sales staff explanation` 和 `feel safer` targets。用户确认执行 C5.1，并强调修回归时必须避免过度拟合。
+
+执行内容：
+
+- C5 修改前备份 `data/index.db` 到 `archive/index.db.c8a_v2_c5_before_20260604_133209`；C5.1 修改前备份到 `archive/index.db.c8a_v2_c51_before_20260604_140833`。
+- `config/tag_rules.json` 收紧 `delivery_tracking / purchase_motivation / reliability_safety` 等宽泛关键词，避免短词和工具推荐污染 topic。
+- `config/vehicle_registry.json` 补充 Volvo `EX40 / EX90 / ES90`，C5.1 再补 `Subaru_XV`，且只使用明确 alias `Subaru XV / Subaru XV Crosstrek`，不使用裸 `XV`。
+- `scripts/tag_posts.py` 增加当前文本 mention 校验、产品规划 fallback、reversing camera target 补抽、driving_dynamics 同义去重、competition pair 当前文本证据校验。
+- C5.1 对 Floor 43 类文本增加通用 targets：销售人员解释车辆功能归 `buying_process`，车辆/配置让用户感觉更安全归 `reliability_safety`。
+- 后续 dry-run 按用户要求只生成 `.md`，不再生成 HTML。
+
+最终 C5.1 dry-run：
+
+- 报告：`reports/c8a_v2_dryrun_20260604_142219.md`
+- 未写 `TaggedData` / `data/index.db`，`data/index.db` 时间戳保持 `2026-06-01 18:36:36`。
+- 未生成新的 `c8a_v2_validation_samples_20260604_14*.html`。
+
+指标：
+
+| 样本 | Raw targets | Missing target | Empty reasonable | 结论 |
+|---|---:|---:|---:|---|
+| ProductReview RAV4 | 35/53（66.0%） | 2 | 16 | C5.1 两个回归已修，仍有 residual |
+| Reddit BMW X3 | 13/20（65.0%） | 1 | 6 | C4 `BYD Seal vs Jaecoo` 未回退 |
+| Volvo EX60 thread | 7/12（58.3%） | 0 | 5 | missing 为 0，但 raw coverage 低于 65% |
+
+定点结果：
+
+- Floor 53 不再出现 `Subaru_Forester`，competition target 为 `Toyota RAV4 vs Subaru XV`。
+- Floor 43 已恢复 `buying_process / sales staff explanation` 和 `reliability_safety / safety feel`。
+- C5 已修项未明显回退：`reversing_camera_quality` 保留；Volvo `EX40/ES90` mentions 保持；ABRP 工具推荐不再误入 purchase_motivation；本轮未见 delivery_tracking 泄漏。
+
+当前结论：C5.1 已完成同样本回归闭环，但 C-8B 历史重打仍未批准。下一步按用户要求更换样本继续跑 `.md` dry-run，验证 C5.1 是否泛化、是否存在新的 residual 或回归。
+
+---
+
+## 2026-06-04：C-8A V2 C4 comparison pair 单点通用小修
+
+用户 review `reports/c8a_v2_validation_samples_20260604_091855.html` 后指出 Reddit 样本 `reddit-search_AustralianEV_Search_BMW_x3_in_rAustralianEV_mpf1z6my_1.json` 的 Floor 45 仍有一个 competition target 问题：`model_comparison` 应是 “BYD Seal vs Jaecoo”，而不是 “BYD_Seal vs Tesla_Model_Y”；同时 `driving_dynamics` 下不应关联 “byd seal vs jaecoo” 这种车型 pair。
+
+执行内容：
+
+- 修改 `scripts/tag_posts.py` 前备份 `data/index.db` 到 `archive/index.db.c8a_v2_c4_before_20260604_113530`。
+- 增加当前正文优先的 comparison pair 抽取，避免 thread title、OP 或上下文车型污染 `competition/model_comparison`。
+- 对未入 `vehicle_registry` 但正文明确出现的 Jaecoo 增加 dry-run 后处理 fallback；未修改 `vehicle_registry.json` 或 schema。
+- 清理非 `competition` topic 下的车型 pair target，避免 `driving_dynamics` 承载 “A vs B”。
+
+最终 dry-run：
+
+- 汇总报告：`reports/c8a_v2_dryrun_20260604_114234.md`
+- 人工验收 HTML：`reports/c8a_v2_validation_samples_20260604_114234.html`
+- 未写 `TaggedData` / `data/index.db`，`data/index.db` 时间戳保持 `2026-06-01 18:36:36`。
+
+指标：
+
+| 样本 | Raw targets | Missing target | Empty reasonable | 结论 |
+|---|---:|---:|---:|---|
+| ProductReview RAV4 | 38/56（67.9%） | 1 | 17 | 达到 raw 65% 线，待用户看 residual |
+| Reddit BMW X3 | 12/18（66.7%） | 0 | 6 | 达到 raw 65% 线，Floor 45 已修 |
+| Volvo EX60 thread | 8/12（66.7%） | 0 | 4 | 达到 raw 65% 线 |
+
+针对用户 review 的结果：
+
+- Reddit Floor 45 的 `competition/model_comparison` 已修为 `BYD Seal vs Jaecoo`，不再出现 `Tesla_Model_Y`。
+- Reddit Floor 45 的 `driving_dynamics` 只保留 ride/handling 与 performance enjoyment，不再放 `byd seal vs jaecoo`。
+
+当前结论：C4 已解决本轮人工 review 指出的 Reddit Floor 45 问题。C-8B 历史重打仍未批准；下一步是用户查看 `reports/c8a_v2_validation_samples_20260604_114234.html`，确认 residual missing/empty 是否业务可接受。
+
+---
+
+## 2026-06-04：C-8A V2 C3 定向小修
+
+用户 review `reports/c8a_v2_validation_samples_20260603_230622.html` 后批准 C3 定向小修，目标是修复 4 个 residual 问题，不进入 C-8B 历史重打。
+
+用户指出的问题：
+
+- Floor 19：`purchase_motivation` 下多个 targets 只是车主推荐理由，不是作者购买时的动机，应合并为类似 Floor 43 的 `owner_recommendation`。
+- Floor 53：`buying_process` 下 targets 可能重复，严重度低，可轻量去重。
+- Floor 84：`toyota brand` 更适合放在 `purchase_motivation`，因为原文是丰田粉丝身份驱动 RAV4 选择。
+- Floor 40：短句 “I’m really enjoying my IM6 Performance” 应补 `driving_dynamics` target。
+
+执行内容：
+
+- 修改 `scripts/tag_posts.py` 前备份 `data/index.db` 到 `archive/index.db.c8a_v2_c3_before_20260604_085956`。
+- 收紧 full AI prompt 与 enrichment prompt：区分 owner recommendation 与 actual purchase motivation；品牌忠诚只有直接导致购买选择时才进入 `purchase_motivation`；驾驶愉悦归 `driving_dynamics`。
+- 增加短句正向驾驶体验的噪音豁免，避免 “really enjoying my IM6 Performance” 被当成 `off_topic`。
+- 增加通用后处理：推荐式购买动机收敛为 `owner_recommendation`、品牌驱动购买迁移到 `purchase_motivation`、同 topic target 轻量去重。
+- 修正 dry-run 报告证据匹配，避免 `Toyota` 子串误触发 `OTA` / `tech_software` missing target。
+
+最终 dry-run：
+
+- 汇总报告：`reports/c8a_v2_dryrun_20260604_091855.md`
+- 人工验收 HTML：`reports/c8a_v2_validation_samples_20260604_091855.html`
+- 未写 `TaggedData` / `data/index.db`，`data/index.db` 时间戳保持 `2026-06-01 18:36:36`。
+
+指标：
+
+| 样本 | Raw targets | Missing target | Empty reasonable | 结论 |
+|---|---:|---:|---:|---|
+| ProductReview RAV4 | 35/58（60.3%） | 2 | 21 | residual 需用户确认 |
+| Reddit BMW X3 | 12/20（60.0%） | 1 | 7 | C3 review 点已修，需看 residual |
+| Volvo EX60 thread | 7/10（70.0%） | 0 | 3 | 基本通过 |
+
+针对用户 review 的结果：
+
+| Floor | C3 状态 |
+|---|---|
+| 19 | `purchase_motivation` 已收敛为 `owner_recommendation`；技术、内饰、驾驶、安全等推荐理由保留在各自 topic |
+| 40 | 短句已从 noise 路径救回，补出 `driving_dynamics` / `performance_enjoyment` |
+| 53 | `buying_process` 去掉重复 test-drive target；seat memory 轻量去重 |
+| 84 | Toyota fan / easy choice 已归入 `purchase_motivation` 的 `toyota_brand_choice`；`brand_perception` 不再重复表达 |
+
+当前结论：C3 已解决本轮人工 review 指出的 4 类问题。C-8B 历史重打仍未批准；下一步是用户查看 `reports/c8a_v2_validation_samples_20260604_091855.html`，确认 residual missing/empty 是否业务可接受。
+
+---
+
+## 2026-06-03：C-8A V2 C2 topic-routing 二次修正
+
+用户审核 `reports/c8a_v2_validation_samples_20260603_194431.html` 后指出若干可泛化问题：sales staff、fuel cost、Toyota brand/brand loyalty 被错挂到 `tech_software`，trouble-free ownership、seat memory、front-seat headroom、competition target 等漏抽。用户随后批准执行 C2。
+
+执行内容：
+
+- 修改 `scripts/tag_posts.py` 前备份 `data/index.db` 到 `archive/index.db.c8a_v2_c2_before_20260603_224426`。
+- 收紧 full AI prompt 与 enrichment prompt 的 topic routing rules。
+- 增加通用 target 后处理，不做 RAV4 / floor 级硬编码。
+- 修复 `Toyota` 中的 `ota` 被误识别为 OTA/software 的短词误判。
+- 增加 sales staff / dealer sales、Toyota brand / brand loyalty、fuel cost / running cost、trouble-free ownership、seat memory、front-seat headroom、luxury brand EVs 等通用路由。
+- 增加旧车背景 competition 门控，避免旧车升级、旧 Hilux 油耗背景被当作当前 cross-shopping。
+- competition valid=true 且 topic target 为空时补 `model_comparison` 或比较维度 target。
+
+最终 dry-run：
+
+- 汇总报告：`reports/c8a_v2_dryrun_20260603_230622.md`
+- 人工验收 HTML：`reports/c8a_v2_validation_samples_20260603_230622.html`
+- 未写 `TaggedData` / `data/index.db`，`data/index.db` 时间戳保持不变。
+
+指标：
+
+| 样本 | Raw targets | Missing target | Empty reasonable | 结论 |
+|---|---:|---:|---:|---|
+| ProductReview RAV4 | 32/57（56.1%） | 5 | 20 | 待用户确认 residual |
+| Reddit BMW X3 | 13/18（72.2%） | 1 | 4 | 基本通过 |
+| Volvo EX60 thread | 7/12（58.3%） | 0 | 5 | 基本通过 |
+
+当前结论：C2 已解决主要 topic-routing 问题，但 C-8B 历史重打仍未批准；下一步是用户查看最终 HTML 后决定是否进入 C-8B 方案审批。
+
+## 2026-06-03：C-8A V2 target taxonomy/topic 边界修正
+
+用户确认采用 `docs/specs/c8a-v2-target-taxonomy-topic-boundary.md` 的方案 C：通用 taxonomy + topic 边界。目标是修复 ProductReview 长车主评价中 `sentiment_targets` 泛化不足的问题，不进入 C-8B 历史重打。
+
+实施内容：
+
+- 修改 `scripts/tag_posts.py` 的 full AI prompt 和 enrichment prompt，加入通用 topic routing rules。
+- 将 `delivery_tracking` 口径扩展到交付等待、ETA/EDD、allocation、handover timing、VIN/ship tracking。
+- 增加 `topic_rationale` 解析，用于解释 target 为什么挂到某个 topic。
+- 扩展 target 路由后处理，覆盖 `tech_software / ride_comfort / interior_build / practicality / fuel_efficiency / price_value / buying_process / delivery_tracking / after_sales / reliability_safety / brand_perception / purchase_motivation`。
+- 增加 dry-run 报告口径：`target_present / missing_target / empty_reasonable`，避免为了覆盖率硬填假 target。
+- 修改 `tag_posts.py` 前已备份 `data/index.db` 到 `archive/index.db.c8a_v2_taxonomy_before_20260603_191246`。
+
+验证结果：
+
+- `python -m py_compile scripts/tag_posts.py` 通过。
+- `--skip-ai` smoke test 通过，生成 `reports/c8a_v2_dryrun_20260603_192009.md` 和 `reports/c8a_v2_validation_samples_20260603_192009.html`。
+- 随机报告字段验证通过，`reports/c8a_v2_validation_samples_20260603_192023.html` 已展示 `missing_target / empty_reasonable`。
+- `data/index.db` 时间戳未变化，dry-run 未写 `TaggedData` 或数据库。
+
+未完成：
+
+- 真实 DeepSeek 随机复核未完成，因为当前 shell 没有 `DEEPSEEK_API_KEY`，脚本自动跳过 AI 层。
+- 因此 `reports/c8a_v2_validation_samples_20260603_192023.html` 只能证明报告口径和本地流程可运行，不能作为 C-8A 语义验收报告。
+- C-8B 历史重打继续暂停。下一步是在环境变量提供 `DEEPSEEK_API_KEY` 后，重跑 3 文件随机 AI dry-run（每文件 8 条，seed=20260603）。
+
+关联规格：
+
+- `docs/specs/c8a-v2-target-taxonomy-topic-boundary.md`
+- `docs/specs/c8a-v2-ai-enrichment-pass.md`
+
+---
+
+## 2026-06-03：C-8A V2 AI enrichment pass 样本 dry-run
+
+C-8A 第二轮按用户审批的 `docs/specs/c8a-v2-ai-enrichment-pass.md` 执行完成。目标是解决初版 prompt-only 不足的问题：让高信号/高风险的 rule-sufficient 帖子也进入 AI，补 `intent / sentiment_targets / mentions`，并让 AI 对 `competition` 标签做验证。
+
+实施内容：
+
+- 新增 AI enrichment 路由：`full_ai / enrichment / skip_ai` 三种路径分开统计。
+- 新增 enrichment selector：针对竞品风险、多车型提及、非中性但缺 targets、购车/服务信号、长文本车主体验、intent 坍缩风险等帖子触发 AI 补充。
+- 新增 enrichment prompt：只补语义字段，不重建标签体系；输出 `intent`、`sentiment_targets`、`mentions`、`competition_validation`。
+- dry-run 报告增强：输出 enrichment reasons、AI routes、targets 覆盖、mentions 覆盖、competition 验证和人工抽查样本。
+- 增加 `--limit-posts`，用于小样本 API 连通性验证；正式 dry-run 未使用该限制。
+- 修改 `tag_posts.py` 前已备份 `data/index.db` 到 `archive/index.db.c8a_v2_before_20260603_154140`。
+
+正式 3 样本 dry-run：
+
+| 样本 | posts | full_ai | enrichment | targets 覆盖 | competition >=2 车型 | intent 主要结果 |
+|---|---:|---:|---:|---:|---:|---|
+| ProductReview RAV4 | 99 | 3 | 96 | 78.4% | 91.7% | praise 65, complaint 25 |
+| Reddit BMW X3 | 203 | 75 | 95 | 79.8% | 87.5% | info_sharing 73, complaint/advice/speculation/praise 分散 |
+| Volvo EX60 thread | 149 | 55 | 88 | 79.5% | 92.0% | speculation 78, info_sharing 50 |
+
+结论：
+
+- C-8A V2 样本 dry-run 通过，明显优于初版。
+- `intent` 不再系统性坍缩到 `info_sharing`；ProductReview 车主评价能被识别为 `praise / complaint / long_term_ownership`。
+- `sentiment_targets` 三样本均超过 65% 验收线。
+- `competition` 的 >=2 车型比例均超过 80%，AI 明确建议移除的误标已在 dry-run 输出中剔除。
+- 本轮仍未写 `TaggedData/*.json` 或 `data/index.db`。
+- 下一步需用户验收报告 `reports/c8a_v2_dryrun_20260603_165749.md` 后，再决定是否进入 C-8B 历史重打。
+
+验证与安全：
+
+- `python -m py_compile scripts/tag_posts.py` 通过。
+- DeepSeek API Key 仅通过环境变量传入，未写入文件。
+- `TaggedData/*.json` 未更新，`data/index.db` 时间戳未变化。
+
+补充复核：
+
+- 用户验收完整原文 HTML 后指出 ProductReview RAV4 前 8 条中若干 target/topic 边界问题：ACC 应归入 `tech_software`，road noise 不应挂 `interior_build/price_value`，delivery wait 应归入 `delivery_tracking`，center console / seat adjustment / remote control switches 应归入 `interior_build`，lane departure system 应归入 `tech_software`。
+- 为避免过拟合，撤销了基于 RAV4 个案全文扫描强制补 target 的硬编码，只保留通用 target/topic 边界迁移。
+- 新增 dry-run 专用随机抽样参数：`--sample-posts` / `--sample-seed`，用于可复现跨来源验收；不影响正式打标路径。
+- 最新随机复核报告：`reports/c8a_v2_validation_samples_20260603_184302.html`（3 文件各随机 8 条，seed=20260603）。结果显示 ProductReview targets 覆盖 23/48（47.9%），低于 65% 验收线；Reddit 8/12（66.7%），Volvo 7/10（70.0%）。
+- 当前结论调整：C-8A V2 实现方向有效，但 ProductReview 的 target 抽取泛化不足，暂不进入 C-8B 历史重打。下一步应沉淀通用 target taxonomy/topic 边界后再随机抽样验收。
+
+关联规格：
+
+- `docs/specs/c8a-v2-ai-enrichment-pass.md`
+- `docs/specs/c8-data-credibility.md`
+
+---
+
 ## 2026-06-02：C-8A 数据可信度修复初版 dry-run
 
 C-8 规格文档已优化为 V2，并按用户确认执行到 3 个样本真实 dry-run 后停止，未进入 C-8B 历史重打。
@@ -1069,3 +1379,37 @@ B2 改 AI prompt 后不需要完整 `--force-all`（10h+）。计划加 `--b2-up
 | 16 | V1/V2 配置文件同目录混放（tag_schema.json vs tag_schema_v2.json） | 无法快速判断哪个是当前版本 | 新增文件用 _v2 后缀，旧文件未归档 | P2, P4 |
 | 17 | 根目录遗留 7 个一次性实验脚本（_batch_runner.py 等） | 目录混乱，不确定哪些可安全删除 | 用完未归档 | P4 |
 | 四段论 | — | 用户说（Quote）→ 这意味着（分析）→ 竞品怎么做（对标表）→ 建议配置（R&D input） |
+
+---
+
+## 2026-06-04（会话）：C5 审计 → C6 审计 → C6.1 完成 → C-8B 方案 V2→V4
+
+### C5/C5.1/C6/C6.1 审计与迭代
+
+- C5 审计发现 2 个回归：Floor 53 `Subaru_XV`→`Subaru_Forester`（registry 缺口）、Floor 43 丢失 buying_process/reliability_safety targets
+- C5.1 修复上述回归：`Subaru_XV` 入 registry、`model_pair_has_current_text_evidence()` 校验、通用 sales-staff/safety-feel target 恢复
+- C5.1 换样本（seed=20260604）审计暴露：ProductReview Floor 25 长列表 20+ 观察→0 target（AI 零输出）、4 类 topic 路由错误、competition unclear 残留
+- C6 修复：长列表 prompt+后处理补抽、路由迁移（dealer→after_sales、charging→range_charging、anticipation→brand_perception、stage→brand_perception）、competition 清理、false missing 收紧、`iX3 M Sport` alias 保护
+- C6 双 seed 验证通过。审计发现 5 个残余 routing edge case
+- C6.1 修复：`customer_service`→after_sales、`heated_seats`→interior_build、`boot opening alarm`→tech_software、`engine_noise` 补 ride_comfort、长列表去重
+- C6.1 双 seed 指标：seed=20260604 — PR 91.9%, Reddit 70.0%, Volvo 86.7%；seed=20260605 — PR 72.9%, Reddit 86.4%, Volvo 91.7%
+- 全部 C1-C6.1 均未写 `TaggedData` / `data/index.db`
+
+### C-8B 历史重打方案编写与审核
+
+- 初版 V2 方案：两阶段（`--force-all --skip-index` → `--update-index`）、Whirlpool 预检门控、8 项风险登记
+- 用户审核指出 9 项硬伤：阶段过期（C6→C6.1）、dry-run 命令缺 `--dry-run`、`--skip-index` 不存在、quality_flag 缺失、行数混淆、need_statements 检查不足、Part 3 重复、C-8B≠C-8 范围混淆、命令语法不适配 Windows
+- V2 修订版逐条修正全部 9 项
+- 用户进一步建议 V3/V4：四段架构（P0 前置修复→P1 预检→P2 工作区重打→P3 影子库验证后切换），并补齐影子库刷新算法、FTS trigger、manifest、测试机制和聚合表刷新
+- V4 核心原则：**先生成新 TaggedData 和影子 DB，验证通过后一次性切换；任何一步失败都不影响当前可用系统**
+- V4 关键决策：
+  - TaggedData 输出到 `TaggedData_c8b_work/`（不碰正式目录）
+  - DB 通过复制当前 DB 后在影子库按 source_id 原地刷新，保留 need_statements 外键；source_id 集合必须完全一致，不允许自动 INSERT 新 content_units
+  - quality_flag 复用 Phase 0 规则（固定 98,036/95,057/926/2,053）
+  - FTS5 只索引 normal 内容（95,057 行），同步修正 `cu_ai/cu_ad/cu_au` trigger
+  - need_statements 外键偏移零容忍，id→source_id 映射必须完全一致
+  - `agg_brand_topic_sentiment` 随 C-8B `content_mentions × content_topics` 一并重建
+  - `ANALYZER_DB_PATH` 支持 Web/契约测试/VOC benchmark 指向影子 DB
+  - Whirlpool 预检指定 `whirlpool_ModelY.json`、`whirlpool_Zeekr_7X.json`
+- 规格文档：`docs/specs/c8b-historical-retag.md`（V4，待用户审批 Part 1 + Part 3）
+- 下一步：用户验收 C6.1 residual → 审批 C-8B V4 → 执行 P0-P3 → 用户验收后更新总览/历史并创建 git checkpoint。
